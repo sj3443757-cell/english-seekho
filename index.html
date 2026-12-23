@@ -1,0 +1,5495 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" id="metaThemeColor" />
+  <meta name="description" content="English Seekho Pro — Hinglish se daily-use English seekhne ka free interactive game app. Speaking mic check, slow/normal pronunciation, aur 15 levels ke saath!" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>English Seekho Pro — Hinglish to English Speaking Game</title>
+  
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230ea5e9'/%3E%3Cpath d='M18 17h28v7H26v6h18v7H26v6h21v7H18V17z' fill='%23ffffff'/%3E%3Ccircle cx='50' cy='14' r='7' fill='%23f59e0b'/%3E%3C/svg%3E" />
+  <style>
+/* English Seekho Pro — Tactile Game Design System */
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Vibrant Game Palette */
+  --sky: #0ea5e9;
+  --sky-dark: #0284c7;
+  --sky-soft: rgba(14, 165, 233, 0.16);
+  --emerald: #22c55e;
+  --emerald-dark: #16a34a;
+  --emerald-soft: rgba(34, 197, 94, 0.16);
+  --amber: #f59e0b;
+  --amber-dark: #d97706;
+  --amber-soft: rgba(245, 158, 11, 0.16);
+  --coral: #f97316;
+  --coral-dark: #ea580c;
+  --coral-soft: rgba(249, 115, 22, 0.16);
+  --rose: #ef4444;
+  --rose-dark: #dc2626;
+  --rose-soft: rgba(239, 68, 68, 0.16);
+  --teal: #14b8a6;
+  --teal-dark: #0d9488;
+  --teal-soft: rgba(20, 184, 166, 0.16);
+
+  /* Radii & Spacing */
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 28px;
+  --r-full: 999px;
+
+  --topbar-h: 64px;
+  --bottomnav-h: 68px;
+}
+
+/* Dark Mode (Default) */
+html[data-theme="dark"] {
+  --bg: #0b1220;
+  --bg-accent: #0f1a2e;
+  --surface: #131f35;
+  --surface-elevated: #1a2a47;
+  --surface-hover: #213457;
+  --border: #253654;
+  --border-strong: #31476d;
+  --text: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #8aa0bf;
+  --shadow-card: 0 10px 30px rgba(2, 8, 23, 0.45);
+  --btn-secondary-bg: #1f3152;
+  --btn-secondary-border: #132138;
+  --btn-ghost-bg: rgba(255, 255, 255, 0.06);
+  --feedback-ok-bg: #0c261c;
+  --feedback-err-bg: #2c1218;
+  --hero-grad: linear-gradient(135deg, #0d2b45 0%, #10324c 52%, #0e3336 100%);
+  --input-bg: #0f192c;
+}
+
+/* Light Mode */
+html[data-theme="light"] {
+  --bg: #f1f6fb;
+  --bg-accent: #e5eff9;
+  --surface: #ffffff;
+  --surface-elevated: #f8fbff;
+  --surface-hover: #edf4fc;
+  --border: #d5e2f0;
+  --border-strong: #b9cde4;
+  --text: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --btn-secondary-bg: #e2edf8;
+  --btn-secondary-border: #bfd4ea;
+  --btn-ghost-bg: rgba(15, 23, 42, 0.05);
+  --feedback-ok-bg: #e6f9ee;
+  --feedback-err-bg: #feecec;
+  --hero-grad: linear-gradient(135deg, #e0f2fe 0%, #ecfeff 52%, #dcfce7 100%);
+  --input-bg: #f8fbff;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(14, 165, 233, 0.12), transparent 36%),
+    radial-gradient(circle at 92% 12%, rgba(34, 197, 94, 0.09), transparent 32%);
+  background-attachment: fixed;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+  border: none;
+  background: none;
+}
+
+code {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 0.88em;
+  color: var(--sky);
+}
+
+#confettiCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 900;
+}
+
+.app-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  max-width: 820px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Top Bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--topbar-h);
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: rgba(11, 18, 32, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+html[data-theme="light"] .topbar {
+  background: rgba(241, 246, 251, 0.88);
+}
+
+.brand-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 2px;
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+.brand-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--sky) 0%, var(--teal) 100%);
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 0.92rem;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 3px 0 var(--sky-dark);
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pro-tag {
+  background: var(--amber);
+  color: #1e1300;
+  font-size: 0.62rem;
+  font-weight: 900;
+  padding: 2px 6px;
+  border-radius: 6px;
+  letter-spacing: 0.05em;
+}
+
+.topbar-stats {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 34px;
+  padding: 0 9px;
+  border-radius: var(--r-full);
+  font-weight: 800;
+  font-size: 0.84rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-streak { color: var(--coral); }
+.stat-xp { color: var(--amber); }
+
+.speed-chip {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: var(--r-full);
+  background: var(--sky-soft);
+  color: var(--sky);
+  border: 1px solid rgba(14, 165, 233, 0.35);
+  font-weight: 800;
+  font-size: 0.78rem;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.speed-chip.is-slow {
+  background: var(--amber-soft);
+  color: var(--amber);
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+.speed-chip:active {
+  transform: scale(0.95);
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  transition: background 0.15s ease, transform 0.1s ease;
+  flex-shrink: 0;
+}
+
+.icon-btn:hover {
+  background: var(--surface-elevated);
+  color: var(--text);
+}
+
+.icon-btn:active {
+  transform: scale(0.94);
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  padding: 16px 14px calc(var(--bottomnav-h) + env(safe-area-inset-bottom, 12px) + 34px);
+}
+
+.view {
+  display: none;
+  animation: viewFade 0.22s ease;
+}
+
+.view.active {
+  display: block;
+}
+
+@keyframes viewFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hide bottom nav during active quiz for maximum focus & space */
+.app-shell.in-quiz .bottom-nav {
+  display: none;
+}
+
+.app-shell.in-quiz .main-content {
+  padding-bottom: 185px;
+}
+
+/* Tactile Game Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 18px;
+  border-radius: var(--r-md);
+  font-weight: 800;
+  font-size: 0.96rem;
+  letter-spacing: 0.01em;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+  user-select: none;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(3px);
+}
+
+.btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.btn-lg {
+  min-height: 54px;
+  font-size: 1.04rem;
+  padding: 12px 22px;
+  border-radius: 18px;
+}
+
+.btn-sm {
+  min-height: 38px;
+  padding: 7px 12px;
+  font-size: 0.86rem;
+  border-radius: 12px;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #2ed36c 0%, var(--emerald) 100%);
+  color: #052e16;
+  box-shadow: 0 4px 0 var(--emerald-dark);
+}
+
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.btn-primary:active:not(:disabled) {
+  box-shadow: 0 1px 0 var(--emerald-dark);
+}
+
+.btn-secondary {
+  background: var(--btn-secondary-bg);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 3px 0 var(--btn-secondary-border);
+}
+
+.btn-secondary:active:not(:disabled) {
+  box-shadow: 0 1px 0 var(--btn-secondary-border);
+}
+
+.btn-mic {
+  background: linear-gradient(180deg, #38bdf8 0%, var(--sky) 100%);
+  color: #041e2e;
+  box-shadow: 0 4px 0 var(--sky-dark);
+}
+
+.btn-mic:active:not(:disabled) {
+  box-shadow: 0 1px 0 var(--sky-dark);
+}
+
+.btn-mic.listening {
+  background: linear-gradient(180deg, #fb7185 0%, var(--rose) 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 0 var(--rose-dark);
+  animation: micPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes micPulse {
+  0%, 100% { box-shadow: 0 4px 0 var(--rose-dark), 0 0 0 0 rgba(239, 68, 68, 0.55); }
+  50% { box-shadow: 0 4px 0 var(--rose-dark), 0 0 0 14px rgba(239, 68, 68, 0); }
+}
+
+.btn-danger {
+  background: var(--rose);
+  color: #ffffff;
+  box-shadow: 0 4px 0 var(--rose-dark);
+}
+
+.btn-ghost {
+  background: var(--btn-ghost-bg);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.btn-ghost:hover {
+  color: var(--text);
+  background: var(--surface-elevated);
+}
+
+.btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn-group-inline {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Speaker Button Component (Used beside EVERY English word & sentence) */
+.spk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 9px;
+  border-radius: var(--r-full);
+  background: var(--sky-soft);
+  color: var(--sky);
+  border: 1px solid rgba(14, 165, 233, 0.32);
+  font-size: 0.78rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.spk-btn:hover {
+  background: rgba(14, 165, 233, 0.25);
+}
+
+.spk-btn:active {
+  transform: scale(0.92);
+}
+
+.spk-btn.spk-slow {
+  background: var(--amber-soft);
+  color: var(--amber);
+  border-color: rgba(245, 158, 11, 0.34);
+}
+
+.spk-btn.spk-slow:hover {
+  background: rgba(245, 158, 11, 0.24);
+}
+
+.spk-btn.spk-lg {
+  height: 46px;
+  min-width: 46px;
+  padding: 0 15px;
+  font-size: 0.9rem;
+}
+
+.spk-btn.is-speaking {
+  background: var(--emerald);
+  color: #052e16;
+  border-color: var(--emerald);
+  animation: spkWave 0.75s ease-in-out infinite alternate;
+}
+
+@keyframes spkWave {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
+}
+
+.inline-audio-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: middle;
+}
+
+/* Home Hero */
+.hero-card {
+  background: var(--hero-grad);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-xl);
+  padding: 22px 18px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hero-title {
+  margin: 0 0 6px;
+  font-size: clamp(1.42rem, 4.8vw, 1.95rem);
+  line-height: 1.18;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.hero-subtitle {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.hero-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.progress-track {
+  height: 11px;
+  background: rgba(15, 23, 42, 0.28);
+  border-radius: var(--r-full);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="light"] .progress-track {
+  background: rgba(15, 23, 42, 0.1);
+}
+
+.progress-track-lg {
+  height: 14px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--sky) 0%, var(--emerald) 100%);
+  border-radius: var(--r-full);
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+/* Quick Stats */
+.quick-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.mini-stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 13px 10px;
+  text-align: center;
+  box-shadow: 0 3px 0 rgba(2, 8, 23, 0.22);
+}
+
+.mini-stat-num {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-stat-lbl {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* Section Heading & Tier Filters */
+.section-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 22px 0 12px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 1.18rem;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+.tier-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding-bottom: 2px;
+  max-width: 100%;
+}
+
+.filter-pill {
+  padding: 7px 13px;
+  border-radius: var(--r-full);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.filter-pill.active {
+  background: var(--sky);
+  color: #041e2e;
+  border-color: var(--sky);
+}
+
+/* Levels Grid */
+.levels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 12px;
+}
+
+.level-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+  box-shadow: 0 4px 0 rgba(2, 8, 23, 0.28);
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.level-card:hover:not(.locked) {
+  transform: translateY(-2px);
+  border-color: var(--sky);
+  background: var(--surface-elevated);
+}
+
+.level-card:active:not(.locked) {
+  transform: translateY(2px);
+}
+
+.level-card.completed {
+  border-color: rgba(34, 197, 94, 0.55);
+}
+
+.level-card.current {
+  border-color: var(--amber);
+  box-shadow: 0 4px 0 rgba(217, 119, 6, 0.45);
+}
+
+.level-card.locked {
+  opacity: 0.58;
+}
+
+.level-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.level-num-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--r-full);
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tier-beginner { background: var(--emerald-soft); color: var(--emerald); }
+.tier-intermediate { background: var(--sky-soft); color: var(--sky); }
+.tier-advanced { background: var(--coral-soft); color: var(--coral); }
+
+.level-emoji {
+  font-size: 1.55rem;
+  line-height: 1;
+}
+
+.level-word-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.level-word {
+  font-size: 1.24rem;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+.level-meaning {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.level-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.level-stars {
+  color: var(--amber);
+  letter-spacing: 2px;
+  font-size: 0.92rem;
+}
+
+.level-status-pill {
+  padding: 2px 8px;
+  border-radius: var(--r-full);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.status-done { background: var(--emerald-soft); color: var(--emerald); }
+.status-next { background: var(--amber-soft); color: var(--amber); }
+.status-prog { background: var(--sky-soft); color: var(--sky); }
+.status-lock { background: var(--btn-ghost-bg); color: var(--text-muted); }
+
+/* Subview Header */
+.subview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.badge-level {
+  padding: 5px 12px;
+  border-radius: var(--r-full);
+  font-size: 0.8rem;
+  font-weight: 800;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.badge-count {
+  padding: 4px 10px;
+  border-radius: var(--r-full);
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: var(--sky-soft);
+  color: var(--sky);
+}
+
+/* Word Study Card */
+.study-card {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-xl);
+  padding: 22px 18px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.study-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.study-emoji {
+  font-size: 2.8rem;
+  line-height: 1;
+}
+
+.study-word {
+  margin: 0;
+  font-size: clamp(2rem, 8vw, 2.7rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.study-pronounce {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  padding: 4px 12px;
+  border-radius: var(--r-full);
+}
+
+.study-pos {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.study-audio-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.study-section-title {
+  margin: 0 0 8px;
+  font-size: 0.84rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sky);
+}
+
+.meanings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.meaning-item {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 11px 13px;
+}
+
+.meaning-main {
+  font-weight: 800;
+  font-size: 0.98rem;
+  color: var(--text);
+}
+
+.meaning-note {
+  margin-top: 2px;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.example-card {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.example-en-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.example-en {
+  font-weight: 800;
+  font-size: 0.98rem;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.example-hi {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.example-audio-btns {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.syn-ant-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.syn-box {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 11px 12px;
+}
+
+.syn-box-label {
+  font-size: 0.74rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.syn-box-label.is-syn { color: var(--emerald); }
+.syn-box-label.is-ant { color: var(--rose); }
+
+.syn-chip-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.syn-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.mistake-tip-box {
+  background: var(--coral-soft);
+  border: 1px solid rgba(249, 115, 22, 0.35);
+  border-radius: var(--r-md);
+  padding: 12px 13px;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.mistake-tip-box strong {
+  color: var(--coral);
+}
+
+.study-footer {
+  margin-top: 16px;
+}
+
+/* QUIZ TOPBAR & STAGE */
+.quiz-topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.quiz-progress-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.quiz-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+  gap: 8px;
+}
+
+.hint-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.question-stage {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-xl);
+  padding: 22px 18px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 360px;
+}
+
+.q-type-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.q-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--r-full);
+  font-size: 0.76rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--sky-soft);
+  color: var(--sky);
+}
+
+.q-type-badge.type-speak { background: var(--coral-soft); color: var(--coral); }
+.q-type-badge.type-listen { background: var(--teal-soft); color: var(--teal); }
+.q-type-badge.type-scramble { background: var(--amber-soft); color: var(--amber); }
+
+.q-prompt-text {
+  margin: 0;
+  font-size: clamp(1.18rem, 4vw, 1.42rem);
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.q-focus-card {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.q-focus-main {
+  font-size: clamp(1.22rem, 4.6vw, 1.55rem);
+  font-weight: 900;
+  color: var(--text);
+  line-height: 1.3;
+  flex: 1;
+  min-width: 170px;
+}
+
+.q-focus-sub {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.q-audio-pair {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Listen big player */
+.listen-hero {
+  background: var(--surface-elevated);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--r-lg);
+  padding: 22px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.listen-big-btn {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sky) 0%, var(--teal) 100%);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 0 var(--sky-dark);
+  transition: transform 0.1s ease;
+}
+
+.listen-big-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--sky-dark);
+}
+
+.listen-big-btn.is-speaking {
+  animation: micPulse 0.9s ease-in-out infinite;
+}
+
+/* MCQ Options */
+.options-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.option-btn {
+  flex: 1;
+  min-width: 0;
+  min-height: 58px;
+  padding: 13px 15px;
+  border-radius: var(--r-md);
+  background: var(--surface-elevated);
+  border: 2px solid var(--border);
+  box-shadow: 0 3px 0 var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.35;
+  transition: border-color 0.14s ease, background 0.14s ease, transform 0.08s ease;
+}
+
+.option-btn:hover:not(:disabled) {
+  border-color: var(--sky);
+  background: var(--surface-hover);
+}
+
+.option-btn:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+.option-key {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.option-text {
+  flex: 1;
+  min-width: 0;
+  word-wrap: break-word;
+}
+
+.option-btn.selected-correct {
+  background: var(--emerald-soft);
+  border-color: var(--emerald);
+  box-shadow: 0 3px 0 var(--emerald-dark);
+  color: var(--text);
+}
+
+.option-btn.selected-correct .option-key {
+  background: var(--emerald);
+  color: #052e16;
+  border-color: var(--emerald);
+}
+
+.option-btn.selected-wrong {
+  background: var(--rose-soft);
+  border-color: var(--rose);
+  box-shadow: 0 3px 0 var(--rose-dark);
+  color: var(--text);
+  animation: shakeX 0.34s ease;
+}
+
+.option-btn.selected-wrong .option-key {
+  background: var(--rose);
+  color: #ffffff;
+  border-color: var(--rose);
+}
+
+.option-btn:disabled {
+  cursor: default;
+}
+
+.option-audio-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+@keyframes shakeX {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-4px); }
+}
+
+/* Speaking / Microphone Challenge */
+.speak-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 12px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  text-align: center;
+}
+
+.mic-round-btn {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #38bdf8 0%, var(--sky) 100%);
+  color: #041e2e;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 0 var(--sky-dark);
+  transition: transform 0.1s ease, background 0.2s ease;
+}
+
+.mic-round-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--sky-dark);
+}
+
+.mic-round-btn.listening {
+  background: linear-gradient(135deg, #fb7185 0%, var(--rose) 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 0 var(--rose-dark);
+  animation: micPulse 1.15s ease-in-out infinite;
+}
+
+.mic-status-label {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+}
+
+.mic-status-label.is-listening {
+  color: var(--rose);
+}
+
+.transcript-box {
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.transcript-words {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.tw-pill {
+  padding: 3px 9px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.tw-ok { background: var(--emerald-soft); color: var(--emerald); }
+.tw-miss { background: var(--rose-soft); color: var(--rose); }
+.tw-extra { background: var(--amber-soft); color: var(--amber); }
+
+.mic-error-banner {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: var(--r-md);
+  background: var(--rose-soft);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: var(--text);
+  font-size: 0.88rem;
+  text-align: left;
+}
+
+.fallback-type-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.fallback-toggle-link {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--sky);
+  text-decoration: underline;
+  align-self: center;
+  padding: 4px 8px;
+}
+
+.text-answer-row {
+  display: flex;
+  gap: 8px;
+}
+
+.text-input, .select-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 13px;
+  border-radius: var(--r-md);
+  background: var(--input-bg);
+  border: 1px solid var(--border-strong);
+  font-size: 0.96rem;
+  color: var(--text);
+  outline: none;
+}
+
+.text-input:focus, .select-input:focus {
+  border-color: var(--sky);
+  box-shadow: 0 0 0 3px var(--sky-soft);
+}
+
+/* Unscramble Letter Tiles */
+.scramble-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.scramble-answer-slots {
+  min-height: 62px;
+  padding: 10px;
+  border-radius: var(--r-md);
+  background: var(--input-bg);
+  border: 2px dashed var(--border-strong);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+}
+
+.scramble-bank {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.tile-btn {
+  min-width: 46px;
+  height: 50px;
+  padding: 0 12px;
+  border-radius: 13px;
+  background: var(--surface-elevated);
+  border: 2px solid var(--border-strong);
+  box-shadow: 0 4px 0 var(--border);
+  font-size: 1.2rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--text);
+  transition: transform 0.08s ease, opacity 0.15s ease;
+}
+
+.tile-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--border);
+}
+
+.tile-btn.used {
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.tile-btn.in-answer {
+  background: var(--sky-soft);
+  border-color: var(--sky);
+  box-shadow: 0 4px 0 var(--sky-dark);
+  color: var(--sky);
+}
+
+/* Feedback Drawer */
+.feedback-panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 250;
+  padding: 14px 14px calc(env(safe-area-inset-bottom, 12px) + 14px);
+  background: var(--feedback-ok-bg);
+  border-top: 2px solid var(--emerald);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.45);
+  animation: slideUp 0.22s ease;
+}
+
+.feedback-panel.is-wrong {
+  background: var(--feedback-err-bg);
+  border-top-color: var(--rose);
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.feedback-inner {
+  max-width: 792px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.feedback-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.feedback-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--emerald);
+  color: #052e16;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.feedback-panel.is-wrong .feedback-icon {
+  background: var(--rose);
+  color: #ffffff;
+}
+
+.feedback-title {
+  margin: 0 0 2px;
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: var(--emerald);
+}
+
+.feedback-panel.is-wrong .feedback-title {
+  color: var(--rose);
+}
+
+.feedback-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text);
+  line-height: 1.42;
+}
+
+.feedback-extra {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.auto-bar {
+  height: 5px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: var(--r-full);
+  overflow: hidden;
+}
+
+.auto-bar-fill {
+  height: 100%;
+  background: var(--emerald);
+  width: 100%;
+  transform-origin: left center;
+}
+
+.feedback-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.feedback-actions .btn {
+  flex: 1;
+  min-width: 130px;
+}
+
+/* Complete Screen */
+.complete-card {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-xl);
+  padding: 20px 18px;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-bottom: 14px;
+}
+
+.complete-trophy {
+  font-size: 3rem;
+  line-height: 1;
+  animation: popIn 0.45s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+@keyframes popIn {
+  from { transform: scale(0.4); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.complete-title {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 900;
+}
+
+.complete-sub {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+}
+
+.stars-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  font-size: 2.3rem;
+}
+
+.complete-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.complete-stat {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 12px 8px;
+}
+
+.cs-val {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: var(--amber);
+}
+
+.cs-lbl {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.complete-word-review {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 12px 14px;
+  text-align: left;
+}
+
+.complete-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Dictionary View */
+.search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  padding: 0 13px;
+  margin-bottom: 12px;
+  color: var(--text-muted);
+}
+
+.search-wrap input {
+  flex: 1;
+  min-height: 46px;
+  border: none;
+  background: none;
+  outline: none;
+  font-size: 0.96rem;
+  color: var(--text);
+}
+
+.dict-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.dict-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dict-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dict-word-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.22rem;
+  font-weight: 900;
+}
+
+.dict-meaning {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.dict-example {
+  background: var(--surface-elevated);
+  border-radius: 12px;
+  padding: 9px 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.88rem;
+}
+
+/* Settings View */
+.settings-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 16px;
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.settings-danger {
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.settings-group-title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--sky);
+}
+
+.settings-danger .settings-group-title {
+  color: var(--rose);
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.setting-row:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.setting-label {
+  font-weight: 800;
+  font-size: 0.96rem;
+}
+
+.setting-help {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin: 2px 0 0;
+}
+
+.segmented {
+  display: inline-flex;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 3px;
+  gap: 3px;
+}
+
+.seg-btn {
+  padding: 7px 12px;
+  border-radius: 9px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.seg-btn.active {
+  background: var(--sky);
+  color: #041e2e;
+}
+
+.toggle-switch {
+  width: 52px;
+  height: 30px;
+  border-radius: var(--r-full);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+  position: relative;
+  padding: 3px;
+  transition: background 0.18s ease;
+  flex-shrink: 0;
+}
+
+.toggle-switch.active {
+  background: var(--emerald);
+  border-color: var(--emerald);
+}
+
+.toggle-thumb {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 0.18s ease;
+}
+
+.toggle-switch.active .toggle-thumb {
+  transform: translateX(22px);
+}
+
+.mic-test-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mic-test-result {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 12px;
+  font-size: 0.9rem;
+}
+
+.tip-box {
+  background: var(--sky-soft);
+  border: 1px solid rgba(14, 165, 233, 0.28);
+  border-radius: var(--r-md);
+  padding: 12px 14px;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.tip-box ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.tip-box li {
+  margin-bottom: 4px;
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 120;
+  height: calc(var(--bottomnav-h) + env(safe-area-inset-bottom, 0px));
+  padding: 6px 12px env(safe-area-inset-bottom, 6px);
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(11, 18, 32, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid var(--border);
+}
+
+html[data-theme="light"] .bottom-nav {
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.nav-item {
+  flex: 1;
+  max-width: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 14px;
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  font-weight: 800;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.nav-item.active {
+  color: var(--sky);
+  background: var(--sky-soft);
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  background: rgba(2, 8, 23, 0.72);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: end center;
+  padding: 16px;
+}
+
+.modal-backdrop[hidden] {
+  display: none !important;
+}
+
+.modal-sheet {
+  width: 100%;
+  max-width: 600px;
+  max-height: 82dvh;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.2s ease;
+}
+
+.modal-compact {
+  max-width: 420px;
+  align-self: center;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 900;
+}
+
+.modal-body {
+  padding: 16px 18px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.confirm-text {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--bottomnav-h) + 18px);
+  transform: translateX(-50%);
+  z-index: 500;
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid var(--border-strong);
+  padding: 10px 16px;
+  border-radius: var(--r-full);
+  font-size: 0.88rem;
+  font-weight: 800;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  max-width: 92vw;
+  text-align: center;
+}
+
+.toast[hidden] { display: none !important; }
+
+/* Responsive Tweaks */
+@media (min-width: 600px) {
+  .modal-backdrop {
+    place-items: center;
+  }
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .options-grid.single-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 440px) {
+  .topbar { padding: 0 10px; gap: 6px; }
+  .brand-btn { gap: 7px; flex-shrink: 0; }
+  .brand-badge { width: 32px; height: 32px; font-size: 0.82rem; border-radius: 10px; }
+  .brand-title { font-size: 0.94rem; }
+  .brand-prefix, .pro-tag { display: none; }
+  .topbar-stats { gap: 4px; }
+  .stat-pill { padding: 0 7px; font-size: 0.78rem; height: 32px; gap: 3px; }
+  .speed-chip { height: 32px; padding: 0 8px; font-size: 0.74rem; }
+  .icon-btn { width: 32px; height: 32px; border-radius: 10px; }
+  .hero-actions { grid-template-columns: 1fr; }
+  .syn-ant-grid { grid-template-columns: 1fr; }
+  .text-answer-row { flex-direction: column; }
+  .levels-grid { grid-template-columns: 1fr; }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+</style>
+</head>
+<body>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell" id="appShell">
+    <!-- Top Header -->
+    <header class="topbar" id="topbar">
+      <button class="brand-btn" id="brandHomeBtn" type="button" aria-label="Go to Home">
+        <span class="brand-badge" aria-hidden="true">ES</span>
+        <span class="brand-text">
+          <span class="brand-title"><span class="brand-prefix">English </span>Seekho <span class="pro-tag">PRO</span></span>
+        </span>
+      </button>
+
+      <div class="topbar-stats" id="topbarStats">
+        <div class="stat-pill stat-streak" title="Daily Streak">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M13.5 2s.5 3.5-2 6c-1.5 1.5-1.5 3.5-1.5 3.5S8 10 8 7.5C5.5 9.5 4 12.6 4 15.2 4 19.6 7.6 22 12 22s8-2.6 8-7c0-4.4-3-8.7-6.5-13z"/></svg>
+          <span id="headerStreak">0</span>
+        </div>
+        <div class="stat-pill stat-xp" title="Total XP">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 7.1-1.01L12 2z"/></svg>
+          <span id="headerXP">0</span>
+        </div>
+        <button class="speed-chip" id="globalSpeedBtn" type="button" title="Toggle Speaker Speed (Normal / Slow)">
+          <span id="globalSpeedLabel">1.0x</span>
+        </button>
+        <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="Toggle Dark or Light Mode" title="Dark / Light Mode">
+          <svg id="themeIconSun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 7a5 5 0 100 10 5 5 0 000-10zm0-5a1 1 0 011 1v2a1 1 0 11-2 0V3a1 1 0 011-1zm0 17a1 1 0 011 1v2a1 1 0 11-2 0v-2a1 1 0 011-1zm9-7a1 1 0 110 2h-2a1 1 0 110-2h2zM6 12a1 1 0 110 2H4a1 1 0 110-2h2zm12.36-5.36a1 1 0 010 1.41l-1.41 1.42a1 1 0 11-1.42-1.42l1.42-1.41a1 1 0 011.41 0zM8.47 16.53a1 1 0 010 1.42l-1.42 1.41a1 1 0 11-1.41-1.41l1.41-1.42a1 1 0 011.42 0zm9.89 2.83a1 1 0 01-1.41 0l-1.42-1.41a1 1 0 111.42-1.42l1.41 1.42a1 1 0 010 1.41zM8.47 7.47a1 1 0 01-1.42 0L5.64 6.05a1 1 0 011.41-1.41l1.42 1.41a1 1 0 010 1.42z"/></svg>
+          <svg id="themeIconMoon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" hidden><path fill="currentColor" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Views Container -->
+    <main class="main-content" id="mainContent">
+
+      <!-- VIEW 1: HOME / DASHBOARD -->
+      <section class="view active" id="viewHome" aria-label="Home">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <h1 class="hero-title">Daily English Bolo, Game Ki Tarah Seekho!</h1>
+            <p class="hero-subtitle">Hinglish explanations, real-life examples, speaker pronunciation aur live microphone practice — bilkul free, bina kisi paid API ke.</p>
+          </div>
+          <div class="hero-progress-wrap">
+            <div class="hero-progress-meta">
+              <span id="overallProgressLabel">0 / 15 Levels Completed</span>
+              <span id="overallPercentLabel">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="overallProgressFill" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" id="continuePlayBtn" type="button">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+              <span id="continueBtnText">Start Level 1: Confident</span>
+            </button>
+            <button class="btn btn-secondary btn-lg" id="openMicPracticeBtn" type="button">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21H9v2h6v-2h-2v-3.08A7 7 0 0019 11h-2z"/></svg>
+              <span>Mic Test</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="quick-stats-row">
+          <div class="mini-stat-card">
+            <span class="mini-stat-num" id="statWordsDone">0/15</span>
+            <span class="mini-stat-lbl">Words Mastered</span>
+          </div>
+          <div class="mini-stat-card">
+            <span class="mini-stat-num" id="statCorrect">0</span>
+            <span class="mini-stat-lbl">Correct Answers</span>
+          </div>
+          <div class="mini-stat-card">
+            <span class="mini-stat-num" id="statAccuracy">0%</span>
+            <span class="mini-stat-lbl">Accuracy</span>
+          </div>
+        </div>
+
+        <div class="section-heading-row">
+          <h2 class="section-title">Levels Roadmap</h2>
+          <div class="tier-filter-row" role="tablist" aria-label="Filter levels by difficulty">
+            <button class="filter-pill active" data-tier="all" type="button">All (15)</button>
+            <button class="filter-pill" data-tier="beginner" type="button">Beginner</button>
+            <button class="filter-pill" data-tier="intermediate" type="button">Intermediate</button>
+            <button class="filter-pill" data-tier="advanced" type="button">Advanced</button>
+          </div>
+        </div>
+
+        <div class="levels-grid" id="levelsGrid"></div>
+      </section>
+
+      <!-- VIEW 2: WORD STUDY CARD (Before quiz starts or via Dictionary) -->
+      <section class="view" id="viewStudy" aria-label="Word Study">
+        <div class="subview-header">
+          <button class="btn btn-ghost btn-sm" id="studyBackBtn" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+            <span>Levels</span>
+          </button>
+          <span class="badge-level" id="studyLevelBadge">Level 1 • Beginner</span>
+          <button class="btn btn-ghost btn-sm" id="studySkipToQuizBtn" type="button">Quiz →</button>
+        </div>
+
+        <article class="study-card" id="studyCardBody"></article>
+
+        <div class="study-footer">
+          <button class="btn btn-primary btn-lg btn-block" id="startRoundBtn" type="button">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+            <span id="startRoundBtnText">Start 10-Question Round</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW 3: ACTIVE QUIZ GAME -->
+      <section class="view" id="viewQuiz" aria-label="Quiz Game">
+        <div class="quiz-topbar">
+          <button class="icon-btn" id="quizExitBtn" type="button" aria-label="Exit Quiz" title="Save & Exit">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+          </button>
+          <div class="quiz-progress-wrap">
+            <div class="quiz-progress-meta">
+              <span id="quizLevelLabel">Level 1 • Confident</span>
+              <span id="quizRoundLabel">Q 1 / 10</span>
+            </div>
+            <div class="progress-track progress-track-lg">
+              <div class="progress-fill" id="quizProgressFill" style="width: 10%"></div>
+            </div>
+          </div>
+          <button class="btn btn-ghost btn-sm hint-btn" id="quizHintBtn" type="button" title="See Word Meaning & Examples">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 00-4 12.74V17a1 1 0 001 1h6a1 1 0 001-1v-2.26A7 7 0 0012 2zm2 17h-4v1a1 1 0 001 1h2a1 1 0 001-1v-1z"/></svg>
+            <span>Word</span>
+          </button>
+        </div>
+
+        <div class="question-stage" id="questionStage"></div>
+
+        <!-- Feedback Drawer (Bottom Sheet style) -->
+        <div class="feedback-panel" id="feedbackPanel" hidden aria-live="polite">
+          <div class="feedback-inner">
+            <div class="feedback-header">
+              <div class="feedback-icon" id="feedbackIcon"></div>
+              <div class="feedback-text-wrap">
+                <h3 class="feedback-title" id="feedbackTitle">Shabaash!</h3>
+                <p class="feedback-desc" id="feedbackDesc"></p>
+              </div>
+            </div>
+            <div class="feedback-extra" id="feedbackExtra"></div>
+            <div class="auto-bar" id="autoAdvanceBar" hidden>
+              <div class="auto-bar-fill" id="autoAdvanceFill"></div>
+            </div>
+            <div class="feedback-actions" id="feedbackActions"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: ROUND COMPLETE CELEBRATION -->
+      <section class="view" id="viewComplete" aria-label="Level Complete">
+        <div class="complete-card">
+          <div class="complete-trophy" id="completeTrophy">🏆</div>
+          <h2 class="complete-title" id="completeTitle">Level 1 Clear!</h2>
+          <p class="complete-sub" id="completeSub">Zabardast! Tumne "Confident" ke 10 questions complete kar liye.</p>
+
+          <div class="stars-row" id="completeStars"></div>
+
+          <div class="complete-stats">
+            <div class="complete-stat">
+              <span class="cs-val" id="completeScore">10/10</span>
+              <span class="cs-lbl">Score</span>
+            </div>
+            <div class="complete-stat">
+              <span class="cs-val" id="completeXP">+120</span>
+              <span class="cs-lbl">XP Earned</span>
+            </div>
+            <div class="complete-stat">
+              <span class="cs-val" id="completeAccuracy">100%</span>
+              <span class="cs-lbl">Accuracy</span>
+            </div>
+          </div>
+
+          <div class="complete-word-review" id="completeWordReview"></div>
+
+          <div class="complete-actions">
+            <button class="btn btn-primary btn-lg btn-block" id="nextLevelBtn" type="button">
+              <span id="nextLevelBtnText">Next Level →</span>
+            </button>
+            <div class="btn-row">
+              <button class="btn btn-secondary btn-block" id="replayLevelBtn" type="button">Replay Round</button>
+              <button class="btn btn-ghost btn-block" id="backHomeFromCompleteBtn" type="button">All Levels</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: WORD BANK / DICTIONARY -->
+      <section class="view" id="viewDictionary" aria-label="Word Bank">
+        <div class="section-heading-row">
+          <h2 class="section-title">Daily-Use Word Bank</h2>
+          <span class="badge-count" id="dictCountBadge">15 Words</span>
+        </div>
+
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+          <input type="search" id="dictSearchInput" placeholder="Search English word ya Hinglish meaning..." autocomplete="off" />
+        </div>
+
+        <div class="tier-filter-row" id="dictTierFilter">
+          <button class="filter-pill active" data-dict-tier="all" type="button">All</button>
+          <button class="filter-pill" data-dict-tier="beginner" type="button">Beginner</button>
+          <button class="filter-pill" data-dict-tier="intermediate" type="button">Intermediate</button>
+          <button class="filter-pill" data-dict-tier="advanced" type="button">Advanced</button>
+        </div>
+
+        <div class="dict-list" id="dictList"></div>
+      </section>
+
+      <!-- VIEW 6: SETTINGS & MIC CHECK -->
+      <section class="view" id="viewSettings" aria-label="Settings">
+        <h2 class="section-title">Settings & Mic Check</h2>
+
+        <div class="settings-card">
+          <h3 class="settings-group-title">Speaker (Text-to-Speech)</h3>
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">Speaking Speed</div>
+              <div class="setting-help">Normal ya Slow speed choose karo clear sunne ke liye.</div>
+            </div>
+            <div class="segmented" role="group" aria-label="Speaking Speed">
+              <button class="seg-btn" id="setSpeedSlowBtn" type="button">Slow 0.65x</button>
+              <button class="seg-btn active" id="setSpeedNormalBtn" type="button">Normal 1.0x</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">English Voice</div>
+              <div class="setting-help">Apne phone/browser ki best English voice select karo.</div>
+            </div>
+            <select id="voiceSelect" class="select-input" aria-label="Choose English Voice">
+              <option value="">Auto Best English Voice</option>
+            </select>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">Test Speaker</div>
+              <div class="setting-help">Check karo aawaz saaf aa rahi hai ya nahi.</div>
+            </div>
+            <div class="btn-group-inline">
+              <button class="btn btn-secondary btn-sm" id="testSpeakNormalBtn" type="button">🔊 Normal</button>
+              <button class="btn btn-secondary btn-sm" id="testSpeakSlowBtn" type="button">🐢 Slow</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h3 class="settings-group-title">Microphone Permission & Test</h3>
+          <p class="setting-help" id="micEnvStatus">Checking browser microphone support...</p>
+          <div class="mic-test-box">
+            <button class="btn btn-mic btn-lg" id="settingsMicTestBtn" type="button">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21H9v2h6v-2h-2v-3.08A7 7 0 0019 11h-2z"/></svg>
+              <span id="settingsMicTestLabel">Tap to Test Mic (Say: "I am confident")</span>
+            </button>
+            <div class="mic-test-result" id="settingsMicResult" hidden></div>
+          </div>
+          <div class="tip-box">
+            <strong>Android Chrome Tips:</strong>
+            <ul>
+              <li>Mic ke liye site <code>https://</code> ya <code>localhost</code> par khulni chahiye.</li>
+              <li>Agar permission block ho jaye, address bar ke lock/settings icon par tap karke <strong>Microphone → Allow</strong> karo.</li>
+              <li>Agar kisi phone par Speech Recognition na chale, har speaking question mein <strong>type karke answer</strong> dene ka option bhi diya gaya hai.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h3 class="settings-group-title">Game Preferences</h3>
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">Dark Mode</div>
+              <div class="setting-help">Aankhon ke liye comfortable dark theme.</div>
+            </div>
+            <button class="toggle-switch active" id="toggleDarkBtn" type="button" role="switch" aria-checked="true" aria-label="Toggle Dark Mode">
+              <span class="toggle-thumb"></span>
+            </button>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">Auto Next After Correct</div>
+              <div class="setting-help">Sahi answer ke baad automatically agle question par jao.</div>
+            </div>
+            <button class="toggle-switch active" id="toggleAutoNextBtn" type="button" role="switch" aria-checked="true" aria-label="Toggle Auto Advance">
+              <span class="toggle-thumb"></span>
+            </button>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">Game Sound Effects</div>
+              <div class="setting-help">Correct / wrong aur level-up chimes.</div>
+            </div>
+            <button class="toggle-switch active" id="toggleSfxBtn" type="button" role="switch" aria-checked="true" aria-label="Toggle Sound Effects">
+              <span class="toggle-thumb"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="settings-card settings-danger">
+          <h3 class="settings-group-title">Progress Data</h3>
+          <p class="setting-help">Tumhara poora progress is device ke localStorage mein automatically save hota hai.</p>
+          <div class="btn-row">
+            <button class="btn btn-danger btn-sm" id="resetProgressBtn" type="button">Reset All Progress</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Mobile-friendly) -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="Main Navigation">
+      <button class="nav-item active" data-nav="home" type="button">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/></svg>
+        <span>Levels</span>
+      </button>
+      <button class="nav-item" data-nav="dictionary" type="button">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M18 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V4a2 2 0 00-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
+        <span>Words</span>
+      </button>
+      <button class="nav-item" data-nav="settings" type="button">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 00.12-.64l-1.92-3.32a.5.5 0 00-.6-.22l-2.39.96a7.02 7.02 0 00-1.62-.94l-.36-2.54a.49.49 0 00-.49-.41h-3.84a.49.49 0 00-.49.41l-.36 2.54c-.58.23-1.13.55-1.62.94l-2.39-.96a.5.5 0 00-.6.22L2.71 8.84a.49.49 0 00.12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 00-.12.64l1.92 3.32c.13.22.39.3.6.22l2.39-.96c.49.39 1.04.71 1.62.94l.36 2.54c.05.24.25.41.49.41h3.84c.24 0 .44-.17.49-.41l.36-2.54c.58-.23 1.13-.55 1.62-.94l2.39.96c.22.08.47 0 .6-.22l1.92-3.32a.5.5 0 00-.12-.64l-2.01-1.58zM12 15.5A3.5 3.5 0 1112 8.5a3.5 3.5 0 010 7z"/></svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Word Reference Modal (during Quiz) -->
+  <div class="modal-backdrop" id="wordHintModal" hidden role="dialog" aria-modal="true" aria-labelledby="hintModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="hintModalTitle">Word Guide</h3>
+        <button class="icon-btn" id="closeHintModalBtn" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="hintModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Confirm Reset Modal -->
+  <div class="modal-backdrop" id="confirmModal" hidden role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-sheet modal-compact">
+      <div class="modal-header">
+        <h3 id="confirmModalTitle">Progress Reset Karein?</h3>
+        <button class="icon-btn" id="closeConfirmBtn" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-text">Agar tum reset karoge toh saare completed levels, XP aur streak delete ho jayenge. Pakka reset karna hai?</p>
+        <div class="btn-row">
+          <button class="btn btn-ghost btn-block" id="cancelResetBtn" type="button">Cancel</button>
+          <button class="btn btn-danger btn-block" id="confirmResetBtn" type="button">Haan, Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+/* English Seekho Pro — Complete 15-Level Daily-Use Vocabulary Curriculum
+ * Strictly Roman Hinglish explanations (NO Devanagari script).
+ * 15 words x 10 distinct questions = 150 handcrafted interactive questions.
+ */
+window.SEEKHO_WORDS = [
+  /* ===================== LEVEL 1: CONFIDENT (Beginner) ===================== */
+  {
+    id: 'confident',
+    level: 1,
+    tier: 'beginner',
+    emoji: '😎',
+    word: 'Confident',
+    pronounce: 'KON-fi-dent',
+    pos: 'Adjective',
+    shortMeaning: 'Aatmavishwasi / Khud par pakka bharosa rakhne wala',
+    meanings: [
+      { title: 'Khud par bharosa hona (Self-assured)', note: 'Jab aapko apne kaam ya abilities par yakeen ho.' },
+      { title: 'Pakka yakeen hona (Sure / Certain)', note: 'Kisi cheez ke hone ka strong bharosa hona (e.g. "I am confident we will win").' }
+    ],
+    examples: [
+      { en: 'I am confident about my English speaking.', hi: 'Mujhe apni English speaking par poora bharosa hai.' },
+      { en: 'She gave a confident answer in the interview.', hi: 'Usne interview mein bade aatmavishwas ke saath jawab diya.' },
+      { en: 'We are confident that our team will win today.', hi: 'Humein pakka yakeen hai ki hamari team aaj jeetegi.' }
+    ],
+    synonyms: [
+      { word: 'Sure', hi: 'pakka / nishchit' },
+      { word: 'Brave', hi: 'himmatwala' }
+    ],
+    antonyms: [
+      { word: 'Nervous', hi: 'ghabraya hua' },
+      { word: 'Shy', hi: 'sharmila' }
+    ],
+    tip: 'Common mistake: "Confident" ke saath "of" ki jagah aksar "about" (topic ke liye) ya "that" (sentence ke liye) lagta hai. Jaise: "I am confident about my exam." — "confidence" noun hai, "confident" adjective.',
+    questions: [
+      {
+        type: 'mcq',
+        label: 'Meaning Match',
+        prompt: '"Confident" word ka sabse sahi Hinglish meaning kya hai?',
+        focusText: 'Confident',
+        focusSub: 'Pronunciation: KON-fi-dent',
+        audioText: 'Confident',
+        options: [
+          'Khud par pakka bharosa rakhne wala',
+          'Bahut thaka hua ya aalsi',
+          'Har baat par gussa karne wala',
+          'Chup-chaap aur dara hua'
+        ],
+        answerIndex: 0,
+        explanation: '"Confident" ka matlab hota hai aatmavishwasi — jab aapko apne aap par ya kisi result par pakka bharosa ho.'
+      },
+      {
+        type: 'mcq',
+        label: 'Hinglish → English',
+        prompt: '"Woh interview mein bahut aatmavishwasi lag rahi thi." — Iske liye kaunsa English word sahi hai?',
+        focusText: 'Aatmavishwasi / Bharose se bhara',
+        options: ['Confident', 'Confused', 'Sleepy', 'Angry'],
+        optionsAudio: ['Confident', 'Confused', 'Sleepy', 'Angry'],
+        answerIndex: 0,
+        explanation: 'Aatmavishwasi ke liye "Confident" use hota hai. "Confused" matlab uljhan mein hona, aur "Sleepy" matlab neend aana.'
+      },
+      {
+        type: 'listen',
+        label: 'Listen & Choose',
+        prompt: 'Speaker par tap karke English word dhyan se suno, aur uska sahi meaning choose karo:',
+        audioText: 'Confident',
+        options: [
+          'Pakka bharosa rakhne wala',
+          'Samaan udhar lena',
+          'Kaam ko baad mein taalna',
+          'Baat ko badha-chadha kar bolna'
+        ],
+        answerIndex: 0,
+        explanation: 'Suna gaya word "Confident" tha, jiska matlab hai khud par bharosa rakhne wala.'
+      },
+      {
+        type: 'speak',
+        label: 'Speak the Word',
+        prompt: 'Mic button dabao aur is word ko saaf English mein bolo:',
+        targetText: 'Confident',
+        pronounce: 'KON-fi-dent',
+        audioText: 'Confident',
+        hintHi: 'Iska sound teen parts mein bolo: KON - fi - dent.',
+        explanation: 'Bahut badhiya! "Confident" mein stress pehle part "KON" par rakho.'
+      },
+      {
+        type: 'mcq',
+        label: 'Fill in the Blank',
+        prompt: 'Sahi word chun kar sentence complete karo:',
+        focusText: 'I feel very _____ before my presentation.',
+        audioText: 'I feel very confident before my presentation.',
+        options: ['confident', 'confidence', 'borrow', 'hurry'],
+        optionsAudio: ['confident', 'confidence', 'borrow', 'hurry'],
+        answerIndex: 0,
+        explanation: '"I feel very ___" ke baad ek adjective chahiye, isliye "confident" sahi hai. "Confidence" ek noun hai ("I have confidence").'
+      },
+      {
+        type: 'mcq',
+        label: 'Right Usage Check',
+        prompt: 'Kis sentence mein "confident" ka use bilkul sahi hua hai?',
+        singleCol: true,
+        options: [
+          'I am confident about my English speaking.',
+          'She has very confident in her pocket.',
+          'Please confident the door slowly.',
+          'We went to the confident to buy milk.'
+        ],
+        optionsAudio: [
+          'I am confident about my English speaking.',
+          'She has very confident in her pocket.',
+          'Please confident the door slowly.',
+          'We went to the confident to buy milk.'
+        ],
+        answerIndex: 0,
+        explanation: '"Confident" ek feeling/quality batata hai, koi object ya action nahi. "I am confident about..." bilkul sahi pattern hai.'
+      },
+      {
+        type: 'speak',
+        label: 'Speak the Sentence',
+        prompt: 'Is daily-use English sentence ko suno aur phir mic par khud bolo:',
+        targetText: 'I am confident about my future.',
+        audioText: 'I am confident about my future.',
+        hintHi: 'Meaning: Mujhe apne future par pakka bharosa hai.',
+        explanation: 'Shabaash! Roz aise chhote positive sentences bolne se fluency tez badhti hai.'
+      },
+      {
+        type: 'mcq',
+        label: 'Opposite Word (Antonym)',
+        prompt: '"Confident" ka opposite (ulta) word kaunsa hai?',
+        focusText: 'Confident ↔ ?',
+        audioText: 'Confident',
+        options: ['Nervous', 'Sure', 'Happy', 'Ready'],
+        optionsAudio: ['Nervous', 'Sure', 'Happy', 'Ready'],
+        answerIndex: 0,
+        explanation: '"Confident" matlab bharosa hona, aur uska ulta "Nervous" matlab ghabrahat ya dar lagna. "Sure" iska synonym (similar meaning) hai.'
+      },
+      {
+        type: 'scramble',
+        label: 'Spell the Word',
+        prompt: 'Letters ko sahi order mein tap karke "aatmavishwasi" ka English word banao:',
+        targetWord: 'CONFIDENT',
+        hintHi: 'Pronunciation: KON-fi-dent (9 letters)',
+        audioText: 'Confident',
+        explanation: 'Perfect spelling! C-O-N-F-I-D-E-N-T.'
+      },
+      {
+        type: 'speak',
+        label: 'Real-Life Translation',
+        prompt: 'Is Hinglish sentence ko English mein bolo (ya neeche type karo):',
+        focusText: 'Mujhe khud par bharosa hai.',
+        acceptedTargets: ['I am confident in myself.', 'I am confident about myself.', 'I trust myself and I am confident.'],
+        targetText: 'I am confident in myself.',
+        audioText: 'I am confident in myself.',
+        hintHi: 'Start karo: "I am confident in..."',
+        explanation: 'Superb! "I am confident in myself" sabse natural aur powerful daily-use line hai.'
+      }
+    ]
+  },
+
+  /* ===================== LEVEL 2: BORROW (Beginner) ===================== */
+  {
+    id: 'borrow',
+    level: 2,
+    tier: 'beginner',
+    emoji: '🤝',
+    word: 'Borrow',
+    pronounce: 'BOR-roh',
+    pos: 'Verb',
+    shortMeaning: 'Udhar lena (kisi se thodi der ke liye lena)',
+    meanings: [
+      { title: 'Kisi se kuch udhar lena', note: 'Jab aap kisi cheez ya paisa lete hain wapas karne ke irade se.' },
+      { title: 'Idea ya style lena', note: 'Kisi aur se koi thought ya concept lekar use karna.' }
+    ],
+    examples: [
+      { en: 'Can I borrow your pen for a minute?', hi: 'Kya main ek minute ke liye tumhara pen udhar le sakta hoon?' },
+      { en: 'He had to borrow money from his friend.', hi: 'Use apne dost se paise udhar lene pade.' },
+      { en: 'I borrowed this book from the library.', hi: 'Maine yeh kitaab library se udhar li thi.' }
+    ],
+    synonyms: [
+      { word: 'Take temporarily', hi: 'thodi der ke liye lena' },
+      { word: 'Rent', hi: 'kiraye par lena' }
+    ],
+    antonyms: [
+      { word: 'Lend', hi: 'udhar dena' },
+      { word: 'Return', hi: 'wapas karna' }
+    ],
+    tip: 'Bahut zaroori farq: "Borrow" matlab udhar LENA (kisi se). "Lend" matlab udhar DENA (kisi ko). Galat: "Can you borrow me your phone?" — Sahi: "Can I borrow your phone?" ya "Can you lend me your phone?"',
+    questions: [
+      {
+        type: 'mcq',
+        label: 'Meaning Match',
+        prompt: '"Borrow" ka sahi Hinglish meaning kya hota hai?',
+        focusText: 'Borrow',
+        focusSub: 'Pronunciation: BOR-roh',
+        audioText: 'Borrow',
+        options: [
+          'Udhar lena (wapas karne ke liye)',
+          'Kisi ko gift dena',
+          'Hamesha ke liye rakh lena',
+          'Market se bech dena'
+        ],
+        answerIndex: 0,
+        explanation: '"Borrow" ka matlab hota hai kisi se koi cheez ya paisa temporarily udhar LENA.'
+      },
+      {
+        type: 'mcq',
+        label: 'Hinglish → English',
+        prompt: '"Kya main tumhara charger le sakta hoon?" — Kaunsa verb fit hoga?',
+        focusText: 'Udhar lena',
+        options: ['Borrow', 'Lend', 'Lose', 'Throw'],
+        optionsAudio: ['Borrow', 'Lend', 'Lose', 'Throw'],
+        answerIndex: 0,
+        explanation: 'Apne liye lena ho toh "Borrow" use karo. "Lend" ka matlab kisi ko udhar DENA hota hai.'
+      },
+      {
+        type: 'listen',
+        label: 'Listen & Choose',
+        prompt: 'Audio suno aur sahi meaning choose karo:',
+        audioText: 'Borrow',
+        options: [
+          'Kisi se udhar lena',
+          'Bahut tez daudna',
+          'Taareef karna',
+          'Galti se bhool jaana'
+        ],
+        answerIndex: 0,
+        explanation: 'Audio mein "Borrow" bola gaya tha, jiska matlab hai udhar lena.'
+      },
+      {
+        type: 'speak',
+        label: 'Speak the Word',
+        prompt: 'Mic par yeh word clear awaaz mein bolo:',
+        targetText: 'Borrow',
+        pronounce: 'BOR-roh',
+        audioText: 'Borrow',
+        hintHi: 'Last mein "roh" soft bolo: BOR-roh.',
+        explanation: 'Awesome pronunciation! "Borrow" simple aur roz kaam aane wala word hai.'
+      },
+      {
+        type: 'mcq',
+        label: 'Fill in the Blank',
+        prompt: 'Common mistake se bacho aur sahi word choose karo:',
+        focusText: 'Can I _____ your umbrella? It is raining.',
+        audioText: 'Can I borrow your umbrella? It is raining.',
+        options: ['borrow', 'lend', 'sell', 'break'],
+        optionsAudio: ['borrow', 'lend', 'sell', 'break'],
+        answerIndex: 0,
+        explanation: 'Kyunki subject "I" maang raha hai (le raha hai), isliye "Can I borrow..." bilkul sahi hai.'
+      },
+      {
+        type: 'mcq',
+        label: 'Right Usage Check',
+        prompt: 'Kaunsa English sentence grammatically sahi hai?',
+        singleCol: true,
+        options: [
+          'Can I borrow your bike today?',
+          'Can you borrow me your bike today?',
+          'I borrowed him my phone yesterday.',
+          'Please borrow to me 500 rupees.'
+        ],
+        optionsAudio: [
+          'Can I borrow your bike today?',
+          'Can you borrow me your bike today?',
+          'I borrowed him my phone yesterday.',
+          'Please borrow to me 500 rupees.'
+        ],
+        answerIndex: 0,
+        explanation: 'Yaad rakho: "borrow me" galat hai! Lene ke liye "Can I borrow..." aur dene ke liye "Can you lend me..." bolo.'
+      },
+      {
+        type: 'speak',
+        label: 'Speak the Sentence',
+        prompt: 'Yeh request sentence mic par bolo:',
+        targetText: 'Can I borrow your pen for a minute?',
+        audioText: 'Can I borrow your pen for a minute?',
+        hintHi: 'Meaning: Kya main 1 minute ke liye tumhara pen le sakta hoon?',
+        explanation: 'Bilkul polite aur natural English! Office aur college mein yeh line roz kaam aati hai.'
+      },
+      {
+        type: 'mcq',
+        label: 'Opposite Word (Antonym)',
+        prompt: '"Borrow" (udhar lena) ka exact opposite word kaunsa hai?',
+        focusText: 'Borrow ↔ ?',
+        audioText: 'Borrow',
+        options: ['Lend', 'Buy', 'Keep', 'Find'],
+        optionsAudio: ['Lend', 'Buy', 'Keep', 'Find'],
+        answerIndex: 0,
+        explanation: '"Borrow" matlab udhar lena, aur "Lend" matlab udhar dena.'
+      },
+      {
+        type: 'scramble',
+        label: 'Spell the Word',
+        prompt: 'Tiles tap karke "udhar lena" ka word spell karo:',
+        targetWord: 'BORROW',
+        hintHi: 'Dhyan do: ismein double "R" aata hai (6 letters).',
+        audioText: 'Borrow',
+        explanation: 'Correct! B-O-R-R-O-W mein beech mein do R hote hain.'
+      },
+      {
+        type: 'speak',
+        label: 'Real-Life Translation',
+        prompt: 'English mein bolo: "Kya main tumhari book udhar le sakta hoon?"',
+        focusText: 'Kya main tumhari book udhar le sakta hoon?',
+        acceptedTargets: ['Can I borrow your book?', 'May I borrow your book?', 'Could I borrow your book?'],
+        targetText: 'Can I borrow your book?',
+        audioText: 'Can I borrow your book?',
+        hintHi: 'Start karo: "Can I borrow..."',
+        explanation: 'Great job! "Can I borrow your book?" bilkul perfect sentence hai.'
+      }
+    ]
+  },
+
+  /* ===================== LEVEL 3: POLITE (Beginner) ===================== */
+  {
+    id: 'polite',
+    level: 3,
+    tier: 'beginner',
+    emoji: '🙏',
+    word: 'Polite',
+    pronounce: 'puh-LITE',
+    pos: 'Adjective',
+    shortMeaning: 'Tameezdaar / Vinamra / Respect se baat karne wala',
+    meanings: [
+      { title: 'Respect aur pyar se baat karne wala', note: 'Jaise "Please", "Thank you", "Excuse me" bolne wala insaan.' },
+      { title: 'Achhe manners wala behaviour', note: 'Kisi ke saath sabhyata se pesh aana (e.g. "a polite request").' }
+    ],
+    examples: [
+      { en: 'Always be polite to elders and strangers.', hi: 'Badon aur anjaan logon se hamesha tameez se baat karo.' },
+      { en: 'The shopkeeper was very polite and helpful.', hi: 'Dukaandaar bahut vinamra aur madadgaar tha.' },
+      { en: 'She sent a polite message to decline the offer.', hi: 'Usne offer mana karne ke liye ek respect wala message bheja.' }
+    ],
+    synonyms: [
+      { word: 'Respectful', hi: 'izzat dene wala' },
+      { word: 'Kind', hi: 'dayalu / naram dil' }
+    ],
+    antonyms: [
+      { word: 'Rude', hi: 'badtameez / rukha' },
+      { word: 'Impolite', hi: 'bina tameez ke' }
+    ],
+    tip: 'Pronunciation dhyan do: "Polite" ko "PO-lit" mat bolo, "puh-LITE" bolo. "I" ki sound "eye" jaisi hoti hai. Kisi se request karte waqt "Could you please..." bolna sabse polite maana jata hai.',
+    questions: [
+      {
+        type: 'mcq',
+        label: 'Meaning Match',
+        prompt: '"Polite" ka sahi Hinglish meaning kya hai?',
+        focusText: 'Polite',
+        focusSub: 'Pronunciation: puh-LITE',
+        audioText: 'Polite',
+        options: [
+          'Tameezdaar aur respect se baat karne wala',
+          'Chilla kar baat karne wala',
+          'Sirf paison ke baare mein sochne wala',
+          'Bahut tez gaadi chalane wala'
+        ],
+        answerIndex: 0,
+        explanation: '"Polite" ka matlab hai vinamra, tameezdaar aur achhe manners se baat karne wala.'
+      },
+      {
+        type: 'mcq',
+        label: 'Hinglish → English',
+        prompt: '"Hamare teacher sabse tameezdaar aur calm hain." — Sahi word chuno:',
+        focusText: 'Tameezdaar / Vinamra',
+        options: ['Polite', 'Rude', 'Noisy', 'Careless'],
+        optionsAudio: ['Polite', 'Rude', 'Noisy', 'Careless'],
+        answerIndex: 0,
+        explanation: 'Vinamra ke liye "Polite" aata hai. "Rude" iska bilkul ulta (badtameez) hai.'
+      },
+      {
+        type: 'listen',
+        label: 'Listen & Choose',
+        prompt: 'Speaker par tap karo, word suno aur sahi meaning select karo:',
+        audioText: 'Polite',
+        options: [
+          'Respect aur manners wala',
+          'Udas ya akela',
+          'Jaldi mein bhaagna',
+          'Bina soche bolna'
+        ],
+        answerIndex: 0,
+        explanation: 'Word tha "Polite" (puh-LITE) — matlab respect se pesh aane wala.'
+      },
+      {
+        type: 'speak',
+        label: 'Speak the Word',
+        prompt: 'Mic par yeh word sahi pronunciation ke saath bolo:',
+        targetText: 'Polite',
+        pronounce: 'puh-LITE',
+        audioText: 'Polite',
+        hintHi: 'Second part par zor do: puh-LITE.',
+        explanation: 'Nice! "Polite" bolne se aapka impression hamesha classy lagta hai.'
+      },
+      {
+        type: 'mcq',
+        label: 'Fill in the Blank',
+        prompt: 'Blank mein sahi word fit karo:',
+        focusText: 'Saying "please" and "thank you" is very _____.',
+        audioText: 'Saying please and thank you is very polite.',
+        options: ['polite', 'rude', 'hurry', 'late'],
+        optionsAudio: ['polite', 'rude', 'hurry', 'late'],
+        answerIndex: 0,
+        explanation: '"Please" aur "Thank you" bolna achhe manners aur politeness ki pehchan hai.'
+      },
+      {
+        type: 'mcq',
+        label: 'Right Usage Check',
+        prompt: 'Kis sentence mein sabse polite tareeke se paani maanga gaya hai?',
+        singleCol: true,
+        options: [
+          'Could you please give me a glass of water?',
+          'Give me water right now!',
+          'Hey, bring water fast.',
+          'Water! I need it immediately.'
+        ],
+        optionsAudio: [
+          'Could you please give me a glass of water?',
+          'Give me water right now!',
+          'Hey, bring water fast.',
+          'Water! I need it immediately.'
+        ],
+        answerIndex: 0,
+        explanation: '"Could you please..." English mein request karne ka sabse polite tareeka hai. Baaki options rude/order jaise lagte hain.'
+      },
+      {
+        type: 'speak',
+        label: 'Speak the Sentence',
+        prompt: 'Yeh sentence mic button dabakar clear bolo:',
+        targetText: 'We should always be polite to everyone.',
+        audioText: 'We should always be polite to everyone.',
+        hintHi: 'Meaning: Humein sabke saath hamesha tameez se pesh aana chahiye.',
+        explanation: 'Fantastic speaking! Har word saaf aur smooth tha.'
+      },
+      {
+        type: 'mcq',
+        label: 'Opposite Word (Antonym)',
+        prompt: '"Polite" ka opposite word kya hota hai?',
+        focusText: 'Polite ↔ ?',
+        audioText: 'Polite',
+        options: ['Rude', 'Kind', 'Calm', 'Sweet'],
+        optionsAudio: ['Rude', 'Kind', 'Calm', 'Sweet'],
+        answerIndex: 0,
+        explanation: '"Polite" ka ulta "Rude" (badtameez ya rukha) hota hai.'
+      },
+      {
+        type: 'scramble',
+        label: 'Spell the Word',
+        prompt: 'Letter tiles sahi lagao aur "vinamra" ka English word banao:',
+        targetWord: 'POLITE',
+        hintHi: '6 letters: P se start hota hai aur E par khatam.',
+        audioText: 'Polite',
+        explanation: 'Sahi jawab! P-O-L-I-T-E.'
+      },
+      {
+        type: 'speak',
+        label: 'Real-Life Translation',
+        prompt: 'Is line ko English mein bolo (ya type karo):',
+        focusText: 'Woh bahut tameezdaar hai.',
+        acceptedTargets: ['He is very polite.', 'She is very polite.', 'They are very polite.'],
+        targetText: 'He is very polite.',
+        audioText: 'He is very polite.',
+        hintHi: 'Use karo: "He is very..." ya "She is very..."',
+        explanation: 'Zabardast! Kisi ki achhi aadat ki taareef karne ke liye yeh best sentence hai.'
+      }
+    ]
+  },
+
+  /* ===================== LEVEL 4: HURRY (Beginner) ===================== */
+  {
+    id: 'hurry',
+    level: 4,
+    tier: 'beginner',
+    emoji: '🏃',
+    word: 'Hurry',
+    pronounce: 'HUH-ree',
+    pos: 'Verb / Noun',
+    shortMeaning: 'Jaldi karna / Jaldbaazi mein hona',
+    meanings: [
+      { title: 'Tezi se kuch karna (Verb)', note: 'Jaise "Hurry up, we are getting late!"' },
+      { title: 'Jaldbaazi ki halat (Noun)', note: 'Jaise "I am in a hurry" — main jaldi mein hoon.' }
+    ],
+    examples: [
+      { en: 'Hurry up, the bus is leaving!', hi: 'Jaldi karo, bus nikal rahi hai!' },
+      { en: 'Sorry, I cannot talk now. I am in a hurry.', hi: 'Sorry, abhi baat nahi kar sakta. Main jaldi mein hoon.' },
+      { en: 'There is no hurry, take your time.', hi: 'Koi jaldi nahi hai, aaram se apna time lo.' }
+    ],
+    synonyms: [
+      { word: 'Rush', hi: 'bhaag-daud / jaldi' },
+      { word: 'Be quick', hi: 'tez ho jaana' }
+    ],
+    antonyms: [
+      { word: 'Slow down', hi: 'dheeme hona' },
+      { word: 'Relax', hi: 'aaram karna' }
+    ],
+    tip: 'Important grammar: Hamesha "I am in a hurry" bolo ("in hurry" bina "a" ke incomplete hai). Aur kisi ko rokne ke liye bolo: "No hurry, take your time!"',
+    questions: [
+      {
+        type: 'mcq',
+        label: 'Meaning Match',
+        prompt: '"Hurry" ka sahi Hinglish meaning kya hai?',
+        focusText: 'Hurry',
+        focusSub: 'Pronunciation: HUH-ree',
+        audioText: 'Hurry',
+        options: [
+          'Jaldi karna ya jaldbaazi',
+          'Aaram se sona',
+          'Kisi ka intezaar karna',
+          'Galti maaf karna'
+        ],
+        answerIndex: 0,
+        explanation: '"Hurry" matlab jaldi karna (verb) ya jaldi mein hona ("in a hurry").'
+      },
+      {
+        type: 'mcq',
+        label: 'Hinglish → English',
+        prompt: '"Main jaldi mein hoon" ko English mein kya bolte hain?',
+        focusText: 'Main jaldi mein hoon',
+        options: ['I am in a hurry.', 'I am in a slow.', 'I have a polite.', 'I am borrow.'],
+        optionsAudio: ['I am in a hurry.', 'I am in a slow.', 'I have a polite.', 'I am borrow.'],
+        answerIndex: 0,
+        explanation: 'Hamesha "I am in a hurry" bolna chahiye — beech mein "a" zaroor aata hai.'
+      },
+      {
+        type: 'listen',
+        label: 'Listen & Choose',
+        prompt: 'Audio suno aur sahi meaning choose karo:',
+        audioText: 'Hurry up',
+        options: [
+          'Jaldi karo!',
+          'Chup ho jao!',
+          'Wapas aa jao!',
+          'Baith jao!'
+        ],
+        answerIndex: 0,
+        explanation: '"Hurry up" ek bahut common phrase hai jiska matlab hota hai "Jaldi karo!"'
+      },
+      {
+        type: 'speak',
+        label: 'Speak the Word',
+        prompt: 'Mic button tap karo aur yeh phrase bolo:',
+        targetText: 'Hurry up',
+        pronounce: 'HUH-ree up',
+        audioText: 'Hurry up',
+        hintHi: 'Smooth aur energetic awaaz mein bolo: "Hurry up".',
+        explanation: 'Great energy! Subah college ya office nikalte waqt yeh phrase har jagah use hota hai.'
+      },
+      {
+        type: 'mcq',
+        label: 'Fill in the Blank',
+        prompt: 'Sahi preposition/phrase choose karke sentence poora karo:',
+        focusText: 'There is no _____. Take your time.',
+        audioText: 'There is no hurry. Take your time.',
+        options: ['hurry', 'borrow', 'polite', 'confident'],
+        optionsAudio: ['hurry', 'borrow', 'polite', 'confident'],
+        answerIndex: 0,
+        explanation: '"There is no hurry" matlab "Koi jaldi nahi hai, aaram se karo."'
+      },
+      {
+        type: 'mcq',
+        label: 'Right Usage Check',
+        prompt: 'Kaunsa sentence bilkul correct hai?',
+        singleCol: true,
+        options: [
+          'She left the house in a hurry.',
+          'She left the house on a hurry.',
+          'Please hurry down the train.',
+          'I hurry to angry yesterday.'
+        ],
+        optionsAudio: [
+          'She left the house in a hurry.',
+          'She left the house on a hurry.',
+          'Please hurry down the train.',
+          'I hurry to angry yesterday.'
+        ],
+        answerIndex: 0,
+        explanation: 'Sahi preposition "in" hota hai: "in a hurry" (not "on a hurry").'
+      },
+      {
+        type: 'speak',
+        label: 'Speak the Sentence',
+        prompt: 'Yeh useful daily sentence English mein bolo:',
+        targetText: 'Sorry, I am in a hurry today.',
+        audioText: 'Sorry, I am in a hurry today.',
+        hintHi: 'Meaning: Maaf karna, aaj main jaldi mein hoon.',
+        explanation: 'Ekdam natural! Jab kisi se phone par jaldi baat khatam karni ho toh yeh line bolo.'
+      },
+      {
+        type: 'mcq',
+        label: 'Similar Word (Synonym)',
+        prompt: '"Hurry" ke sabse kareeb (same meaning) wala word kaunsa hai?',
+        focusText: 'Hurry ≈ ?',
+        audioText: 'Hurry',
+        options: ['Rush', 'Wait', 'Rest', 'Hide'],
+        optionsAudio: ['Rush', 'Wait', 'Rest', 'Hide'],
+        answerIndex: 0,
+        explanation: '"Rush" ka matlab bhi jaldi ya bhaag-daud hota hai (e.g. "I am in a rush").'
+      },
+      {
+        type: 'scramble',
+        label: 'Spell the Word',
+        prompt: 'Letters sahi sequence mein tap karke "jaldi" ka English word banao:',
+        targetWord: 'HURRY',
+        hintHi: '5 letters, beech mein double "R" aata hai.',
+        audioText: 'Hurry',
+        explanation: 'Right spelling! H-U-R-R-Y.'
+      },
+      {
+        type: 'speak',
+        label: 'Real-Life Translation',
+        prompt: 'English mein bolo: "Koi jaldi nahi hai, aaram se karo."',
+        focusText: 'Koi jaldi nahi hai, aaram se karo.',
+        acceptedTargets: ['There is no hurry, take your time.', 'No hurry, take your time.', 'There is no rush, take your time.'],
+        targetText: 'There is no hurry, take your time.',
+        audioText: 'There is no hurry, take your time.',
+        hintHi: 'Use karo: "There is no hurry..."',
+        explanation: 'Wah! Yeh bahut hi polite aur helpful English sentence hai.'
+      }
+    ]
+  },
+
+  /* ===================== LEVEL 5: PROMISE (Beginner) ===================== */
+  {
+    id: 'promise',
+    level: 5,
+    tier: 'beginner',
+    emoji: '🤞',
+    word: 'Promise',
+    pronounce: 'PROM-is',
+    pos: 'Verb / Noun',
+    shortMeaning: 'Waada karna / Pakka yakeen dena',
+    meanings: [
+      { title: 'Kisi se waada karna (Verb)', note: 'Pakka bolna ki aap koi kaam zaroor karoge (e.g. "I promise to help you").' },
+      { title: 'Waada / Vachan (Noun)', note: 'Jaise "Keep your promise" (apna waada nibhao) ya "Break a promise" (waada todna).' }
+    ],
+    examples: [
+      { en: 'I promise I will never lie to you.', hi: 'Main waada karta hoon ki tumse kabhi jhoot nahi bolunga.' },
+      { en: 'Always keep your promise.', hi: 'Hamesha apna waada nibhao.' },
+      { en: 'She made a promise to study every day.', hi: 'Usne roz padhne ka waada kiya.' }
+    ],
+    synonyms: [
+      { word: 'Assure', hi: 'bharosa dilana' },
+      { word: 'Commit', hi: 'pakki zimmedari lena' }
+    ],
+    antonyms: [
+      { word: 'Break a promise', hi: 'waada todna' },
+      { word: 'Deny', hi: 'mana kar dena' }
+    ],
+    tip: 'Dhyan rakho: Waada karne ke liye "make a promise" bolte hain ("do a promise" nahi). Aur waada nibhane ke liye "keep a promise" use hota hai!',
+    questions: [
+      {
+        type: 'mcq',
+        label: 'Meaning Match',
+        prompt: '"Promise" ka sahi meaning kya hai?',
+        focusText: 'Promise',
+        focusSub: 'Pronunciation: PROM-is',
+        audioText: 'Promise',
+        options: [
+          'Waada karna / pakka vachan dena',
+          'Kisi ko bhool jaana',
+          'Chupke se nikal jaana',
+          'Jor se hasna'
+        ],
+        answerIndex: 0,
+        explanation: '"Promise" ka matlab hota hai pakka waada karna ya bharosa dena.'
+      },
+      {
+        type: 'mcq',
+        label: 'Hinglish → English',
+        prompt: '"Apna waada nibhao" — Sahi English phrase kaunsa hai?',
+        focusText: 'Apna waada nibhao',
+        options: ['Keep your promise', 'Do your promise', 'Borrow your promise', 'Run your promise'],
+        optionsAudio: ['Keep your promise', 'Do your promise', 'Borrow your promise', 'Run your promise'],
+        answerIndex: 0,
+        explanation: 'English mein waada nibhane ke liye "Keep a promise" bolte hain, "do" nahi.'
+      },
+      {
+        type: 'listen',
+        label: 'Listen & Choose',
+        prompt: 'Speaker suno aur batao iska meaning kya hai:',
+        audioText: 'Promise',
+        options: [
+          'Waada / pakka vachan',
+          'Mausam ka badalna',
+          'Bina soche kharcha karna',
+          'Der se pahunchna'
+        ],
+        answerIndex: 0,
+        explanation: 'Word tha "Promise" (PROM-is), matlab waada.'
+      },
+      {
+        type: 'speak',
+        label: 'Speak the Word',
+        prompt: 'Mic par yeh word clear awaaz mein bolo:',
+        targetText: 'Promise',
+        pronounce: 'PROM-is',
+        audioText: 'Promise',
+        hintHi: 'Last mein "is" chhota bolo, "ize" nahi.',
+        explanation: 'Sahi pronunciation! PROM-is.'
+      },
+      {
+        type: 'mcq',
+        label: 'Fill in the Blank',
+        prompt: 'Sahi verb chuno:',
+        focusText: 'Please don\'t _____ your promise.',
+        audioText: "Please don't break your promise.",
+        options: ['break', 'sleep', 'eat', 'borrow'],
+        optionsAudio: ['break', 'sleep', 'eat', 'borrow'],
+        answerIndex: 0,
+        explanation: 'Waada todne ke liye "break a promise" use hota hai.'
+      },
+      {
+        type: 'mcq',
+        label: 'Right Usage Check',
+        prompt: 'Kis sentence mein "promise" sahi tarah use hua hai?',
+        singleCol: true,
+        options: [
+          'He made a promise to come on time.',
+          'He did a promise to come on time.',
+          'She promised me a big table yesterday.',
+          'I promise of coming tomorrow.'
+        ],
+        optionsAudio: [
+          'He made a promise to come on time.',
+          'He did a promise to come on time.',
+          'She promised me a big table yesterday.',
+          'I promise of coming tomorrow.'
+        ],
+        answerIndex: 0,
+        explanation: 'Natural English mein "make a promise" ya "promise to + verb" bolte hain ("do a promise" galat hai).'
+      },
+      {
+        type: 'speak',
+        label: 'Speak the Sentence',
+        prompt: 'Is sentence ko suno aur phir mic par bolo:',
+        targetText: 'I promise to practice English every day.',
+        audioText: 'I promise to practice English every day.',
+        hintHi: 'Meaning: Main waada karta hoon ki roz English practice karunga.',
+        explanation: 'Shabaash! Ab is waade ko roz nibhaana bhi hai!'
+      },
+      {
+        type: 'mcq',
+        label: 'Similar Phrase',
+        prompt: '"Make a promise" ke opposite (ulte) matlab wala phrase kaunsa hai?',
+        focusText: 'Keep a promise ↔ ?',
+        audioText: 'Keep a promise',
+        options: ['Break a promise', 'Hear a promise', 'Write a promise', 'Read a promise'],
+        optionsAudio: ['Break a promise', 'Hear a promise', 'Write a promise', 'Read a promise'],
+        answerIndex: 0,
+        explanation: '"Keep a promise" matlab waada nibhana, aur "Break a promise" matlab waada tod dena.'
+      },
+      {
+        type: 'scramble',
+        label: 'Spell the Word',
+        prompt: 'Letters arrange karke "waada" ka word banao:',
+        targetWord: 'PROMISE',
+        hintHi: '7 letters: P-R-O se start hota hai.',
+        audioText: 'Promise',
+        explanation: 'Awesome! P-R-O-M-I-S-E.'
+      },
+      {
+        type: 'speak',
+        label: 'Real-Life Translation',
+        prompt: 'English mein bolo: "Main waada karta hoon ki main madad karunga."',
+        focusText: 'Main waada karta hoon ki main madad karunga.',
+        acceptedTargets: ['I promise I will help.', 'I promise I will help you.', 'I promise to help you.', 'I promise to help.'],
+        targetText: 'I promise I will help you.',
+        audioText: 'I promise I will help you.',
+        hintHi: 'Start karo: "I promise I will..."',
+        explanation: 'Beginner Tier complete! Level 5 clear karne ke liye badhai!'
+      }
+    ]
+  },
+
+  /* ===================== LEVEL 6: RELIABLE (Intermediate) ===================== */
+  {
+    id: 'reliable',
+    level: 6,
+    tier: 'intermediate',
+    emoji: '🛡️',
+    word: 'Reliable',
+    pronounce: 'ri-LIE-uh-bul',
+    pos: 'Adjective',
+    shortMeaning: 'Bharosemand / Jis par aankh band karke depend kar sako',
+    meanings: [
+      { title: 'Bharosemand insaan', note: 'Jo apna kaam time par aur sahi se kare, dhoka na de.' },
+      { title: 'Trustworthy cheez / source', note: 'Jaise "a reliable car" (jo beech raaste mein kharab na ho) ya "reliable news".' }
+    ],
+    examples: [
+      { en: 'Rahul is my most reliable friend.', hi: 'Rahul mera sabse bharosemand dost hai.' },
+      { en: 'We need a reliable internet connection for work.', hi: 'Humein kaam ke liye ek bharosemand internet connection chahiye.' },
+      { en: 'Always check if the news source is reliable.', hi: 'Hamesha check karo ki khabar ka source bharosemand hai ya nahi.' }
+    ],
+    synonyms: [
+      { word: 'Dependable', hi: 'nirbhar rehne layak' },
+      { word: 'Trustworthy', hi: 'vishwas ke layak' }
+    ],
+    antonyms: [
+      { word: 'Unreliable', hi: 'bharose ke layak nahi' },
+      { word: 'Careless', hi: 'laparwah' }
+    ],
+    tip: '"Reliable" ka verb form "rely on" hota hai — matlab "par bharosa karna" (e.g. "You can rely on me"). Note: "reliable" logon aur machines dono ke liye use hota hai!',
+    questions: [
+      {
+        type: 'mcq',
+        label: 'Meaning Match',
+        prompt: '"Reliable" word ka sahi matlab kya hota hai?',
+        focusText: 'Reliable',
+        focusSub: 'Pronunciation: ri-LIE-uh-bul',
+        audioText: 'Reliable',
+        options: [
+          'Bharosemand, jis par depend kar sakte hain',
+          'Jo hamesha late aata ho',
+          'Jo bahut mehenga ho',
+          'Jo bahut jald toot jaaye'
+        ],
+        answerIndex: 0,
+        explanation: '"Reliable" ka matlab hai bharosemand aur steady — chahe koi insaan ho ya koi product/service.'
+      },
+      {
+        type: 'mcq',
+        label: 'Hinglish → English',
+        prompt: '"Mujhe ek bharosemand phone chahiye jo hang na ho." — Kaunsa word best hai?',
+        focusText: 'Bharosemand (trustable & consistent)',
+        options: ['Reliable', 'Polite', 'Hurry', 'Reluctant'],
+        optionsAudio: ['Reliable', 'Polite', 'Hurry', 'Reluctant'],
+        answerIndex: 0,
+        explanation: 'Machine/service/insaan jo har baar sahi kaam kare, uske liye "Reliable" use karte hain.'
+      },
+      {
+        type: 'listen',
+        label: 'Listen & Choose',
+        prompt: 'Speaker play karo aur word sun kar meaning choose karo:',
+        audioText: 'Reliable',
+        options: [
+          'Bharosemand / Dependable',
+          'Jaldi karne wala',
+          'Sharminda mehsoos karna',
+          'Baad ke liye taalna'
+        ],
+        answerIndex: 0,
+        explanation: 'Word tha "Reliable" (ri-LIE-uh-bul) — bharosemand.'
+      },
+      {
+        type: 'speak',
+        label: 'Speak the Word',
+        prompt: 'Mic par yeh intermediate word clear bolo:',
+        targetText: 'Reliable',
+        pronounce: 'ri-LIE-uh-bul',
+        audioText: 'Reliable',
+        hintHi: 'Middle part "LIE" par thoda zor do: ri-LIE-uh-bul.',
+        explanation: 'Mast pronunciation! Interviews mein khud ko "reliable" batana bahut positive lagta hai.'
+      },
+      {
+        type: 'mcq',
+        label: 'Fill in the Blank',
+        prompt: 'Sentence mein sahi word lagao:',
+        focusText: 'Do not share news from an _____ website.',
+        audioText: 'Do not share news from an unreliable website.',
+        options: ['unreliable', 'reliable', 'polite', 'confident'],
+        optionsAudio: ['unreliable', 'reliable', 'polite', 'confident'],
+        answerIndex: 0,
+        explanation: '"an" aur negative context ("Do not share") dekho! Isliye "unreliable" (bharose ke layak nahi) bilkul sahi hai.'
+      },
+      {
+        type: 'mcq',
+        label: 'Right Usage Check',
+        prompt: 'Kaunsa sentence bilkul sahi hai?',
+        singleCol: true,
+        options: [
+          'She is a very reliable team member.',
+          'Please reliable the door before sleeping.',
+          'He gave me a reliable to eat.',
+          'They are relying to me yesterday.'
+        ],
+        optionsAudio: [
+          'She is a very reliable team member.',
+          'Please reliable the door before sleeping.',
+          'He gave me a reliable to eat.',
+          'They are relying to me yesterday.'
+        ],
+        answerIndex: 0,
+        explanation: '"Reliable" ek adjective hai jo noun (jaise team member, car, source) ki quality batata hai.'
+      },
+      {
+        type: 'speak',
+        label: 'Speak the Sentence',
+        prompt: 'Office ya dosti mein kaam aane wali yeh line bolo:',
+        targetText: 'You can always rely on me.',
+        audioText: 'You can always rely on me.',
+        hintHi: 'Meaning: Tum hamesha mujh par bharosa kar sakte ho.',
+        explanation: 'Super confident! "Rely on" ka matlab hota hai "depend/bharosa karna".'
+      },
+      {
+        type: 'mcq',
+        label: 'Similar Word (Synonym)',
+        prompt: '"Reliable" ka synonym (same meaning word) kaunsa hai?',
+        focusText: 'Reliable ≈ ?',
+        audioText: 'Reliable',
+        options: ['Dependable', 'Lazy', 'Awkward', 'Fake'],
+        optionsAudio: ['Dependable', 'Lazy', 'Awkward', 'Fake'],
+        answerIndex: 0,
+        explanation: '"Dependable" matlab jis par depend (bharosa) kiya ja sake — bilkul "reliable" jaisa.'
+      },
+      {
+        type: 'scramble',
+        label: 'Spell the Word',
+        prompt: 'Tiles tap karke "bharosemand" ka word banao:',
+        targetWord: 'RELIABLE',
+        hintHi: '8 letters: R-E-L-I se start hota hai.',
+        audioText: 'Reliable',
+        explanation: 'Excellent! R-E-L-I-A-B-L-E.'
+      },
+      {
+        type: 'speak',
+        label: 'Real-Life Translation',
+        prompt: 'English mein bolo: "Woh ek bahut bharosemand dost hai."',
+        focusText: 'Woh ek bahut bharosemand dost hai.',
+        acceptedTargets: ['He is a very reliable friend.', 'She is a very reliable friend.', 'He is a reliable friend.', 'She is a reliable friend.'],
+        targetText: 'He is a very reliable friend.',
+        audioText: 'He is a very reliable friend.',
+        hintHi: 'Use karo: "He is a very reliable..."',
+        explanation: 'Perfect! Intermediate vocabulary ab strong ho rahi hai.'
+      }
+    ]
+  },
+
+  /* ===================== LEVEL 7: POSTPONE (Intermediate) ===================== */
+  {
+    id: 'postpone',
+    level: 7,
+    tier: 'intermediate',
+    emoji: '📅',
+    word: 'Postpone',
+    pronounce: 'post-POHN',
+    pos: 'Verb',
+    shortMeaning: 'Aage ke liye taalna / Baad mein rakhna',
+    meanings: [
+      { title: 'Kisi event ya meeting ko baad ki date par rakhna', note: 'Cancel nahi karna, sirf aage badha dena (jaise "postpone to Monday").' },
+      { title: 'Kaam ko der se karna (Put off)', note: 'Aaj karne ke bajay kal par chhod dena.' }
+    ],
+    examples: [
+      { en: 'We had to postpone the meeting because of rain.', hi: 'Baarish ki wajah se humein meeting aage ke liye taalni padi.' },
+      { en: 'Please do not postpone your study plan.', hi: 'Please apna study plan aage mat taalo.' },
+      { en: 'The exam has been postponed until next Friday.', hi: 'Exam agle Friday tak ke liye postpone kar diya gaya hai.' }
+    ],
+    synonyms: [
+      { word: 'Delay', hi: 'der karna / aage badhana' },
+      { word: 'Put off', hi: 'baad mein rakhna' }
+    ],
+    antonyms: [
+      { word: 'Prepone', hi: 'pehle kar dena (Indian English)' },
+      { word: 'Continue', hi: 'jaari rakhna' }
+    ],
+    tip: 'Important farq: "Cancel" matlab hamesha ke liye band karna. "Postpone" matlab band nahi, bas aage ki date par le jaana! Aur "postpone" ke baad seedha verb+ing aata hai (e.g. "postpone going").',
+    questions: [
+      {
+        type: 'mcq',
+        label: 'Meaning Match',
+        prompt: '"Postpone" ka exact Hinglish meaning kya hai?',
+        focusText: 'Postpone',
+        focusSub: 'Pronunciation: post-POHN',
+        audioText: 'Postpone',
+        options: [
+          'Baad ke liye taalna / aage ki date par rakhna',
+          'Hamesha ke liye khatam karna',
+          'Time se pehle khatam karna',
+          'Sabko invite bhejna'
+        ],
+        answerIndex: 0,
+        explanation: '"Postpone" ka matlab hota hai kisi plan ko cancel kiye bina baad mein rakhna.'
+      },
+      {
+        type: 'mcq',
+        label: 'Hinglish → English',
+        prompt: '"Baarish ki wajah se match kal tak taal diya gaya." — Best verb chuno:',
+        focusText: 'Aage ke liye taalna',
+        options: ['Postponed', 'Borrowed', 'Promised', 'Celebrated'],
+        optionsAudio: ['Postponed', 'Borrowed', 'Promised', 'Celebrated'],
+        answerIndex: 0,
+        explanation: 'Aage ki date/time par le jaane ke liye "postponed" sahi word hai.'
+      },
+      {
+        type: 'listen',
+        label: 'Listen & Choose',
+        prompt: 'Audio suno aur sahi meaning choose karo:',
+        audioText: 'Postpone',
+        options: [
+          'Aage ke liye taalna',
+          'Aatmavishwas dikhana',
+          'Mafi maangna',
+          'Sharminda hona'
+        ],
+        answerIndex: 0,
+        explanation: 'Audio mein "Postpone" tha — baad ke liye taalna.'
+      },
+      {
+        type: 'speak',
+        label: 'Speak the Word',
+        prompt: 'Mic button dabao aur yeh word bolo:',
+        targetText: 'Postpone',
+        pronounce: 'post-POHN',
+        audioText: 'Postpone',
+        hintHi: 'Second part "POHN" ko clear aur thoda lamba bolo.',
+        explanation: 'Great! "Postpone" office emails aur college chats mein roz aata hai.'
+      },
+      {
+        type: 'mcq',
+        label: 'Fill in the Blank',
+        prompt: 'Sahi word chun kar sentence complete karo:',
+        focusText: 'Never _____ today\'s work until tomorrow.',
+        audioText: "Never postpone today's work until tomorrow.",
+        options: ['postpone', 'reliable', 'polite', 'hurry'],
+        optionsAudio: ['postpone', 'reliable', 'polite', 'hurry'],
+        answerIndex: 0,
+        explanation: 'Aaj ka kaam kal par mat taalo — "Never postpone today\'s work until tomorrow."'
+      },
+      {
+        type: 'mcq',
+        label: 'Right Usage Check',
+        prompt: '"Cancel" aur "Postpone" mein farq samajh kar sahi sentence chuno:',
+        singleCol: true,
+        options: [
+          'The trip is postponed to next Sunday.',
+          'The trip is postponed forever and will never happen.',
+          'I postponed a cup of hot tea.',
+          'She is very postpone today.'
+        ],
+        optionsAudio: [
+          'The trip is postponed to next Sunday.',
+          'The trip is postponed forever and will never happen.',
+          'I postponed a cup of hot tea.',
+          'She is very postpone today.'
+        ],
+        answerIndex: 0,
+        explanation: 'Forever band hone ke liye "cancelled" bolte hain. Jab new date (next Sunday) ho, tab "postponed" sahi hai.'
+      },
+      {
+        type: 'speak',
+        label: 'Speak the Sentence',
+        prompt: 'Yeh professional line mic par bolo:',
+        targetText: 'Can we postpone the meeting to tomorrow?',
+        audioText: 'Can we postpone the meeting to tomorrow?',
+        hintHi: 'Meaning: Kya hum meeting kal tak aage badha sakte hain?',
+        explanation: 'Ekdam pro-level office English!'
+      },
+      {
+        type: 'mcq',
+        label: 'Similar Phrase',
+        prompt: '"Postpone" ka common phrasal verb (same meaning) kaunsa hai?',
+        focusText: 'Postpone ≈ ?',
+        audioText: 'Postpone',
+        options: ['Put off', 'Put on', 'Give up', 'Wake up'],
+        optionsAudio: ['Put off', 'Put on', 'Give up', 'Wake up'],
+        answerIndex: 0,
+        explanation: '"Put off" ka matlab bhi kaam ya event ko aage taalna hota hai. "Put on" matlab kapde pehenna.'
+      },
+      {
+        type: 'scramble',
+        label: 'Spell the Word',
+        prompt: 'Letters sahi order mein lagao:',
+        targetWord: 'POSTPONE',
+        hintHi: '8 letters: "POST" + "PONE".',
+        audioText: 'Postpone',
+        explanation: 'Yaad rakhna aasaan hai: POST + PONE = POSTPONE.'
+      },
+      {
+        type: 'speak',
+        label: 'Real-Life Translation',
+        prompt: 'English mein bolo: "Humein plan aage taalna pada."',
+        focusText: 'Humein plan aage taalna pada.',
+        acceptedTargets: ['We had to postpone the plan.', 'We had to postpone our plan.', 'We postponed the plan.'],
+        targetText: 'We had to postpone the plan.',
+        audioText: 'We had to postpone the plan.',
+        hintHi: 'Start karo: "We had to postpone..."',
+        explanation: 'Zabardast! Real conversation mein yeh sentence bahut use hota hai.'
+      }
+    ]
+  },
+
+  /* ===================== LEVEL 8: EMBARRASSED (Intermediate) ===================== */
+  {
+    id: 'embarrassed',
+    level: 8,
+    tier: 'intermediate',
+    emoji: '😳',
+    word: 'Embarrassed',
+    pronounce: 'em-BA-rust',
+    pos: 'Adjective',
+    shortMeaning: 'Sharminda / Ajeeb ya awkward feel karna',
+    meanings: [
+      { title: 'Kisi galti ya ajeeb situation se sharminda hona', note: 'Jab sabke saamne kuch awkward ho jaye aur chehra laal pad jaye.' },
+      { title: 'Uncomfortable / uneasy feel karna', note: 'Kisi ki tareef ya comment se thoda jhep jaana.' }
+    ],
+    examples: [
+      { en: 'I felt embarrassed when I forgot his name.', hi: 'Jab main uska naam bhool gaya toh mujhe bahut sharminda feel hua.' },
+      { en: 'Do not be embarrassed to make mistakes while learning.', hi: 'Seekhte waqt galtiyan karne se bilkul mat sharmao.' },
+      { en: 'She looked embarrassed after dropping her coffee.', hi: 'Apni coffee girane ke baad woh thodi awkward/sharminda lagi.' }
+    ],
+    synonyms: [
+      { word: 'Awkward', hi: 'ajeeb / asahaj' },
+      { word: 'Ashamed', hi: 'sharminda' }
+    ],
+    antonyms: [
+      { word: 'Proud', hi: 'garv mehsoos karna' },
+      { word: 'Comfortable', hi: 'aaramdayak / comfortable' }
+    ],
+    tip: 'Spelling trick: Double R aur double S! em-ba-RR-a-SS-ed. Aur farq: "Embarrassed" = aap khud sharminda ho. "Embarrassing" = woh situation sharmnak hai (e.g. "It was an embarrassing moment").',
+    questions: [
+      {
+        type: 'mcq',
+        label: 'Meaning Match',
+        prompt: '"Embarrassed" ka sahi Hinglish meaning kya hai?',
+        focusText: 'Embarrassed',
+        focusSub: 'Pronunciation: em-BA-rust',
+        audioText: 'Embarrassed',
+        options: [
+          'Sharminda ya awkward mehsoos karna',
+          'Bahut garv aur khushi feel karna',
+          'Kisi se ladai karna',
+          'Bahut bhookha hona'
+        ],
+        answerIndex: 0,
+        explanation: 'Sabke saamne kuch ajeeb hone par jo awkward/sharminda feeling aati hai, use "embarrassed" kehte hain.'
+      },
+      {
+        type: 'mcq',
+        label: 'Hinglish → English',
+        prompt: '"English bolte waqt galti hone se sharminda mat ho." — Kaunsa word aayega?',
+        focusText: 'Sharminda / Jhepna',
+        options: ['Embarrassed', 'Reliable', 'Postponed', 'Convenient'],
+        optionsAudio: ['Embarrassed', 'Reliable', 'Postponed', 'Convenient'],
+        answerIndex: 0,
+        explanation: 'Sharminda feel karne ke liye "embarrassed" use hota hai.'
+      },
+      {
+        type: 'listen',
+        label: 'Listen & Choose',
+        prompt: 'Speaker play karke word suno aur sahi meaning choose karo:',
+        audioText: 'Embarrassed',
+        options: [
+          'Sharminda / awkward feel karna',
+          'Tezi se daudna',
+          'Promise nibhana',
+          'Pakka yakeen rakhna'
+        ],
+        answerIndex: 0,
+        explanation: 'Word tha "Embarrassed" — double R aur double S ke saath!'
+      },
+      {
+        type: 'speak',
+        label: 'Speak the Word',
+        prompt: 'Mic par yeh word clear pronunciation mein bolo:',
+        targetText: 'Embarrassed',
+        pronounce: 'em-BA-rust',
+        audioText: 'Embarrassed',
+        hintHi: 'Last mein "ed" ko "t" jaisa soft bolo: em-BA-rust.',
+        explanation: 'Bahut achha! Is word ka end "rust" sound jaisa hota hai, "red" nahi.'
+      },
+      {
+        type: 'mcq',
+        label: 'Fill in the Blank',
+        prompt: 'Embarrassed vs Embarrassing — sahi form choose karo:',
+        focusText: 'Forgetting my password in public was really _____.',
+        audioText: 'Forgetting my password in public was really embarrassing.',
+        options: ['embarrassing', 'embarrassed', 'polite', 'hurry'],
+        optionsAudio: ['embarrassing', 'embarrassed', 'polite', 'hurry'],
+        answerIndex: 0,
+        explanation: 'Situation/moment ke liye "-ing" lagta hai ("embarrassing moment"). Insaan ki feeling ke liye "-ed" ("I felt embarrassed").'
+      },
+      {
+        type: 'mcq',
+        label: 'Right Usage Check',
+        prompt: 'Kis sentence mein "embarrassed" sahi use hua hai?',
+        singleCol: true,
+        options: [
+          'I was embarrassed when my phone rang loudly in class.',
+          'The movie was very embarrassed to watch.',
+          'Please embarrassed the table quickly.',
+          'She bought a new embarrassed yesterday.'
+        ],
+        optionsAudio: [
+          'I was embarrassed when my phone rang loudly in class.',
+          'The movie was very embarrassed to watch.',
+          'Please embarrassed the table quickly.',
+          'She bought a new embarrassed yesterday.'
+        ],
+        answerIndex: 0,
+        explanation: 'Feeling bataane ke liye person + was/felt + embarrassed bilkul sahi pattern hai.'
+      },
+      {
+        type: 'speak',
+        label: 'Speak the Sentence',
+        prompt: 'Yeh motivating English line mic par bolo:',
+        targetText: 'Do not feel embarrassed to speak English.',
+        audioText: 'Do not feel embarrassed to speak English.',
+        hintHi: 'Meaning: English bolne mein sharminda feel mat karo.',
+        explanation: 'Bilkul sahi baat! Confidence practice se hi aata hai.'
+      },
+      {
+        type: 'mcq',
+        label: 'Opposite Word (Antonym)',
+        prompt: '"Embarrassed" ka opposite feeling kya hai?',
+        focusText: 'Embarrassed ↔ ?',
+        audioText: 'Embarrassed',
+        options: ['Proud', 'Shy', 'Awkward', 'Nervous'],
+        optionsAudio: ['Proud', 'Shy', 'Awkward', 'Nervous'],
+        answerIndex: 0,
+        explanation: '"Embarrassed" matlab sharminda hona, aur "Proud" matlab garv mehsoos karna.'
+      },
+      {
+        type: 'scramble',
+        label: 'Spell the Word',
+        prompt: 'Tricky spelling challenge! Double R aur Double S yaad rakhna:',
+        targetWord: 'EMBARRASSED',
+        hintHi: '11 letters: E-M-B-A-R-R-A-S-S-E-D',
+        audioText: 'Embarrassed',
+        explanation: 'Champions level spelling! Tumne tricky double R aur double S pakad liya.'
+      },
+      {
+        type: 'speak',
+        label: 'Real-Life Translation',
+        prompt: 'English mein bolo: "Mujhe bahut sharminda feel hua."',
+        focusText: 'Mujhe bahut sharminda feel hua.',
+        acceptedTargets: ['I felt very embarrassed.', 'I felt so embarrassed.', 'I was very embarrassed.'],
+        targetText: 'I felt very embarrassed.',
+        audioText: 'I felt very embarrassed.',
+        hintHi: 'Use karo: "I felt very..."',
+        explanation: 'Awesome! Level 8 clear!'
+      }
+    ]
+  },
+
+  /* ===================== LEVEL 9: APPRECIATE (Intermediate) ===================== */
+  {
+    id: 'appreciate',
+    level: 9,
+    tier: 'intermediate',
+    emoji: '🙌',
+    word: 'Appreciate',
+    pronounce: 'uh-PREE-shee-ayt',
+    pos: 'Verb',
+    shortMeaning: 'Qadr karna / Dil se shukriya ya taareef karna',
+    meanings: [
+      { title: 'Kisi ki help ya effort ki qadr karna', note: 'Sirf "thanks" se zyada classy aur dil se thank-you bolna.' },
+      { title: 'Kisi baat ki gehrai samajhna', note: 'Situation ya value ko sahi se recognize karna.' },
+      { title: 'Value/keemat badhna', note: 'Finance mein: "The property value appreciated over time."' }
+    ],
+    examples: [
+      { en: 'I really appreciate your help today.', hi: 'Main aaj tumhari madad ki dil se qadr karta hoon.' },
+      { en: 'We appreciate your patience while waiting.', hi: 'Intezaar karne ke dauran aapke sabr ka shukriya.' },
+      { en: 'She always appreciates honest feedback.', hi: 'Woh hamesha imaandaar feedback ki qadr karti hai.' }
+    ],
+    synonyms: [
+      { word: 'Value', hi: 'qadr / value karna' },
+      { word: 'Be grateful for', hi: 'aabhaari / shukrguzaar hona' }
+    ],
+    antonyms: [
+      { word: 'Ignore', hi: 'nazarandaaz karna' },
+      { word: 'Criticize', hi: 'buraai / aalochana karna' }
+    ],
+    tip: 'Pro tip: "I appreciate you" se bhi zyada natural English hai "I appreciate your help" ya "I appreciate it!" — jab koi aapke liye chhota-bada kaam kare toh yeh zaroor bolo.',
+    questions: [
+      {
+        type: 'mcq',
+        label: 'Meaning Match',
+        prompt: '"Appreciate" ka sabse sahi Hinglish meaning kya hai?',
+        focusText: 'Appreciate',
+        focusSub: 'Pronunciation: uh-PREE-shee-ayt',
+        audioText: 'Appreciate',
+        options: [
+          'Dil se qadr karna / thanks aur taareef karna',
+          'Kisi se naaraz hokar bolna band karna',
+          'Apni galti doosre par daalna',
+          'Kaam adhoora chhod dena'
+        ],
+        answerIndex: 0,
+        explanation: '"Appreciate" ka matlab hota hai kisi ki madad, effort ya quality ki value samajh kar dil se shukriya ya taareef karna.'
+      },
+      {
+        type: 'mcq',
+        label: 'Hinglish → English',
+        prompt: '"Main aapke time ki qadr karta hoon." — Kaunsa word perfect fit hoga?',
+        focusText: 'Qadr karna / Dil se thanks kehna',
+        options: ['Appreciate', 'Postpone', 'Exaggerate', 'Borrow'],
+        optionsAudio: ['Appreciate', 'Postpone', 'Exaggerate', 'Borrow'],
+        answerIndex: 0,
+        explanation: '"I appreciate your time" professional aur polite English ka golden sentence hai.'
+      },
+      {
+        type: 'listen',
+        label: 'Listen & Choose',
+        prompt: 'Speaker play karo aur word sun kar sahi meaning chuno:',
+        audioText: 'Appreciate',
+        options: [
+          'Qadr karna / taareef karna',
+          'Jaldi mein bhaagna',
+          'Hichkichana',
+          'Udhar lena'
+        ],
+        answerIndex: 0,
+        explanation: 'Audio mein "Appreciate" (uh-PREE-shee-ayt) tha — matlab qadr karna.'
+      },
+      {
+        type: 'speak',
+        label: 'Speak the Word',
+        prompt: 'Mic par yeh word aaram se 4 parts mein bolo:',
+        targetText: 'Appreciate',
+        pronounce: 'uh-PREE-shee-ayt',
+        audioText: 'Appreciate',
+        hintHi: 'uh - PREE - shee - ayt ("PREE" par stress).',
+        explanation: 'Shabaash! Bohot saaf pronunciation.'
+      },
+      {
+        type: 'mcq',
+        label: 'Fill in the Blank',
+        prompt: 'Blank mein best English word lagao:',
+        focusText: 'Thank you so much! I really _____ it.',
+        audioText: 'Thank you so much! I really appreciate it.',
+        options: ['appreciate', 'hurry', 'postpone', 'nervous'],
+        optionsAudio: ['appreciate', 'hurry', 'postpone', 'nervous'],
+        answerIndex: 0,
+        explanation: '"I really appreciate it" kisi ko genuine thanks bolne ka sabse classy tareeka hai.'
+      },
+      {
+        type: 'mcq',
+        label: 'Right Usage Check',
+        prompt: 'Kaunsa sentence bilkul natural aur correct hai?',
+        singleCol: true,
+        options: [
+          'I appreciate your quick reply.',
+          'Please appreciate the door loudly.',
+          'She is very appreciate yesterday.',
+          'We went to appreciate for buying shoes.'
+        ],
+        optionsAudio: [
+          'I appreciate your quick reply.',
+          'Please appreciate the door loudly.',
+          'She is very appreciate yesterday.',
+          'We went to appreciate for buying shoes.'
+        ],
+        answerIndex: 0,
+        explanation: '"Appreciate" ek verb hai jiske baad koi cheez/action aata hai (e.g. your help, your reply, your effort).'
+      },
+      {
+        type: 'speak',
+        label: 'Speak the Sentence',
+        prompt: 'Yeh classy thank-you sentence mic par bolo:',
+        targetText: 'I really appreciate your help today.',
+        audioText: 'I really appreciate your help today.',
+        hintHi: 'Meaning: Main aaj tumhari madad ki dil se qadr karta hoon.',
+        explanation: 'Super polite! Emails, chats aur real life mein roz use karo.'
+      },
+      {
+        type: 'mcq',
+        label: 'Opposite Word (Antonym)',
+        prompt: '"Appreciate" ka opposite meaning kaunsa hai?',
+        focusText: 'Appreciate ↔ ?',
+        audioText: 'Appreciate',
+        options: ['Ignore', 'Value', 'Respect', 'Thank'],
+        optionsAudio: ['Ignore', 'Value', 'Respect', 'Thank'],
+        answerIndex: 0,
+        explanation: '"Appreciate" matlab value aur respect dena, jabki "Ignore" matlab nazarandaaz kar dena.'
+      },
+      {
+        type: 'scramble',
+        label: 'Spell the Word',
+        prompt: 'Double P yaad rakh kar "qadr karna" ka word spell karo:',
+        targetWord: 'APPRECIATE',
+        hintHi: '10 letters: A-P-P-R-E se start hota hai.',
+        audioText: 'Appreciate',
+        explanation: 'Great memory! A-P-P-R-E-C-I-A-T-E.'
+      },
+      {
+        type: 'speak',
+        label: 'Real-Life Translation',
+        prompt: 'English mein bolo: "Main tumhare sabr ki qadr karta hoon."',
+        focusText: 'Main tumhare sabr ki qadr karta hoon.',
+        acceptedTargets: ['I appreciate your patience.', 'I really appreciate your patience.'],
+        targetText: 'I appreciate your patience.',
+        audioText: 'I appreciate your patience.',
+        hintHi: 'Use karo: "I appreciate your patience."',
+        explanation: 'Awesome! Level 9 bhi solid style mein clear hua!'
+      }
+    ]
+  },
+
+  /* ===================== LEVEL 10: CONVENIENT (Intermediate) ===================== */
+  {
+    id: 'convenient',
+    level: 10,
+    tier: 'intermediate',
+    emoji: '🛋️',
+    word: 'Convenient',
+    pronounce: 'kun-VEE-nyunt',
+    pos: 'Adjective',
+    shortMeaning: 'Aasaan / Suvidhajanak / Jo time aur effort bachaye',
+    meanings: [
+      { title: 'Time, jagah ya tareeke ke hisaab se suitable', note: 'Jaise "online payment is convenient" ya "Is 5 PM convenient for you?"' },
+      { title: 'Bilkul paas ya easy to reach', note: 'Jaise "The metro station is in a convenient location."' }
+    ],
+    examples: [
+      { en: 'What time is convenient for you to call?', hi: 'Call karne ke liye aapko kaunsa time sahi/suvidhajanak rahega?' },
+      { en: 'UPI payment is very fast and convenient.', hi: 'UPI payment bahut tez aur suvidhajanak hai.' },
+      { en: 'This shop is conveniently located near my home.', hi: 'Yeh dukaan mere ghar ke paas hi ek easy location par hai.' }
+    ],
+    synonyms: [
+      { word: 'Handy', hi: 'kaam ka / aasaan' },
+      { word: 'Suitable', hi: 'sahi / upyukt' }
+    ],
+    antonyms: [
+      { word: 'Inconvenient', hi: 'pareshani wala / mushkil' },
+      { word: 'Difficult', hi: 'kathin' }
+    ],
+    tip: 'Important difference: "Comfortable" body/feelings ke liye hota hai (soft sofa, cozy clothes). "Convenient" time, location, aur easy process ke liye hota hai (online shopping, 6 PM meeting)!',
+    questions: [
+      {
+        type: 'mcq',
+        label: 'Meaning Match',
+        prompt: '"Convenient" ka exact Hinglish meaning kya hai?',
+        focusText: 'Convenient',
+        focusSub: 'Pronunciation: kun-VEE-nyunt',
+        audioText: 'Convenient',
+        options: [
+          'Suvidhajanak / aasaan aur time bachane wala',
+          'Bahut bhaari aur mehenga',
+          'Khatarnak ya risky',
+          'Dheema aur boring'
+        ],
+        answerIndex: 0,
+        explanation: '"Convenient" matlab koi aisi cheez, time ya jagah jo aapke liye bilkul easy aur suitable ho.'
+      },
+      {
+        type: 'mcq',
+        label: 'Hinglish → English',
+        prompt: '"Kya kal subah 10 baje aapke liye sahi rahega?" — Kaunsa word aayega?',
+        focusText: 'Suvidhajanak / Suitable',
+        options: ['Convenient', 'Embarrassed', 'Reluctant', 'Polite'],
+        optionsAudio: ['Convenient', 'Embarrassed', 'Reluctant', 'Polite'],
+        answerIndex: 0,
+        explanation: 'Time ya schedule ke baare mein poochna ho toh "Is 10 AM convenient for you?" sabse professional lagta hai.'
+      },
+      {
+        type: 'listen',
+        label: 'Listen & Choose',
+        prompt: 'Speaker suno aur sahi meaning choose karo:',
+        audioText: 'Convenient',
+        options: [
+          'Aasaan / suvidhajanak',
+          'Aage ke liye taalna',
+          'Samjhauta karna',
+          'Waada todna'
+        ],
+        answerIndex: 0,
+        explanation: 'Word tha "Convenient" (kun-VEE-nyunt) — easy aur suitable.'
+      },
+      {
+        type: 'speak',
+        label: 'Speak the Word',
+        prompt: 'Mic button tap karo aur yeh word bolo:',
+        targetText: 'Convenient',
+        pronounce: 'kun-VEE-nyunt',
+        audioText: 'Convenient',
+        hintHi: 'Middle part "VEE" par stress do: kun-VEE-nyunt.',
+        explanation: 'Bahut badhiya! "Comfortable" aur "Convenient" mein ab kabhi confuse mat hona.'
+      },
+      {
+        type: 'mcq',
+        label: 'Fill in the Blank',
+        prompt: 'Comfortable vs Convenient — sahi word chuno:',
+        focusText: 'Online grocery delivery is very _____ for busy families.',
+        audioText: 'Online grocery delivery is very convenient for busy families.',
+        options: ['convenient', 'nervous', 'shy', 'borrow'],
+        optionsAudio: ['convenient', 'nervous', 'shy', 'borrow'],
+        answerIndex: 0,
+        explanation: 'Online delivery time aur effort bachati hai, isliye "convenient" ekdam sahi hai.'
+      },
+      {
+        type: 'mcq',
+        label: 'Right Usage Check',
+        prompt: 'Kaunsa sentence sabse sahi hai?',
+        singleCol: true,
+        options: [
+          'Please let me know a convenient time for a call.',
+          'This sofa is very convenient to sleep on.',
+          'I convenient my keys on the table.',
+          'He felt very convenient after running.'
+        ],
+        optionsAudio: [
+          'Please let me know a convenient time for a call.',
+          'This sofa is very convenient to sleep on.',
+          'I convenient my keys on the table.',
+          'He felt very convenient after running.'
+        ],
+        answerIndex: 0,
+        explanation: 'Sofa "comfortable" hota hai, aur call ka time "convenient" hota hai!'
+      },
+      {
+        type: 'speak',
+        label: 'Speak the Sentence',
+        prompt: 'Meeting ya call fix karte waqt yeh line mic par bolo:',
+        targetText: 'What time is convenient for you?',
+        audioText: 'What time is convenient for you?',
+        hintHi: 'Meaning: Aapko kaunsa time sahi/easy rahega?',
+        explanation: 'Ekdam smart aur polite English! Intermediate Tier complete!'
+      },
+      {
+        type: 'mcq',
+        label: 'Opposite Word (Antonym)',
+        prompt: '"Convenient" ka opposite word kaunsa hai?',
+        focusText: 'Convenient ↔ ?',
+        audioText: 'Convenient',
+        options: ['Inconvenient', 'Handy', 'Easy', 'Simple'],
+        optionsAudio: ['Inconvenient', 'Handy', 'Easy', 'Simple'],
+        answerIndex: 0,
+        explanation: 'Sirf "in-" prefix lagane se ulta ban jata hai: "Inconvenient" (pareshani ya asuvidha wala).'
+      },
+      {
+        type: 'scramble',
+        label: 'Spell the Word',
+        prompt: 'Tiles tap karke "suvidhajanak" ka word spell karo:',
+        targetWord: 'CONVENIENT',
+        hintHi: '10 letters: C-O-N-V-E-N-I-E-N-T',
+        audioText: 'Convenient',
+        explanation: 'Perfect! C-O-N-V-E-N-I-E-N-T.'
+      },
+      {
+        type: 'speak',
+        label: 'Real-Life Translation',
+        prompt: 'English mein bolo: "Online payment bahut suvidhajanak hai."',
+        focusText: 'Online payment bahut suvidhajanak hai.',
+        acceptedTargets: ['Online payment is very convenient.', 'Online payments are very convenient.', 'Paying online is very convenient.'],
+        targetText: 'Online payment is very convenient.',
+        audioText: 'Online payment is very convenient.',
+        hintHi: 'Start karo: "Online payment is very..."',
+        explanation: 'Boom! Level 10 done — ab Advanced Tier (Levels 11–15) shuru hoga!'
+      }
+    ]
+  },
+
+  /* ===================== LEVEL 11: PERSISTENT (Advanced) ===================== */
+  {
+    id: 'persistent',
+    level: 11,
+    tier: 'advanced',
+    emoji: '🔥',
+    word: 'Persistent',
+    pronounce: 'per-SIS-tunt',
+    pos: 'Adjective',
+    shortMeaning: 'Lagataar koshish karne wala / Haar na maanne wala',
+    meanings: [
+      { title: 'Haar na maanne wala insaan (Determined)', note: 'Mushkil aane par bhi lagataar try karte rehna.' },
+      { title: 'Jo baar-baar ho ya lambe time tak rahe', note: 'Jaise "a persistent cough" (jo khaansi jaldi theek na ho).' }
+    ],
+    examples: [
+      { en: 'She is persistent and never gives up on her goals.', hi: 'Woh lagataar koshish karti hai aur apne goals par kabhi haar nahi maanti.' },
+      { en: 'Persistent practice is the key to fluent English.', hi: 'Lagataar practice hi fluent English ki chaabi hai.' },
+      { en: 'He visited the doctor because of a persistent headache.', hi: 'Lagataar rehne wale sar dard ki wajah se woh doctor ke paas gaya.' }
+    ],
+    synonyms: [
+      { word: 'Determined', hi: 'dridh nishchay wala' },
+      { word: 'Consistent', hi: 'niyamit / lagataar' }
+    ],
+    antonyms: [
+      { word: 'Giving up easily', hi: 'jaldi haar maan lena' },
+      { word: 'Temporary', hi: 'thodi der ka' }
+    ],
+    tip: '"Persistent" positive bhi hota hai (hardworking/never quitting) aur health/problems ke liye bhi (persistent problem = baar-baar rehne wali dikkat). Noun form: "persistence".',
+    questions: [
+      {
+        type: 'mcq',
+        label: 'Meaning Match',
+        prompt: '"Persistent" ka sahi Hinglish meaning kya hai?',
+        focusText: 'Persistent',
+        focusSub: 'Pronunciation: per-SIS-tunt',
+        audioText: 'Persistent',
+        options: [
+          'Lagataar koshish karne wala, jo haar na maane',
+          'Ek baar try karke chhod dene wala',
+          'Bahut shor machane wala',
+          'Bina wajah rone wala'
+        ],
+        answerIndex: 0,
+        explanation: '"Persistent" ka matlab hota hai mushkil ke baad bhi lagataar lage rehna aur quit na karna.'
+      },
+      {
+        type: 'mcq',
+        label: 'Hinglish → English',
+        prompt: '"Safalta ke liye lagataar mehnat zaroori hai." — Best word chuno:',
+        focusText: 'Lagataar / Kabhi haar na maanna',
+        options: ['Persistent', 'Reluctant', 'Embarrassed', 'Convenient'],
+        optionsAudio: ['Persistent', 'Reluctant', 'Embarrassed', 'Convenient'],
+        answerIndex: 0,
+        explanation: '"Persistent effort" matlab aisi koshish jo beech mein rukti nahi.'
+      },
+      {
+        type: 'listen',
+        label: 'Listen & Choose',
+        prompt: 'Audio suno aur meaning pehchano:',
+        audioText: 'Persistent',
+        options: [
+          'Lagataar koshish karne wala',
+          'Badha-chadha kar bolna',
+          'Tameezdaar',
+          'Aage ke liye taalna'
+        ],
+        answerIndex: 0,
+        explanation: 'Word tha "Persistent" (per-SIS-tunt).'
+      },
+      {
+        type: 'speak',
+        label: 'Speak the Word',
+        prompt: 'Mic button dabao aur yeh advanced word bolo:',
+        targetText: 'Persistent',
+        pronounce: 'per-SIS-tunt',
+        audioText: 'Persistent',
+        hintHi: 'Middle part "SIS" clear bolo: per-SIS-tunt.',
+        explanation: 'Powerful word! Yeh tumhare vocabulary level ko next stage par le jata hai.'
+      },
+      {
+        type: 'mcq',
+        label: 'Fill in the Blank',
+        prompt: 'Sahi adjective choose karke sentence complete karo:',
+        focusText: 'If you stay _____ with your practice, you will succeed.',
+        audioText: 'If you stay persistent with your practice, you will succeed.',
+        options: ['persistent', 'nervous', 'lazy', 'rude'],
+        optionsAudio: ['persistent', 'nervous', 'lazy', 'rude'],
+        answerIndex: 0,
+        explanation: 'Success ke liye practice mein "persistent" (lagataar/steady) rehna zaroori hai.'
+      },
+      {
+        type: 'mcq',
+        label: 'Right Usage Check',
+        prompt: 'Kaunsa sentence bilkul sahi hai?',
+        singleCol: true,
+        options: [
+          'His persistent efforts finally got him the job.',
+          'Please persistent the fan slowly.',
+          'We ate a delicious persistent for dinner.',
+          'He postponed very persistent.'
+        ],
+        optionsAudio: [
+          'His persistent efforts finally got him the job.',
+          'Please persistent the fan slowly.',
+          'We ate a delicious persistent for dinner.',
+          'He postponed very persistent.'
+        ],
+        answerIndex: 0,
+        explanation: '"Persistent efforts" ek top-notch English phrase hai.'
+      },
+      {
+        type: 'speak',
+        label: 'Speak the Sentence',
+        prompt: 'Yeh powerful sentence mic par bolo:',
+        targetText: 'Persistent practice leads to success.',
+        audioText: 'Persistent practice leads to success.',
+        hintHi: 'Meaning: Lagataar practice success ki taraf le jaati hai.',
+        explanation: 'Awesome delivery! Bilkul motivating line hai.'
+      },
+      {
+        type: 'mcq',
+        label: 'Similar Word (Synonym)',
+        prompt: '"Persistent" ke similar meaning wala word kaunsa hai?',
+        focusText: 'Persistent ≈ ?',
+        audioText: 'Persistent',
+        options: ['Determined', 'Quitting', 'Confused', 'Weak'],
+        optionsAudio: ['Determined', 'Quitting', 'Confused', 'Weak'],
+        answerIndex: 0,
+        explanation: '"Determined" matlab pakke irade wala — "persistent" ka close synonym.'
+      },
+      {
+        type: 'scramble',
+        label: 'Spell the Word',
+        prompt: 'Tiles sahi lagao aur "lagataar mehnat karne wala" word banao:',
+        targetWord: 'PERSISTENT',
+        hintHi: '10 letters: "PER" + "SIS" + "TENT".',
+        audioText: 'Persistent',
+        explanation: 'Easy chunking trick: PER + SIS + TENT = PERSISTENT!'
+      },
+      {
+        type: 'speak',
+        label: 'Real-Life Translation',
+        prompt: 'English mein bolo: "Woh kabhi haar nahi maanta, lagataar koshish karta hai."',
+        focusText: 'Woh lagataar koshish karne wala hai.',
+        acceptedTargets: ['He is very persistent.', 'She is very persistent.', 'He is persistent.', 'She is persistent.'],
+        targetText: 'He is very persistent.',
+        audioText: 'He is very persistent.',
+        hintHi: 'Simple aur sharp: "He is very..."',
+        explanation: 'Shabaash! Advanced Level 11 completed!'
+      }
+    ]
+  },
+
+  /* ===================== LEVEL 12: EXAGGERATE (Advanced) ===================== */
+  {
+    id: 'exaggerate',
+    level: 12,
+    tier: 'advanced',
+    emoji: '🎭',
+    word: 'Exaggerate',
+    pronounce: 'ig-ZA-juh-rayt',
+    pos: 'Verb',
+    shortMeaning: 'Baat ko badha-chadha kar bolna',
+    meanings: [
+      { title: 'Kisi cheez ko asliyat se bada/behtar/bura batana', note: 'Jaise "I am dying of hunger" kehna jab bas halka bhookh lagi ho.' },
+      { title: 'Over-react karke describe karna', note: 'Chhoti si baat ka bada kissa bana dena.' }
+    ],
+    examples: [
+      { en: 'Stop exaggerating, it was not that bad!', hi: 'Baat ko badha-chadha kar mat bolo, itna bhi bura nahi tha!' },
+      { en: 'He always exaggerates his stories to impress people.', hi: 'Woh logon ko impress karne ke liye apni kahaniyan hamesha badha-chadha kar batata hai.' },
+      { en: 'I am not exaggerating — the traffic was crazy today.', hi: 'Main badha-chadha kar nahi bol raha — aaj traffic sach mein pagal jaisa tha.' }
+    ],
+    synonyms: [
+      { word: 'Overstate', hi: 'zaroorat se zyada batana' },
+      { word: 'Blow out of proportion', hi: 'baat ka batangad banana' }
+    ],
+    antonyms: [
+      { word: 'Understate', hi: 'asliyat se kam batana' },
+      { word: 'Be exact', hi: 'bilkul sahi/seedha batana' }
+    ],
+    tip: 'Pronunciation tip: "Exaggerate" mein double G ko "J" ki tarah bolte hain ("ig-ZA-juh-rayt"), "g" ki tarah nahi! Bahut log yeh galti karte hain.',
+    questions: [
+      {
+        type: 'mcq',
+        label: 'Meaning Match',
+        prompt: '"Exaggerate" ka sahi Hinglish meaning kya hota hai?',
+        focusText: 'Exaggerate',
+        focusSub: 'Pronunciation: ig-ZA-juh-rayt',
+        audioText: 'Exaggerate',
+        options: [
+          'Baat ko badha-chadha kar bolna',
+          'Chup-chaap sach chhupana',
+          'Kisi ki help ki taareef karna',
+          'Time par kaam poora karna'
+        ],
+        answerIndex: 0,
+        explanation: 'Chhoti baat ko bahut bada karke dikhane ya batane ko "exaggerate" kehte hain.'
+      },
+      {
+        type: 'mcq',
+        label: 'Hinglish → English',
+        prompt: '"Har cheez ko badha-chadha kar mat bolo!" — Best verb chuno:',
+        focusText: 'Badha-chadha kar bolna',
+        options: ['Exaggerate', 'Appreciate', 'Compromise', 'Borrow'],
+        optionsAudio: ['Exaggerate', 'Appreciate', 'Compromise', 'Borrow'],
+        answerIndex: 0,
+        explanation: '"Do not exaggerate!" ek bahut hi punchy aur natural advanced English sentence hai.'
+      },
+      {
+        type: 'listen',
+        label: 'Listen & Choose',
+        prompt: 'Speaker play karo — double G ka sound ("j") notice karo aur meaning chuno:',
+        audioText: 'Exaggerate',
+        options: [
+          'Badha-chadha kar bolna',
+          'Bharosemand hona',
+          'Sharminda mehsoos karna',
+          'Paisa udhar lena'
+        ],
+        answerIndex: 0,
+        explanation: 'Word tha "Exaggerate" (ig-ZA-juh-rayt).'
+      },
+      {
+        type: 'speak',
+        label: 'Speak the Word',
+        prompt: 'Mic par "j" sound ke saath clear bolo:',
+        targetText: 'Exaggerate',
+        pronounce: 'ig-ZA-juh-rayt',
+        audioText: 'Exaggerate',
+        hintHi: 'ig - ZA - juh - rayt (G nahi, "juh" bolo!).',
+        explanation: 'Kamaal ki pronunciation! Yeh word bolte hi English smart lagti hai.'
+      },
+      {
+        type: 'mcq',
+        label: 'Fill in the Blank',
+        prompt: 'Sentence mein sahi word fit karo:',
+        focusText: 'Some ads _____ the benefits of their products.',
+        audioText: 'Some ads exaggerate the benefits of their products.',
+        options: ['exaggerate', 'borrow', 'polite', 'hurry'],
+        optionsAudio: ['exaggerate', 'borrow', 'polite', 'hurry'],
+        answerIndex: 0,
+        explanation: 'Ads aksar product ke fayde asliyat se zyada badha-chadha kar dikhate hain ("exaggerate").'
+      },
+      {
+        type: 'mcq',
+        label: 'Right Usage Check',
+        prompt: 'Kis sentence mein "exaggerate" sahi use hua hai?',
+        singleCol: true,
+        options: [
+          'Stop exaggerating, the test was actually easy.',
+          'I need to exaggerate a glass of cold juice.',
+          'She wore an exaggerate red dress.',
+          'He is exaggerating on the bus stop.'
+        ],
+        optionsAudio: [
+          'Stop exaggerating, the test was actually easy.',
+          'I need to exaggerate a glass of cold juice.',
+          'She wore an exaggerate red dress.',
+          'He is exaggerating on the bus stop.'
+        ],
+        answerIndex: 0,
+        explanation: '"Exaggerate" ek verb hai jo sirf baaton/descriptions ke liye use hota hai.'
+      },
+      {
+        type: 'speak',
+        label: 'Speak the Sentence',
+        prompt: 'Doston ke saath mazedaar chat mein kaam aane wali yeh line bolo:',
+        targetText: 'Please stop exaggerating the story.',
+        audioText: 'Please stop exaggerating the story.',
+        hintHi: 'Meaning: Please kahani ko badha-chadha kar bolna band karo.',
+        explanation: 'Ekdum fluent! Natural conversation mein yeh line hit lagti hai.'
+      },
+      {
+        type: 'mcq',
+        label: 'Opposite Word (Antonym)',
+        prompt: '"Exaggerate" ka exact opposite word kya hai?',
+        focusText: 'Exaggerate ↔ ?',
+        audioText: 'Exaggerate',
+        options: ['Understate', 'Overstate', 'Brag', 'Shout'],
+        optionsAudio: ['Understate', 'Overstate', 'Brag', 'Shout'],
+        answerIndex: 0,
+        explanation: '"Exaggerate" = zyada batana. "Understate" = asliyat se kam batana.'
+      },
+      {
+        type: 'scramble',
+        label: 'Spell the Word',
+        prompt: 'Double G yaad rakh kar spell karo:',
+        targetWord: 'EXAGGERATE',
+        hintHi: '10 letters: E-X-A-G-G-E-R-A-T-E',
+        audioText: 'Exaggerate',
+        explanation: 'Brilliant! E-X-A-G-G-E-R-A-T-E.'
+      },
+      {
+        type: 'speak',
+        label: 'Real-Life Translation',
+        prompt: 'English mein bolo: "Main badha-chadha kar nahi bol raha hoon."',
+        focusText: 'Main badha-chadha kar nahi bol raha hoon.',
+        acceptedTargets: ['I am not exaggerating.', "I'm not exaggerating."],
+        targetText: 'I am not exaggerating.',
+        audioText: 'I am not exaggerating.',
+        hintHi: 'Start karo: "I am not..."',
+        explanation: 'Top class! Level 12 cleared!'
+      }
+    ]
+  },
+
+  /* ===================== LEVEL 13: RELUCTANT (Advanced) ===================== */
+  {
+    id: 'reluctant',
+    level: 13,
+    tier: 'advanced',
+    emoji: '😕',
+    word: 'Reluctant',
+    pronounce: 'ri-LUK-tunt',
+    pos: 'Adjective',
+    shortMeaning: 'Hichkichana / Mann na hona / Na-chahte hue raazi hona',
+    meanings: [
+      { title: 'Kisi kaam ko karne ka mann na hona', note: 'Jab aap hesitant ya unwilling hon (e.g. "reluctant to speak").' },
+      { title: 'Jijhak ya sankoch hona', note: 'Bharosa ya comfort kam hone ki wajah se aage na badhna.' }
+    ],
+    examples: [
+      { en: 'He was reluctant to talk about his mistake.', hi: 'Woh apni galti ke baare mein baat karne mein hichkicha raha tha.' },
+      { en: 'She was reluctant to leave her hometown.', hi: 'Usse apna shehar chhodne ka mann nahi tha.' },
+      { en: 'Many beginners are reluctant to speak English aloud.', hi: 'Kai beginners zor se English bolne mein hichkichate hain.' }
+    ],
+    synonyms: [
+      { word: 'Hesitant', hi: 'hichkichane wala' },
+      { word: 'Unwilling', hi: 'bina mann ke' }
+    ],
+    antonyms: [
+      { word: 'Eager', hi: 'utsuk / bahut excited' },
+      { word: 'Willing', hi: 'khushi se taiyaar' }
+    ],
+    tip: 'Grammar pattern: "Reluctant" ke baad hamesha "to + verb" aata hai (e.g. "reluctant to go", "reluctant to ask"). Kabhi bhi "reluctant for going" mat bolo!',
+    questions: [
+      {
+        type: 'mcq',
+        label: 'Meaning Match',
+        prompt: '"Reluctant" ka sahi Hinglish meaning kya hota hai?',
+        focusText: 'Reluctant',
+        focusSub: 'Pronunciation: ri-LUK-tunt',
+        audioText: 'Reluctant',
+        options: [
+          'Mann na hona / hichkichana',
+          'Bahut utsuk aur excited hona',
+          'Tez gussa karna',
+          'Jaldi mein kaam khatam karna'
+        ],
+        answerIndex: 0,
+        explanation: 'Jab koi insaan kisi kaam ko karne mein hichkichaye ya bina mann ke ho, tab "reluctant" use hota hai.'
+      },
+      {
+        type: 'mcq',
+        label: 'Hinglish → English',
+        prompt: '"Woh sawaal poochne mein hichkicha raha tha." — Best word chuno:',
+        focusText: 'Hichkichana / Unwilling',
+        options: ['Reluctant', 'Confident', 'Eager', 'Polite'],
+        optionsAudio: ['Reluctant', 'Confident', 'Eager', 'Polite'],
+        answerIndex: 0,
+        explanation: '"He was reluctant to ask a question." — bilkul natural advanced usage!'
+      },
+      {
+        type: 'listen',
+        label: 'Listen & Choose',
+        prompt: 'Speaker play karo aur sahi meaning choose karo:',
+        audioText: 'Reluctant',
+        options: [
+          'Hichkichana / bina mann ke hona',
+          'Pakka bharosa rakhna',
+          'Sabko thanks kehna',
+          'Kisi ko maaf karna'
+        ],
+        answerIndex: 0,
+        explanation: 'Audio mein "Reluctant" (ri-LUK-tunt) bola gaya tha.'
+      },
+      {
+        type: 'speak',
+        label: 'Speak the Word',
+        prompt: 'Mic button tap karke yeh word bolo:',
+        targetText: 'Reluctant',
+        pronounce: 'ri-LUK-tunt',
+        audioText: 'Reluctant',
+        hintHi: 'Middle syllable "LUK" par zor do: ri-LUK-tunt.',
+        explanation: 'Crisp pronunciation! Advanced speaking score up!'
+      },
+      {
+        type: 'mcq',
+        label: 'Fill in the Blank',
+        prompt: 'Sahi preposition + word choose karo:',
+        focusText: 'She was reluctant _____ her secret.',
+        audioText: 'She was reluctant to share her secret.',
+        options: ['to share', 'for sharing', 'in share', 'at share'],
+        optionsAudio: ['to share', 'for sharing', 'in share', 'at share'],
+        answerIndex: 0,
+        explanation: 'Rule yaad rakho: "reluctant" ke saath hamesha "to + verb" (to share, to go, to speak) lagta hai.'
+      },
+      {
+        type: 'mcq',
+        label: 'Right Usage Check',
+        prompt: 'Kaunsa sentence grammatically sahi hai?',
+        singleCol: true,
+        options: [
+          'They are reluctant to spend so much money.',
+          'They are reluctant for spending so much money.',
+          'I reluctant to school every morning.',
+          'This chair is very reluctant.'
+        ],
+        optionsAudio: [
+          'They are reluctant to spend so much money.',
+          'They are reluctant for spending so much money.',
+          'I reluctant to school every morning.',
+          'This chair is very reluctant.'
+        ],
+        answerIndex: 0,
+        explanation: 'Sahi structure: subject + be + reluctant + to + verb.'
+      },
+      {
+        type: 'speak',
+        label: 'Speak the Sentence',
+        prompt: 'Yeh relatable English line mic par bolo:',
+        targetText: 'Do not be reluctant to ask questions.',
+        audioText: 'Do not be reluctant to ask questions.',
+        hintHi: 'Meaning: Sawaal poochne mein bilkul mat hichkichao.',
+        explanation: 'Great message aur super smooth English!'
+      },
+      {
+        type: 'mcq',
+        label: 'Opposite Word (Antonym)',
+        prompt: '"Reluctant" (bina mann ke) ka opposite word kya hai?',
+        focusText: 'Reluctant ↔ ?',
+        audioText: 'Reluctant',
+        options: ['Eager', 'Hesitant', 'Shy', 'Unwilling'],
+        optionsAudio: ['Eager', 'Hesitant', 'Shy', 'Unwilling'],
+        answerIndex: 0,
+        explanation: '"Eager" matlab bahut utsuk aur khushi se taiyaar — "reluctant" ka bilkul ulta!'
+      },
+      {
+        type: 'scramble',
+        label: 'Spell the Word',
+        prompt: 'Tiles tap karke "hichkichane wala" word banao:',
+        targetWord: 'RELUCTANT',
+        hintHi: '9 letters: R-E-L-U-C-T-A-N-T',
+        audioText: 'Reluctant',
+        explanation: 'Perfect spelling! R-E-L-U-C-T-A-N-T.'
+      },
+      {
+        type: 'speak',
+        label: 'Real-Life Translation',
+        prompt: 'English mein bolo: "Woh jaane mein hichkicha rahi thi."',
+        focusText: 'Woh jaane mein hichkicha rahi thi.',
+        acceptedTargets: ['She was reluctant to go.', 'She was reluctant to leave.'],
+        targetText: 'She was reluctant to go.',
+        audioText: 'She was reluctant to go.',
+        hintHi: 'Use karo: "She was reluctant to..."',
+        explanation: 'Superb! Bas 2 levels aur complete master banne ke liye!'
+      }
+    ]
+  },
+
+  /* ===================== LEVEL 14: COMPROMISE (Advanced) ===================== */
+  {
+    id: 'compromise',
+    level: 14,
+    tier: 'advanced',
+    emoji: '⚖️',
+    word: 'Compromise',
+    pronounce: 'KOM-pruh-mize',
+    pos: 'Verb / Noun',
+    shortMeaning: 'Samjhauta karna / Beech ka raasta nikaalna',
+    meanings: [
+      { title: 'Dono side ka thoda adjust karke beech ka raasta nikaalna', note: 'Relationships, business aur deals mein common word.' },
+      { title: 'Quality ya safety ko khatre mein daalna', note: 'Jaise "Never compromise on quality or health."' }
+    ],
+    examples: [
+      { en: 'Both sides need to compromise to solve this issue.', hi: 'Is masle ko suljhane ke liye dono taraf se thoda samjhauta karna hoga.' },
+      { en: 'Never compromise on your health and sleep.', hi: 'Apni sehat aur neend se kabhi samjhauta mat karo.' },
+      { en: 'We finally reached a fair compromise.', hi: 'Aakhirkar hum ek sahi beech ke raaste par pahunch gaye.' }
+    ],
+    synonyms: [
+      { word: 'Meet halfway', hi: 'beech ka raasta nikaalna' },
+      { word: 'Adjust', hi: 'thoda talmel bithana' }
+    ],
+    antonyms: [
+      { word: 'Refuse', hi: 'bilkul mana karna' },
+      { word: 'Argue stubbornly', hi: 'zid par ade rehna' }
+    ],
+    tip: 'Important use: "reach a compromise" (samjhaute par pahunchna) aur "compromise on quality/health" (quality/health par jhukna ya risk lena). Note: "Promise" aur "Compromise" alag words hain!',
+    questions: [
+      {
+        type: 'mcq',
+        label: 'Meaning Match',
+        prompt: '"Compromise" ka sabse sahi Hinglish meaning kya hai?',
+        focusText: 'Compromise',
+        focusSub: 'Pronunciation: KOM-pruh-mize',
+        audioText: 'Compromise',
+        options: [
+          'Samjhauta karna / beech ka raasta nikaalna',
+          'Kisi se waada tod dena',
+          'Bilkul baat band kar dena',
+          'Cheez ko chhupa dena'
+        ],
+        answerIndex: 0,
+        explanation: 'Jab dono side thoda-thoda adjust karke kisi deal ya solution par aayein, use "compromise" kehte hain.'
+      },
+      {
+        type: 'mcq',
+        label: 'Hinglish → English',
+        prompt: '"Apni health se kabhi samjhauta mat karo." — Sahi word chuno:',
+        focusText: 'Samjhauta karna',
+        options: ['Compromise', 'Postpone', 'Exaggerate', 'Borrow'],
+        optionsAudio: ['Compromise', 'Postpone', 'Exaggerate', 'Borrow'],
+        answerIndex: 0,
+        explanation: '"Never compromise on your health" ek bahut popular life advice sentence hai.'
+      },
+      {
+        type: 'listen',
+        label: 'Listen & Choose',
+        prompt: 'Speaker play karo aur meaning chuno:',
+        audioText: 'Compromise',
+        options: [
+          'Samjhauta / beech ka raasta',
+          'Achanak bhaagna',
+          'Tezi se padhna',
+          'Ghabra jaana'
+        ],
+        answerIndex: 0,
+        explanation: 'Audio mein "Compromise" (KOM-pruh-mize) tha.'
+      },
+      {
+        type: 'speak',
+        label: 'Speak the Word',
+        prompt: 'Mic par yeh word clear pronunciation ke saath bolo:',
+        targetText: 'Compromise',
+        pronounce: 'KOM-pruh-mize',
+        audioText: 'Compromise',
+        hintHi: 'Last mein "mize" (promise mein "is" hota hai, yahan "mize"!).',
+        explanation: 'Zabardast! Is pronunciation difference ko yaad rakhna: PROM-is vs KOM-pruh-mize!'
+      },
+      {
+        type: 'mcq',
+        label: 'Fill in the Blank',
+        prompt: 'Preposition ke saath sahi word chuno:',
+        focusText: 'Good leaders never _____ on honesty.',
+        audioText: 'Good leaders never compromise on honesty.',
+        options: ['compromise', 'hurry', 'borrow', 'reluctant'],
+        optionsAudio: ['compromise', 'hurry', 'borrow', 'reluctant'],
+        answerIndex: 0,
+        explanation: '"Compromise on + value" (honesty, quality, safety) ka matlab hai us value se neeche girna ya adjust karna.'
+      },
+      {
+        type: 'mcq',
+        label: 'Right Usage Check',
+        prompt: 'Kaunsa sentence sabse sahi aur natural hai?',
+        singleCol: true,
+        options: [
+          'We reached a compromise after talking calmly.',
+          'Please compromise me your laptop for two days.',
+          'The food tastes very compromise.',
+          'She is going to compromise tomorrow morning angrily.'
+        ],
+        optionsAudio: [
+          'We reached a compromise after talking calmly.',
+          'Please compromise me your laptop for two days.',
+          'The food tastes very compromise.',
+          'She is going to compromise tomorrow morning angrily.'
+        ],
+        answerIndex: 0,
+        explanation: '"Reach a compromise" (noun usage) ekdam standard aur accurate expression hai.'
+      },
+      {
+        type: 'speak',
+        label: 'Speak the Sentence',
+        prompt: 'Yeh golden advice mic par bolo:',
+        targetText: 'Never compromise on your health.',
+        audioText: 'Never compromise on your health.',
+        hintHi: 'Meaning: Apni sehat ke saath kabhi samjhauta mat karo.',
+        explanation: 'Crisp aur strong delivery!'
+      },
+      {
+        type: 'mcq',
+        label: 'Similar Phrase',
+        prompt: '"Compromise" ka sabse close English idiom kya hai?',
+        focusText: 'Compromise ≈ ?',
+        audioText: 'Compromise',
+        options: ['Meet halfway', 'Give up completely', 'Walk away', 'Talk loudly'],
+        optionsAudio: ['Meet halfway', 'Give up completely', 'Walk away', 'Talk loudly'],
+        answerIndex: 0,
+        explanation: '"Meet halfway" ka matlab hota hai dono taraf se aadha-aadha kadam badha kar samjhauta karna.'
+      },
+      {
+        type: 'scramble',
+        label: 'Spell the Word',
+        prompt: 'Letters arrange karke "samjhauta" ka word banao:',
+        targetWord: 'COMPROMISE',
+        hintHi: '10 letters: "COM" + "PROMISE"!',
+        audioText: 'Compromise',
+        explanation: 'Kitni easy trick hai: COM + PROMISE = COMPROMISE!'
+      },
+      {
+        type: 'speak',
+        label: 'Real-Life Translation',
+        prompt: 'English mein bolo: "Humein beech ka raasta nikaalna chahiye."',
+        focusText: 'Humein samjhauta karna chahiye.',
+        acceptedTargets: ['We should compromise.', 'We need to compromise.', 'We should reach a compromise.'],
+        targetText: 'We should compromise.',
+        audioText: 'We should compromise.',
+        hintHi: 'Use karo: "We should..."',
+        explanation: 'Awesome! Ab sirf Final Boss Level 15 bacha hai!'
+      }
+    ]
+  },
+
+  /* ===================== LEVEL 15: INEVITABLE (Advanced) ===================== */
+  {
+    id: 'inevitable',
+    level: 15,
+    tier: 'advanced',
+    emoji: '⏳',
+    word: 'Inevitable',
+    pronounce: 'in-EV-i-tuh-bul',
+    pos: 'Adjective',
+    shortMeaning: 'Jise roka na ja sake / Jo pakka hona hi hai',
+    meanings: [
+      { title: 'Jo bilkul tay ho, jise taal nahi sakte (Unavoidable)', note: 'Jaise "Change is inevitable" (badlaav pakka hota hi hai).' },
+      { title: 'Situation ka expected result', note: 'Jab kuch hone ke itne strong chances hon ki usse bachna mushkil ho.' }
+    ],
+    examples: [
+      { en: 'Change is inevitable, so we must keep learning.', hi: 'Badlaav toh hona hi hai, isliye humein seekhte rehna chahiye.' },
+      { en: 'With such hard work, your success is inevitable.', hi: 'Itni mehnat ke saath, tumhari kaamyabi pakki hai.' },
+      { en: 'Traffic delays are inevitable during heavy rain.', hi: 'Tez baarish mein traffic delay hona lagbhag tay hi hota hai.' }
+    ],
+    synonyms: [
+      { word: 'Unavoidable', hi: 'jise taala na ja sake' },
+      { word: 'Certain', hi: 'bilkul pakka' }
+    ],
+    antonyms: [
+      { word: 'Avoidable', hi: 'jise roka/taala ja sake' },
+      { word: 'Optional', hi: 'marzi par / zaroori nahi' }
+    ],
+    tip: 'Yeh English ka ek super high-impact word hai! Iske saath koi preposition nahi chahiye — seedha bolo: "Success is inevitable" ya "It is an inevitable result."',
+    questions: [
+      {
+        type: 'mcq',
+        label: 'Meaning Match',
+        prompt: '"Inevitable" ka sahi Hinglish meaning kya hota hai?',
+        focusText: 'Inevitable',
+        focusSub: 'Pronunciation: in-EV-i-tuh-bul',
+        audioText: 'Inevitable',
+        options: [
+          'Jo pakka hona hi hai, jise roka ya taala na ja sake',
+          'Jo kabhi nahi ho sakta',
+          'Jo bahut mazedaar ho',
+          'Jo bina kisi mehnat ke mil jaye'
+        ],
+        answerIndex: 0,
+        explanation: '"Inevitable" us cheez ko kehte hain jo unavoidable ho — matlab hona hi hona hai.'
+      },
+      {
+        type: 'mcq',
+        label: 'Hinglish → English',
+        prompt: '"Badlaav tay hai (ise roka nahi ja sakta)." — Best word chuno:',
+        focusText: 'Jise taala na ja sake',
+        options: ['Inevitable', 'Avoidable', 'Polite', 'Reluctant'],
+        optionsAudio: ['Inevitable', 'Avoidable', 'Polite', 'Reluctant'],
+        answerIndex: 0,
+        explanation: '"Change is inevitable" duniya ke sabse famous English sentences mein se ek hai!'
+      },
+      {
+        type: 'listen',
+        label: 'Listen & Choose',
+        prompt: 'Speaker play karo aur final word ka meaning pehchano:',
+        audioText: 'Inevitable',
+        options: [
+          'Jo hona hi hai (Unavoidable)',
+          'Udhar lena',
+          'Bina soche bolna',
+          'Sharminda feel karna'
+        ],
+        answerIndex: 0,
+        explanation: 'Audio mein "Inevitable" (in-EV-i-tuh-bul) tha.'
+      },
+      {
+        type: 'speak',
+        label: 'Speak the Word',
+        prompt: 'Final level mic challenge! Isse smooth aur clear bolo:',
+        targetText: 'Inevitable',
+        pronounce: 'in-EV-i-tuh-bul',
+        audioText: 'Inevitable',
+        hintHi: '5 smooth parts: in - EV - i - tuh - bul.',
+        explanation: 'Standing ovation! Bohot hi clean pronunciation!'
+      },
+      {
+        type: 'mcq',
+        label: 'Fill in the Blank',
+        prompt: 'Blank mein powerful word fit karo:',
+        focusText: 'With daily speaking practice, fluency is _____.',
+        audioText: 'With daily speaking practice, fluency is inevitable.',
+        options: ['inevitable', 'impossible', 'rude', 'embarrassed'],
+        optionsAudio: ['inevitable', 'impossible', 'rude', 'embarrassed'],
+        answerIndex: 0,
+        explanation: 'Roz bolne ki practice karoge toh fluency pakki aayegi — "inevitable"!'
+      },
+      {
+        type: 'mcq',
+        label: 'Right Usage Check',
+        prompt: 'Kis sentence mein "inevitable" sahi use hua hai?',
+        singleCol: true,
+        options: [
+          'Making a few mistakes while learning is inevitable.',
+          'Please inevitable your notebook tomorrow.',
+          'She bought an inevitable from the market.',
+          'We inevitable to the park yesterday.'
+        ],
+        optionsAudio: [
+          'Making a few mistakes while learning is inevitable.',
+          'Please inevitable your notebook tomorrow.',
+          'She bought an inevitable from the market.',
+          'We inevitable to the park yesterday.'
+        ],
+        answerIndex: 0,
+        explanation: 'Seekhte waqt thodi galtiyan hona natural aur unavoidable ("inevitable") hai!'
+      },
+      {
+        type: 'speak',
+        label: 'Speak the Sentence',
+        prompt: 'Is inspiring line ko poore confidence se mic par bolo:',
+        targetText: 'Your success is inevitable if you keep going.',
+        audioText: 'Your success is inevitable if you keep going.',
+        hintHi: 'Meaning: Agar tum chalte rahe toh tumhari kaamyabi pakki hai.',
+        explanation: 'Kya baat hai! Champion-level confidence!'
+      },
+      {
+        type: 'mcq',
+        label: 'Opposite Word (Antonym)',
+        prompt: '"Inevitable" ka opposite word kaunsa hai?',
+        focusText: 'Inevitable ↔ ?',
+        audioText: 'Inevitable',
+        options: ['Avoidable', 'Unavoidable', 'Certain', 'Sure'],
+        optionsAudio: ['Avoidable', 'Unavoidable', 'Certain', 'Sure'],
+        answerIndex: 0,
+        explanation: '"Unavoidable" iska synonym hai, aur "Avoidable" (jise bacha/roka ja sake) iska opposite hai!'
+      },
+      {
+        type: 'scramble',
+        label: 'Spell the Word',
+        prompt: 'Final spelling challenge! Tiles sahi sequence mein lagao:',
+        targetWord: 'INEVITABLE',
+        hintHi: '10 letters: I-N + E-V-I-T + A-B-L-E',
+        audioText: 'Inevitable',
+        explanation: 'Master spelling! I-N-E-V-I-T-A-B-L-E.'
+      },
+      {
+        type: 'speak',
+        label: 'Real-Life Translation',
+        prompt: 'Final Boss sentence English mein bolo: "Badlaav tay hai (roka nahi ja sakta)."',
+        focusText: 'Badlaav pakka hona hi hai.',
+        acceptedTargets: ['Change is inevitable.', 'Change is unavoidable.'],
+        targetText: 'Change is inevitable.',
+        audioText: 'Change is inevitable.',
+        hintHi: '3-word classic line: "Change is..."',
+        explanation: 'CONGRATULATIONS! Tumne English Seekho Pro ke saare 15 Levels aur 150 Questions complete kar liye!'
+      }
+    ]
+  }
+];
+
+</script>
+  <script>
+/* English Seekho Pro — Speech (TTS + STT), Matcher & Game SFX Engine */
+(function (global) {
+  'use strict';
+
+  const SpeechRecognitionAPI = global.SpeechRecognition || global.webkitSpeechRecognition || null;
+  const synth = 'speechSynthesis' in global ? global.speechSynthesis : null;
+
+  let cachedVoices = [];
+  let selectedVoiceURI = '';
+  let defaultRate = 1.0;
+  let activeSpeakingBtn = null;
+  let activeRecognition = null;
+  let speakToken = 0;
+  let audioCtx = null;
+  let sfxEnabled = true;
+
+  function loadVoices() {
+    if (!synth) return [];
+    const list = synth.getVoices() || [];
+    const englishVoices = list.filter((v) => /^en([-_]|$)/i.test(v.lang));
+    cachedVoices = englishVoices.length > 0 ? englishVoices : list;
+    return cachedVoices;
+  }
+
+  function pickBestVoice() {
+    const voices = cachedVoices.length ? cachedVoices : loadVoices();
+    if (!voices.length) return null;
+    if (selectedVoiceURI) {
+      const exact = voices.find((v) => v.voiceURI === selectedVoiceURI);
+      if (exact) return exact;
+    }
+    const priorities = [
+      (v) => /en[-_]IN/i.test(v.lang) && /natural|google|neural|female|rishi|heera|veena/i.test(v.name),
+      (v) => /en[-_]IN/i.test(v.lang),
+      (v) => /en[-_]US/i.test(v.lang) && /google|natural|samantha|aria/i.test(v.name),
+      (v) => /en[-_]GB/i.test(v.lang) && /google|natural|kate|daniel/i.test(v.name),
+      (v) => /en[-_]US/i.test(v.lang),
+      (v) => /^en/i.test(v.lang)
+    ];
+    for (const rule of priorities) {
+      const found = voices.find(rule);
+      if (found) return found;
+    }
+    return voices[0];
+  }
+
+  if (synth) {
+    loadVoices();
+    if (typeof synth.onvoiceschanged !== 'undefined') {
+      synth.addEventListener('voiceschanged', () => {
+        loadVoices();
+        if (typeof global.onSeekhoVoicesReady === 'function') {
+          global.onSeekhoVoicesReady(cachedVoices);
+        }
+      });
+    }
+  }
+
+  function clearActiveSpeakerUI() {
+    if (activeSpeakingBtn) {
+      activeSpeakingBtn.classList.remove('is-speaking');
+      activeSpeakingBtn = null;
+    }
+  }
+
+  function stopSpeaking() {
+    speakToken += 1;
+    clearActiveSpeakerUI();
+    if (synth) {
+      try {
+        synth.cancel();
+      } catch (_) {}
+    }
+  }
+
+  /**
+   * Speak English text clearly using browser Text-to-Speech.
+   * Handles Android Chrome cancel/resume quirks and highlights button while speaking.
+   */
+  function speak(text, opts = {}) {
+    const clean = String(text || '').trim();
+    if (!clean) return Promise.resolve(false);
+
+    if (!synth || typeof global.SpeechSynthesisUtterance === 'undefined') {
+      if (opts.onError) {
+        opts.onError('Is browser mein Text-to-Speech support nahi hai. Chrome ka latest version try karo.');
+      }
+      return Promise.resolve(false);
+    }
+
+    stopSpeaking();
+    const myToken = speakToken;
+    const rate = typeof opts.rate === 'number' ? opts.rate : defaultRate;
+    const btn = opts.button || null;
+
+    if (btn) {
+      activeSpeakingBtn = btn;
+      btn.classList.add('is-speaking');
+    }
+
+    return new Promise((resolve) => {
+      // Short delay after cancel prevents silent drops on Android Chrome
+      setTimeout(() => {
+        if (myToken !== speakToken) {
+          resolve(false);
+          return;
+        }
+        try {
+          if (synth.paused) synth.resume();
+          const utter = new SpeechSynthesisUtterance(clean);
+          const voice = pickBestVoice();
+          if (voice) {
+            utter.voice = voice;
+            utter.lang = voice.lang || 'en-IN';
+          } else {
+            utter.lang = 'en-IN';
+          }
+          utter.rate = Math.max(0.5, Math.min(1.4, rate));
+          utter.pitch = 1.0;
+          utter.volume = 1.0;
+
+          let settled = false;
+          const finish = (ok) => {
+            if (settled) return;
+            settled = true;
+            if (myToken === speakToken) clearActiveSpeakerUI();
+            if (opts.onEnd) opts.onEnd(ok);
+            resolve(ok);
+          };
+
+          utter.onend = () => finish(true);
+          utter.onerror = (ev) => {
+            if (ev && ev.error === 'interrupted') {
+              finish(false);
+              return;
+            }
+            if (opts.onError) {
+              opts.onError('Speaker audio play nahi ho paaya. Phone ki volume aur TTS voice check karo.');
+            }
+            finish(false);
+          };
+
+          synth.speak(utter);
+
+          // Safety timeout in case Android Chrome fails to fire onend
+          const maxMs = Math.min(16000, Math.max(3500, clean.length * 140 / Math.max(0.5, rate)));
+          setTimeout(() => finish(true), maxMs);
+        } catch (err) {
+          clearActiveSpeakerUI();
+          if (opts.onError) {
+            opts.onError('Speaker start karne mein error aayi: ' + (err && err.message ? err.message : 'unknown'));
+          }
+          resolve(false);
+        }
+      }, 60);
+    });
+  }
+
+  /* ---------------- MICROPHONE & SPEECH-TO-TEXT ---------------- */
+
+  function getMicEnvironmentInfo() {
+    const isSecure = global.isSecureContext ||
+      global.location.protocol === 'https:' ||
+      global.location.hostname === 'localhost' ||
+      global.location.hostname === '127.0.0.1';
+    const hasRecognition = Boolean(SpeechRecognitionAPI);
+    const hasMediaDevices = Boolean(navigator.mediaDevices && typeof navigator.mediaDevices.getUserMedia === 'function');
+    return { isSecure, hasRecognition, hasMediaDevices };
+  }
+
+  function mapMicErrorMessage(code) {
+    switch (code) {
+      case 'not-allowed':
+      case 'permission-denied':
+        return 'Microphone permission allow nahi hai. Browser address bar ke lock/settings icon par tap karke Microphone ko Allow karo, phir dubara try karo. Tab tak tum neeche type karke bhi answer de sakte ho!';
+      case 'service-not-allowed':
+        return 'Is browser ya iframe mein Speech Recognition block hai. Android Chrome mein seedha page open karo, ya neeche type karke practice jaari rakho.';
+      case 'no-speech':
+        return 'Aawaz sunai nahi di. Mic tap karke phone ke paas thoda loud aur clear bolo, phir try karo.';
+      case 'audio-capture':
+        return 'Microphone hardware nahi mila ya kisi aur app mein use ho raha hai. Call/recorder band karke dubara try karo.';
+      case 'network':
+        return 'Voice recognition ke liye internet connection chahiye. Network check karke dubara try karo, ya typing option use karo.';
+      case 'aborted':
+        return 'Recording beech mein ruk gayi. Dubara mic button tap karke bolo.';
+      case 'language-not-supported':
+        return 'English voice pack browser mein ready nahi hai. Phone settings mein Google Speech language check karo.';
+      case 'insecure-context':
+        return 'Security ke kaaran mic sirf HTTPS ya localhost par kaam karta hai. Local file (file://) par Chrome mic block kar sakta hai. Neeche type karke bhi khelo!';
+      case 'unsupported':
+        return 'Is browser mein built-in Speech-to-Text support nahi hai. Best experience ke liye Android Chrome use karo, ya neeche type karke answer do.';
+      default:
+        return 'Microphone start nahi ho paaya. Ek baar permission check karo ya typing option se continue karo.';
+    }
+  }
+
+  /**
+   * Explicitly request mic permission via getUserMedia and IMMEDIATELY release tracks
+   * so Android Chrome allows SpeechRecognition to capture audio cleanly.
+   */
+  async function ensureMicrophonePermission() {
+    const env = getMicEnvironmentInfo();
+    if (!env.isSecure && !env.hasMediaDevices) {
+      return { ok: false, code: 'insecure-context', message: mapMicErrorMessage('insecure-context') };
+    }
+    if (!env.hasRecognition) {
+      return { ok: false, code: 'unsupported', message: mapMicErrorMessage('unsupported') };
+    }
+    if (env.hasMediaDevices) {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        // Release mic immediately before SpeechRecognition begins
+        stream.getTracks().forEach((track) => {
+          try { track.stop(); } catch (_) {}
+        });
+        return { ok: true };
+      } catch (err) {
+        const name = (err && err.name) || '';
+        if (name === 'NotAllowedError' || name === 'PermissionDeniedError' || name === 'SecurityError') {
+          if (!env.isSecure) {
+            return { ok: false, code: 'insecure-context', message: mapMicErrorMessage('insecure-context') };
+          }
+          return { ok: false, code: 'not-allowed', message: mapMicErrorMessage('not-allowed') };
+        }
+        if (name === 'NotFoundError' || name === 'DevicesNotFoundError' || name === 'NotReadableError') {
+          return { ok: false, code: 'audio-capture', message: mapMicErrorMessage('audio-capture') };
+        }
+        // Some WebViews reject getUserMedia but still allow SpeechRecognition — proceed cautiously
+        return { ok: true, warning: true };
+      }
+    }
+    return { ok: true };
+  }
+
+  function stopListening() {
+    if (activeRecognition) {
+      const rec = activeRecognition;
+      activeRecognition = null;
+      try {
+        rec.stop();
+      } catch (_) {
+        try { rec.abort(); } catch (__) {}
+      }
+    }
+  }
+
+  async function startListening(callbacks = {}) {
+    stopSpeaking();
+    stopListening();
+
+    const env = getMicEnvironmentInfo();
+    if (!env.hasRecognition) {
+      const code = env.isSecure ? 'unsupported' : 'insecure-context';
+      if (callbacks.onError) callbacks.onError(code, mapMicErrorMessage(code));
+      return false;
+    }
+
+    if (callbacks.onPermissionCheck) callbacks.onPermissionCheck();
+    const perm = await ensureMicrophonePermission();
+    if (!perm.ok) {
+      if (callbacks.onError) callbacks.onError(perm.code, perm.message);
+      return false;
+    }
+
+    try {
+      const rec = new SpeechRecognitionAPI();
+      activeRecognition = rec;
+      rec.lang = callbacks.lang || 'en-IN';
+      rec.interimResults = true;
+      rec.maxAlternatives = 3;
+      rec.continuous = false;
+
+      let finalTranscript = '';
+      let latestInterim = '';
+      let allAlternatives = [];
+      let hadError = false;
+      let finished = false;
+
+      const emitEnd = () => {
+        if (finished) return;
+        finished = true;
+        if (activeRecognition === rec) activeRecognition = null;
+        if (hadError) return;
+        const bestText = (finalTranscript || latestInterim || '').trim();
+        if (!bestText) {
+          if (callbacks.onError) callbacks.onError('no-speech', mapMicErrorMessage('no-speech'));
+          return;
+        }
+        if (callbacks.onResult) {
+          callbacks.onResult(bestText, allAlternatives.length ? allAlternatives : [bestText]);
+        }
+      };
+
+      rec.onstart = () => {
+        if (callbacks.onStart) callbacks.onStart();
+      };
+
+      rec.onresult = (event) => {
+        let interim = '';
+        let finals = '';
+        const alts = [];
+        for (let i = 0; i < event.results.length; i += 1) {
+          const res = event.results[i];
+          if (res.isFinal) {
+            finals += res[0].transcript + ' ';
+            for (let a = 0; a < res.length; a += 1) {
+              if (res[a] && res[a].transcript) alts.push(res[a].transcript.trim());
+            }
+          } else {
+            interim += res[0].transcript + ' ';
+          }
+        }
+        if (finals.trim()) finalTranscript = finals.trim();
+        latestInterim = interim.trim();
+        if (alts.length) allAlternatives = alts;
+        if (callbacks.onInterim) {
+          callbacks.onInterim((finalTranscript + ' ' + latestInterim).trim());
+        }
+      };
+
+      rec.onerror = (event) => {
+        const code = event && event.error ? event.error : 'unknown';
+        // If we already captured words and only hit no-speech/aborted at the tail, let emitEnd handle it
+        if ((code === 'no-speech' || code === 'aborted') && (finalTranscript || latestInterim)) {
+          return;
+        }
+        hadError = true;
+        if (activeRecognition === rec) activeRecognition = null;
+        if (callbacks.onError) {
+          callbacks.onError(code, mapMicErrorMessage(code));
+        }
+      };
+
+      rec.onend = () => {
+        emitEnd();
+      };
+
+      rec.start();
+      return true;
+    } catch (err) {
+      activeRecognition = null;
+      const code = env.isSecure ? 'unknown' : 'insecure-context';
+      if (callbacks.onError) {
+        callbacks.onError(code, mapMicErrorMessage(code));
+      }
+      return false;
+    }
+  }
+
+  /* ---------------- SMART TEXT & PRONUNCIATION MATCHING ---------------- */
+
+  const CONTRACTION_MAP = {
+    "im": "i am",
+    "i'm": "i am",
+    "i'll": "i will",
+    "i've": "i have",
+    "i'd": "i would",
+    "don't": "do not",
+    "dont": "do not",
+    "doesn't": "does not",
+    "doesnt": "does not",
+    "didn't": "did not",
+    "didnt": "did not",
+    "can't": "cannot",
+    "cant": "cannot",
+    "cannot": "can not",
+    "won't": "will not",
+    "wont": "will not",
+    "it's": "it is",
+    "its": "it is",
+    "that's": "that is",
+    "he's": "he is",
+    "she's": "she is",
+    "we're": "we are",
+    "they're": "they are",
+    "you're": "you are",
+    "isn't": "is not",
+    "aren't": "are not",
+    "wasn't": "was not",
+    "weren't": "were not",
+    "shouldn't": "should not",
+    "wouldn't": "would not",
+    "couldn't": "could not",
+    "let's": "let us",
+    "gonna": "going to",
+    "wanna": "want to",
+    "plz": "please",
+    "u": "you",
+    "r": "are",
+    "ok": "okay",
+    "tv": "television",
+    "vs": "versus"
+  };
+
+  function normalizeText(raw) {
+    let s = String(raw || '').toLowerCase()
+      .replace(/[’‘`]/g, "'")
+      .replace(/[^a-z0-9'\s]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!s) return [];
+    const tokens = s.split(' ');
+    const out = [];
+    for (const tok of tokens) {
+      const mapped = CONTRACTION_MAP[tok];
+      if (mapped) {
+        out.push(...mapped.split(' '));
+      } else if (tok) {
+        out.push(tok.replace(/'/g, ''));
+      }
+    }
+    return out;
+  }
+
+  function levenshtein(a, b) {
+    if (a === b) return 0;
+    if (!a.length) return b.length;
+    if (!b.length) return a.length;
+    const prev = new Array(b.length + 1);
+    const curr = new Array(b.length + 1);
+    for (let j = 0; j <= b.length; j += 1) prev[j] = j;
+    for (let i = 1; i <= a.length; i += 1) {
+      curr[0] = i;
+      for (let j = 1; j <= b.length; j += 1) {
+        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        curr[j] = Math.min(curr[j - 1] + 1, prev[j] + 1, prev[j - 1] + cost);
+      }
+      for (let j = 0; j <= b.length; j += 1) prev[j] = curr[j];
+    }
+    return prev[b.length];
+  }
+
+  function wordSimilarity(a, b) {
+    if (a === b) return 1;
+    const maxLen = Math.max(a.length, b.length);
+    if (!maxLen) return 1;
+    return 1 - levenshtein(a, b) / maxLen;
+  }
+
+  /**
+   * Evaluate spoken/typed text against target text (and optional accepted alternatives).
+   * Returns { passed, score, matchedText, wordFeedback[], missingWords[] }.
+   */
+  function evaluateAgainstSingle(spokenRaw, targetRaw, strictWordOnly) {
+    const spoken = normalizeText(spokenRaw);
+    const target = normalizeText(targetRaw);
+
+    if (!target.length) {
+      return { passed: false, score: 0, matchedText: spokenRaw, wordFeedback: [], missingWords: [] };
+    }
+    if (!spoken.length) {
+      return {
+        passed: false,
+        score: 0,
+        matchedText: '',
+        wordFeedback: target.map((w) => ({ word: w, status: 'miss' })),
+        missingWords: [...target]
+      };
+    }
+
+    // For single word challenges, allow the user to say the word inside a short phrase ("I am confident" passes for "confident")
+    if (strictWordOnly && target.length === 1) {
+      const targetWord = target[0];
+      let bestSim = 0;
+      let bestIdx = -1;
+      spoken.forEach((sw, idx) => {
+        const sim = wordSimilarity(sw, targetWord);
+        if (sim > bestSim) {
+          bestSim = sim;
+          bestIdx = idx;
+        }
+      });
+      const threshold = targetWord.length <= 4 ? 0.75 : 0.78;
+      const passed = bestSim >= threshold;
+      return {
+        passed,
+        score: Math.round(bestSim * 100),
+        matchedText: spokenRaw,
+        wordFeedback: [{ word: targetRaw, status: passed ? 'ok' : 'miss', heard: bestIdx >= 0 ? spoken[bestIdx] : '' }],
+        missingWords: passed ? [] : [targetRaw]
+      };
+    }
+
+    // Sentence evaluation: match each target word against remaining spoken words
+    const usedSpoken = new Set();
+    const wordFeedback = [];
+    const missingWords = [];
+    let matchedCount = 0;
+
+    for (const tw of target) {
+      let bestSim = 0;
+      let bestIdx = -1;
+      for (let i = 0; i < spoken.length; i += 1) {
+        if (usedSpoken.has(i)) continue;
+        const sim = wordSimilarity(tw, spoken[i]);
+        if (sim > bestSim) {
+          bestSim = sim;
+          bestIdx = i;
+        }
+      }
+      const okThreshold = tw.length <= 3 ? 1.0 : tw.length <= 5 ? 0.75 : 0.76;
+      if (bestSim >= okThreshold && bestIdx >= 0) {
+        usedSpoken.add(bestIdx);
+        matchedCount += bestSim >= 0.9 ? 1 : 0.9;
+        wordFeedback.push({ word: tw, status: 'ok', heard: spoken[bestIdx] });
+      } else {
+        missingWords.push(tw);
+        wordFeedback.push({ word: tw, status: 'miss' });
+      }
+    }
+
+    const score = Math.round(Math.min(100, (matchedCount / target.length) * 100));
+    const passed = score >= (target.length <= 3 ? 85 : 75);
+    return { passed, score, matchedText: spokenRaw, wordFeedback, missingWords };
+  }
+
+  function evaluateSpokenText(spokenCandidates, targetOptions, strictWordOnly = false) {
+    const candidates = Array.isArray(spokenCandidates) ? spokenCandidates : [spokenCandidates];
+    const targets = Array.isArray(targetOptions) ? targetOptions : [targetOptions];
+    let best = null;
+    for (const cand of candidates) {
+      for (const tgt of targets) {
+        const res = evaluateAgainstSingle(cand, tgt, strictWordOnly);
+        if (!best || res.score > best.score || (res.passed && !best.passed)) {
+          best = res;
+        }
+      }
+    }
+    return best || evaluateAgainstSingle('', targets[0] || '', strictWordOnly);
+  }
+
+  /* ---------------- WEB AUDIO GAME SFX ---------------- */
+
+  function getAudioCtx() {
+    if (!sfxEnabled) return null;
+    const AC = global.AudioContext || global.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) {
+      try {
+        audioCtx = new AC();
+      } catch (_) {
+        return null;
+      }
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function playTone(freq, startOffset, duration, type = 'sine', gainVal = 0.12) {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime + startOffset;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+  }
+
+  function playSfx(kind) {
+    if (!sfxEnabled) return;
+    if (kind === 'correct') {
+      playTone(523.25, 0, 0.14, 'triangle', 0.14);
+      playTone(659.25, 0.09, 0.16, 'triangle', 0.14);
+      playTone(783.99, 0.18, 0.24, 'triangle', 0.15);
+    } else if (kind === 'wrong') {
+      playTone(230, 0, 0.15, 'sawtooth', 0.08);
+      playTone(175, 0.12, 0.22, 'sawtooth', 0.08);
+    } else if (kind === 'complete') {
+      playTone(523.25, 0, 0.15, 'triangle', 0.15);
+      playTone(659.25, 0.1, 0.15, 'triangle', 0.15);
+      playTone(783.99, 0.2, 0.15, 'triangle', 0.15);
+      playTone(1046.5, 0.3, 0.42, 'triangle', 0.17);
+    } else if (kind === 'tap') {
+      playTone(460, 0, 0.045, 'sine', 0.06);
+    }
+  }
+
+  global.SeekhoSpeech = {
+    getVoices: loadVoices,
+    setVoiceURI: (uri) => { selectedVoiceURI = uri || ''; },
+    getDefaultRate: () => defaultRate,
+    setDefaultRate: (rate) => { defaultRate = Number(rate) || 1.0; },
+    setSfxEnabled: (enabled) => { sfxEnabled = Boolean(enabled); },
+    speak,
+    stopSpeaking,
+    getMicEnvironmentInfo,
+    ensureMicrophonePermission,
+    startListening,
+    stopListening,
+    evaluateSpokenText,
+    normalizeText,
+    playSfx
+  };
+})(window);
+
+</script>
+  <script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const $$ = (s) => document.querySelectorAll(s);
+  const W = window.SEEKHO_WORDS, S = window.SeekhoSpeech, KEY = 'seekho-v1';
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const fresh = () => ({ xp: 0, streak: 0, day: '', right: 0, total: 0, done: {}, dark: true, auto: true, sfx: true, slow: false });
+  let st = fresh(), level = 0, qi = 0, score = 0, answered = false, tier = 'all', dTier = 'all', timer;
+  try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (_) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (_) {} };
+
+  function toast(m) { const t = $('toast'); t.textContent = m; t.hidden = false; setTimeout(() => (t.hidden = true), 4000); }
+  const say = (text, button) => S.speak(text, { button, onError: toast });
+
+  function show(name) {
+    clearTimeout(timer); S.stopSpeaking(); S.stopListening();
+    $$('.view').forEach((v) => v.classList.toggle('active', v.id === 'view' + name));
+    $$('.nav-item').forEach((n) => n.classList.toggle('active', n.dataset.nav === (name === 'Home' ? 'home' : name.toLowerCase())));
+    $('bottomNav').hidden = name === 'Quiz';
+    $('feedbackPanel').hidden = true;
+    window.scrollTo(0, 0);
+  }
+
+  function prefs() {
+    document.documentElement.dataset.theme = st.dark ? 'dark' : 'light';
+    S.setDefaultRate(st.slow ? 0.65 : 1); S.setSfxEnabled(st.sfx);
+    $('globalSpeedLabel').textContent = st.slow ? '0.65x' : '1.0x';
+    $('setSpeedSlowBtn').classList.toggle('active', st.slow);
+    $('setSpeedNormalBtn').classList.toggle('active', !st.slow);
+    [['toggleDarkBtn', st.dark], ['toggleAutoNextBtn', st.auto], ['toggleSfxBtn', st.sfx]].forEach(([id, on]) => {
+      $(id).classList.toggle('active', on); $(id).setAttribute('aria-checked', on);
+    });
+    save();
+  }
+
+  const nextIndex = () => { const i = W.findIndex((w) => !st.done[w.id]); return i < 0 ? 0 : i; };
+
+  function home() {
+    const n = W.filter((w) => st.done[w.id]).length, pct = Math.round((n / W.length) * 100);
+    $('headerXP').textContent = st.xp; $('headerStreak').textContent = st.streak;
+    $('overallProgressLabel').textContent = n + ' / ' + W.length + ' Levels Completed';
+    $('overallPercentLabel').textContent = pct + '%';
+    $('overallProgressFill').style.width = pct + '%';
+    $('statWordsDone').textContent = n + '/' + W.length;
+    $('statCorrect').textContent = st.right;
+    $('statAccuracy').textContent = (st.total ? Math.round((st.right / st.total) * 100) : 0) + '%';
+    const c = nextIndex();
+    $('continueBtnText').textContent = 'Level ' + W[c].level + ': ' + W[c].word;
+    $('levelsGrid').innerHTML = W.map((w, i) => (tier !== 'all' && w.tier !== tier) ? '' :
+      `<button type="button" class="level-card ${st.done[w.id] ? 'completed' : i === c ? 'current' : ''}" data-i="${i}">
+      <span class="level-emoji">${w.emoji}</span><span class="level-word">${w.level}. ${esc(w.word)}</span>
+      <span class="level-meaning">${esc(w.shortMeaning)}</span>${st.done[w.id] ? '<span class="level-stars">' + '⭐'.repeat(st.done[w.id]) + '</span>' : ''}</button>`).join('');
+    show('Home');
+  }
+
+  const guide = (w) => `<div class="study-hero"><div class="study-emoji">${w.emoji}</div><h2 class="study-word">${esc(w.word)}</h2>
+    <p class="study-pronounce">${esc(w.pronounce)}</p>
+    <button type="button" class="btn btn-secondary" data-say="${esc(w.word)}">🔊 Suno</button></div>
+    <p>${esc(w.shortMeaning)}</p>` + w.examples.map((e) =>
+    `<div class="dict-example"><button type="button" class="btn btn-ghost btn-sm" data-say="${esc(e.en)}">🔊</button> <b>${esc(e.en)}</b><br>${esc(e.hi)}</div>`).join('');
+
+  function study(i) {
+    level = i;
+    $('studyLevelBadge').textContent = 'Level ' + W[i].level + ' • ' + W[i].tier;
+    $('studyCardBody').innerHTML = guide(W[i]);
+    $('startRoundBtnText').textContent = 'Start ' + W[i].questions.length + '-Question Round';
+    show('Study');
+  }
+
+  function start() { qi = 0; score = 0; show('Quiz'); question(); }
+
+  function question() {
+    clearTimeout(timer); S.stopSpeaking(); S.stopListening();
+    const w = W[level], q = w.questions[qi], n = w.questions.length, stage = $('questionStage');
+    answered = false; $('feedbackPanel').hidden = true;
+    $('quizLevelLabel').textContent = 'Level ' + w.level + ' • ' + w.word;
+    $('quizRoundLabel').textContent = 'Q ' + (qi + 1) + ' / ' + n;
+    $('quizProgressFill').style.width = ((qi + 1) / n) * 100 + '%';
+    let h = `<span class="q-type-badge type-${q.type}">${esc(q.label)}</span><h2 class="q-prompt-text">${esc(q.prompt)}</h2>`;
+    if (q.focusText) h += `<div class="q-focus-card"><div class="q-focus-main">${esc(q.focusText)}</div><div class="q-focus-sub">${esc(q.focusSub || '')}</div></div>`;
+    if (q.type === 'listen' || q.type === 'speak') h += `<button type="button" class="btn btn-secondary btn-block" data-say="${esc(q.audioText)}">🔊 English word suno</button>`;
+    if (q.options) {
+      h += '<div class="options-grid">' + q.options.map((o, i) => `<button type="button" class="option-btn" data-opt="${i}"><span class="option-text">${esc(o)}</span></button>`).join('') + '</div>';
+    } else if (q.type === 'speak') {
+      h += `<div class="q-focus-card"><div class="q-focus-main">${esc(q.targetText)}</div></div>
+        <button type="button" class="btn btn-mic btn-lg btn-block" id="micBtn">🎤 Mic dabao aur bolo</button><p id="heard"></p>
+        <input id="typed" class="select-input" placeholder="Ya yahan type karo" autocomplete="off">
+        <button type="button" class="btn btn-primary btn-block" id="checkBtn">Check karo</button>`;
+    } else {
+      const a = q.targetWord.split('').sort(() => Math.random() - 0.5);
+      h += '<div class="q-focus-card"><div class="q-focus-main" id="built">&nbsp;</div></div><div>' +
+        a.map((c) => `<button type="button" class="btn btn-secondary" data-ch="${esc(c)}">${esc(c)}</button> `).join('') +
+        '</div><button type="button" class="btn btn-ghost btn-block" id="clearBtn">Mitao</button>';
+    }
+    stage.innerHTML = h;
+  }
+
+  function finishQ(ok) {
+    if (answered) return;
+    answered = true; S.stopListening();
+    const q = W[level].questions[qi];
+    st.total++; if (ok) { st.right++; score++; st.xp += 10; }
+    save(); S.playSfx(ok ? 'correct' : 'wrong');
+    const p = $('feedbackPanel'); p.hidden = false; p.classList.toggle('is-wrong', !ok);
+    $('feedbackIcon').textContent = ok ? '✅' : '❌';
+    $('feedbackTitle').textContent = ok ? 'Shabaash!' : 'Koi baat nahi!';
+    $('feedbackDesc').textContent = q.explanation || '';
+    const right = q.options ? q.options[q.answerIndex] : q.targetText || q.targetWord;
+    $('feedbackExtra').textContent = ok ? '' : 'Sahi jawab: ' + right;
+    $('feedbackActions').innerHTML = '<button type="button" class="btn btn-primary btn-block" id="nextQ">Aage badho</button>';
+    $('nextQ').onclick = next;
+    if (ok && st.auto) timer = setTimeout(next, 2500);
+  }
+
+  function next() {
+    clearTimeout(timer);
+    if (++qi < W[level].questions.length) return question();
+    const w = W[level], n = w.questions.length, pct = Math.round((score / n) * 100);
+    const stars = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 50 ? 1 : 0;
+    if (stars) st.done[w.id] = Math.max(stars, st.done[w.id] || 0);
+    const today = new Date().toDateString(), y = new Date(Date.now() - 864e5).toDateString();
+    if (st.day !== today) { st.streak = st.day === y ? st.streak + 1 : 1; st.day = today; }
+    save(); S.playSfx('complete');
+    $('completeTitle').textContent = stars ? 'Level ' + w.level + ' Clear!' : 'Ek baar aur try karo';
+    $('completeSub').textContent = w.word + ' ka round poora hua.';
+    $('completeStars').textContent = '⭐'.repeat(stars);
+    $('completeScore').textContent = score + '/' + n;
+    $('completeXP').textContent = '+' + score * 10;
+    $('completeAccuracy').textContent = pct + '%';
+    $('headerXP').textContent = st.xp; $('headerStreak').textContent = st.streak;
+    show('Complete');
+  }
+
+  function dictionary() {
+    const f = $('dictSearchInput').value.trim().toLowerCase();
+    $('dictList').innerHTML = W.filter((w) => (dTier === 'all' || w.tier === dTier) && (w.word + ' ' + w.shortMeaning).toLowerCase().includes(f))
+      .map((w) => `<div class="dict-item">${guide(w)}</div>`).join('');
+  }
+
+  function mic(target, out, done) {
+    out.textContent = 'Sun raha hoon...';
+    S.startListening({
+      onInterim: (t) => (out.textContent = t),
+      onError: (c, m) => (out.textContent = m),
+      onResult: (t, alts) => { out.textContent = 'Aapne bola: ' + t; done(S.evaluateSpokenText(alts, target, !target.includes(' ')).passed); }
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const d = b.dataset, id = b.id, q = W[level].questions[qi];
+    if (d.say) say(d.say, b);
+    else if (d.i) study(+d.i);
+    else if (d.nav === 'home') home();
+    else if (d.nav === 'dictionary') { dictionary(); show('Dictionary'); }
+    else if (d.nav === 'settings') show('Settings');
+    else if (d.tier || d.dictTier) {
+      b.parentNode.querySelectorAll('button').forEach((x) => x.classList.toggle('active', x === b));
+      if (d.tier) { tier = d.tier; home(); } else { dTier = d.dictTier; dictionary(); }
+    }
+    else if (d.opt && !answered) {
+      const ok = +d.opt === q.answerIndex;
+      b.classList.add(ok ? 'selected-correct' : 'selected-wrong'); finishQ(ok);
+    }
+    else if (d.ch && !answered) {
+      b.disabled = true; const o = $('built'); o.textContent = o.textContent.trim() + d.ch;
+      if (o.textContent.length === q.targetWord.length) finishQ(o.textContent === q.targetWord);
+    }
+    else if (id === 'clearBtn' && !answered) question();
+    else if (id === 'micBtn') mic(q.targetText, $('heard'), finishQ);
+    else if (id === 'checkBtn') { const v = $('typed').value; if (v.trim()) finishQ(S.evaluateSpokenText(v, q.targetText, !q.targetText.includes(' ')).passed); }
+    else if (id === 'brandHomeBtn' || id === 'studyBackBtn' || id === 'quizExitBtn' || id === 'backHomeFromCompleteBtn') home();
+    else if (id === 'continuePlayBtn') study(nextIndex());
+    else if (id === 'openMicPracticeBtn') show('Settings');
+    else if (id === 'startRoundBtn' || id === 'studySkipToQuizBtn' || id === 'replayLevelBtn') start();
+    else if (id === 'nextLevelBtn') study((level + 1) % W.length);
+    else if (id === 'quizHintBtn') { clearTimeout(timer); $('hintModalBody').innerHTML = guide(W[level]); $('wordHintModal').hidden = false; }
+    else if (id === 'closeHintModalBtn') $('wordHintModal').hidden = true;
+    else if (id === 'themeToggleBtn' || id === 'toggleDarkBtn') { st.dark = !st.dark; prefs(); }
+    else if (id === 'globalSpeedBtn') { st.slow = !st.slow; prefs(); }
+    else if (id === 'setSpeedSlowBtn' || id === 'setSpeedNormalBtn') { st.slow = id === 'setSpeedSlowBtn'; prefs(); }
+    else if (id === 'toggleAutoNextBtn') { st.auto = !st.auto; prefs(); }
+    else if (id === 'toggleSfxBtn') { st.sfx = !st.sfx; prefs(); }
+    else if (id === 'testSpeakNormalBtn') say('I am confident', b);
+    else if (id === 'testSpeakSlowBtn') S.speak('I am confident', { rate: 0.65, button: b, onError: toast });
+    else if (id === 'settingsMicTestBtn') { const o = $('settingsMicResult'); o.hidden = false; mic('I am confident', o, (ok) => (o.textContent += ok ? ' ✅' : ' ❌')); }
+    else if (id === 'resetProgressBtn') $('confirmModal').hidden = false;
+    else if (id === 'closeConfirmBtn' || id === 'cancelResetBtn') $('confirmModal').hidden = true;
+    else if (id === 'confirmResetBtn') { st = fresh(); prefs(); $('confirmModal').hidden = true; home(); }
+  });
+  $('dictSearchInput').addEventListener('input', dictionary);
+  $('micEnvStatus').textContent = S.getMicEnvironmentInfo().hasRecognition ? 'Mic test karne ke liye neeche dabao.' : 'Is browser mein mic support nahi hai. Chrome use karo.';
+  prefs(); home();
+})();
+
+</script>
+  <script>
+/* Question ke baju mein speaker button */
+(function () {
+  const stage = document.getElementById('questionStage');
+  if (!stage) return;
+  const flat = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+
+  function questionText() {
+    const seen = flat(stage.textContent);
+    for (const w of window.SEEKHO_WORDS || []) {
+      for (const q of w.questions || []) {
+        if (q.prompt && seen.includes(flat(q.prompt))) {
+          const parts = [q.prompt];
+          if (q.focusText) parts.push(q.focusText);
+          if (q.options) parts.push('Options: ' + q.options.join('. '));
+          return parts.join('. ');
+        }
+      }
+    }
+    const el = stage.querySelector('h2, h3, p');
+    return el ? el.textContent : '';
+  }
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'btn btn-secondary q-speak';
+  btn.textContent = '🔊 Sawaal suno';
+  btn.style.cssText = 'align-self:flex-end;display:block;margin:0 0 8px auto;min-height:48px';
+  btn.addEventListener('click', () => {
+    const text = questionText().replace(/_{2,}/g, ' blank ');
+    window.SeekhoSpeech.speak(text, { button: btn, rate: 0.85, onError: (m) => alert(m) });
+  });
+
+  function add() {
+    if (stage.children.length && !stage.contains(btn)) stage.prepend(btn);
+  }
+  new MutationObserver(add).observe(stage, { childList: true });
+  add();
+})();
+
+</script>
+</body>
+</html>
