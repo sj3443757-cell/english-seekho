@@ -2743,7 +2743,7 @@ window.SEEKHO_WORDS = [{"id": "easy-water", "level": 1, "tier": "beginner", "emo
           <button type="button" class="btn btn-primary btn-sm" id="aiSendBtn">Poochho</button>
         </div>
         <div style="font-size:0.74rem;color:var(--text-muted);">
-          ₹0 Offline AI Helper • Koi API key ya billing nahi • Android Chrome ready
+          Upar ke buttons offline hain. Asli AI ke liye apni free Gemini key daalo.
         </div>
       </div>
     </div>
@@ -3254,7 +3254,7 @@ window.SEEKHO_WORDS = [{"id": "easy-water", "level": 1, "tier": "beginner", "emo
     'easy-food': {
       uses: ['Khana khaane ke liye (eat / ate food)', 'Taarif ya complaint (The food is good / cold)', 'Maangne ya banane ke liye (want / cook food)'],
       questions: [
-        { hi: 'Main khana khaaya.', en: 'I ate food.', hint: 'Past tense: eat ka past "ate" hota hai.' },
+        { hi: 'Maine khana khaaya.', en: 'I ate food.', hint: 'Past tense: eat ka past "ate" hota hai.' },
         { hi: 'Main khana khaata hoon.', en: 'I eat food.', hint: 'Roz ki aadat ke liye "eat" lagao.' },
         { hi: 'Mujhe khana chahiye.', en: 'I want food.', hint: 'Chahiye = want.' },
         { hi: 'Khana accha hai.', en: 'The food is good.', hint: 'Shuruat "The food is..." se karo.' },
@@ -3604,5 +3604,27 @@ window.SEEKHO_WORDS = [{"id": "easy-water", "level": 1, "tier": "beginner", "emo
 })();
 </script>
 
+<script>
+(function () {
+  const fab = document.createElement('button');
+  fab.type = 'button';
+  fab.textContent = '🤖 AI';
+  fab.setAttribute('aria-label', 'AI se Poochho');
+  fab.style.cssText = 'position:fixed;right:14px;bottom:100px;z-index:60;width:64px;height:64px;border:0;border-radius:50%;background:#f5a623;color:#231500;font-weight:800;font-size:16px;box-shadow:0 4px 14px rgba(0,0,0,.4)';
+  fab.addEventListener('click', () => {
+    const badge = document.getElementById('studyLevelBadge');
+    const n = ((badge && badge.textContent.match(/\d+/)) || [1])[0];
+    const list = window.SEEKHO_WORDS || [];
+    const w = list[n - 1] || list[0];
+    const hidden = document.createElement('button');
+    hidden.dataset.aiWord = w.id;
+    hidden.hidden = true;
+    document.body.append(hidden);
+    hidden.click();
+    hidden.remove();
+  });
+  document.body.append(fab);
+})();
+</script>
 </body>
 </html>
