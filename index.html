@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0b1220" id="metaThemeColor" />
-  <meta name="description" content="English Seekho Pro — Hinglish se daily-use English seekhne ka free interactive game app. Speaking mic check, slow/normal pronunciation, aur 15 levels ke saath!" />
+  <meta name="description" content="English Seekho Pro — Hinglish se daily-use English seekhne ka free interactive game app. Speaking mic check, slow/normal pronunciation, aur 35 practical levels ke saath!" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <title>English Seekho Pro — Hinglish to English Speaking Game</title>
@@ -1515,6 +1515,79 @@ html[data-theme="light"] .bottom-nav {
   border-color: var(--sky);
 }
 
+
+/* === CLEAN UNIFIED GAME FLOW (Typing + Mic -> Speaking Rounds) === */
+.game-step-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.game-step-pill {
+  flex: 1;
+  text-align: center;
+  padding: 8px 10px;
+  border-radius: 12px;
+  font-size: 0.82rem;
+  font-weight: 900;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+.game-step-pill.active {
+  background: rgba(14, 165, 233, 0.18);
+  border-color: var(--sky);
+  color: #38bdf8;
+}
+.game-step-pill.done {
+  background: rgba(34, 197, 94, 0.16);
+  border-color: #22c55e;
+  color: #4ade80;
+}
+.coach-card {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 22px;
+  padding: 20px 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.coach-q-box {
+  background: linear-gradient(145deg, rgba(14,165,233,0.12), rgba(34,197,94,0.08));
+  border: 1px solid rgba(56,189,248,0.45);
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.coach-q-text {
+  font-size: 1.28rem;
+  font-weight: 900;
+  line-height: 1.35;
+  color: var(--text);
+}
+.coach-meaning-toggle {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+.coach-meaning-toggle summary {
+  cursor: pointer;
+  font-weight: 800;
+  color: var(--amber);
+  list-style: none;
+}
+.coach-action-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
 </style>
 </head>
 <body>
@@ -1548,15 +1621,12 @@ html[data-theme="light"] .bottom-nav {
           </div>
           <div class="hero-progress-wrap">
             <div class="hero-progress-meta">
-              <span id="overallProgressLabel">0 / 15 Levels Completed</span>
+              <span id="overallProgressLabel">0 / 35 Levels Completed</span>
               <span id="overallPercentLabel">0%</span>
             </div>
             <div class="progress-track"><div class="progress-fill" id="overallProgressFill" style="width: 0%"></div></div>
           </div>
           <div class="hero-actions">
-            <button class="btn btn-secondary btn-lg" id="openTypedCoachBtn" type="button" style="grid-column: 1 / -1; background: linear-gradient(135deg, rgba(168,85,247,0.22), rgba(14,165,233,0.22)); border-color: rgba(168,85,247,0.5);">
-              ✍️ 12-Rule Coach Game (10-Q Typing + 5 Speak)
-            </button>
             <button class="btn btn-primary btn-lg" id="continuePlayBtn" type="button">
               <span id="continueBtnText">Continue Learning</span>
             </button>
@@ -1565,7 +1635,7 @@ html[data-theme="light"] .bottom-nav {
         </div>
 
         <div class="quick-stats-row">
-          <div class="mini-stat-card"><span class="mini-stat-num" id="statWordsDone">0/15</span><span class="mini-stat-lbl">Words Mastered</span></div>
+          <div class="mini-stat-card"><span class="mini-stat-num" id="statWordsDone">0/35</span><span class="mini-stat-lbl">Words Mastered</span></div>
           <div class="mini-stat-card"><span class="mini-stat-num" id="statCorrect">0</span><span class="mini-stat-lbl">Correct Answers</span></div>
           <div class="mini-stat-card"><span class="mini-stat-num" id="statAccuracy">0%</span><span class="mini-stat-lbl">Accuracy</span></div>
         </div>
@@ -1592,12 +1662,17 @@ html[data-theme="light"] .bottom-nav {
             <div class="pro-hub-title">Conversation Mode</div>
             <div class="pro-hub-sub">Real-life English chat</div>
           </button>
+          <button class="pro-hub-card" id="openGrammarBtn" type="button">
+            <div class="pro-hub-top"><span>📘</span><span class="pro-hub-badge is-good">Learn</span></div>
+            <div class="pro-hub-title">Grammar School</div>
+            <div class="pro-hub-sub">Tenses, helping verbs aur sentence rules</div>
+          </button>
         </div>
 
         <div class="section-heading-row">
           <h2 class="section-title">Levels Roadmap</h2>
           <div class="tier-filter-row" role="tablist">
-            <button class="filter-pill active" data-tier="all" type="button">All (15)</button>
+            <button class="filter-pill active" data-tier="all" type="button">All (35)</button>
             <button class="filter-pill" data-tier="beginner" type="button">Beginner</button>
             <button class="filter-pill" data-tier="intermediate" type="button">Intermediate</button>
             <button class="filter-pill" data-tier="advanced" type="button">Advanced</button>
@@ -1676,7 +1751,7 @@ html[data-theme="light"] .bottom-nav {
       <section class="view" id="viewDictionary" aria-label="Word Bank">
         <div class="section-heading-row">
           <h2 class="section-title">Daily-Use Word Bank</h2>
-          <span class="badge-count" id="dictCountBadge">15 Words</span>
+          <span class="badge-count" id="dictCountBadge">35 Words</span>
         </div>
         <div class="search-wrap">
           <span>🔍</span>
@@ -1715,6 +1790,21 @@ html[data-theme="light"] .bottom-nav {
           <button class="filter-pill" data-convo="2" type="button">Office / Meeting</button>
         </div>
         <div class="study-card" id="convoStage"></div>
+      </section>
+
+      <!-- VIEW: GRAMMAR SCHOOL -->
+      <section class="view" id="viewGrammar" aria-label="Grammar School">
+        <div class="subview-header">
+          <button class="btn btn-ghost btn-sm" data-nav="home" type="button">← Home</button>
+          <span class="badge-level">Grammar School</span>
+          <span class="badge-count">Beginner → Advanced</span>
+        </div>
+        <div class="grammar-intro settings-card">
+          <h2 style="margin:0 0 6px;">Grammar ko simple Hinglish mein seekho</h2>
+          <p class="setting-help" style="margin:0;">Pehle rule samjho, phir examples dekho. Har lesson ke baad khud sentence banao.</p>
+        </div>
+        <div class="grammar-topic-grid" id="grammarTopics"></div>
+        <article class="settings-card" id="grammarLesson" aria-live="polite"><h3>Ek topic chuno</h3><p class="setting-help">Lesson yahan open hoga.</p></article>
       </section>
 
       <!-- VIEW 8: SETTINGS & BACKUP -->
@@ -1793,20 +1883,19 @@ html[data-theme="light"] .bottom-nav {
       </section>
 
 
-      <!-- VIEW: 12-RULE TYPED COACH GAME -->
-      <section class="view" id="viewCoach" aria-label="12-Rule Coach Game">
+      <!-- VIEW: CLEAN UNIFIED GAME (10 Q -> 5 SPEAK) -->
+      <section class="view" id="viewCoach" aria-label="Unified English Game">
         <div class="subview-header">
           <button class="btn btn-ghost btn-sm" id="coachExitBtn" type="button">← Levels</button>
-          <span class="badge-level" id="coachWordBadge">Word 1 • Food</span>
+          <span class="badge-level" id="coachWordBadge">🍛 Food</span>
           <span class="badge-count" id="coachProgressBadge">Q 1 / 10</span>
         </div>
-        <div class="coach-badge-row">
-          <span class="c-pill c-green">🟢 Question</span>
-          <span class="c-pill c-yellow">🟡 Meaning</span>
-          <span class="c-pill c-blue">🔵 Example</span>
-          <span class="c-pill c-red">🔴 Mistake</span>
-          <span class="c-pill c-purple">🟣 Word meaning</span>
-          <span class="c-pill">🏆 Level complete</span>
+        <div class="game-step-bar">
+          <div class="game-step-pill active" id="stepPillQ">1️⃣ Questions (10)</div>
+          <div class="game-step-pill" id="stepPillS">2️⃣ Speaking (5)</div>
+        </div>
+        <div class="progress-track progress-track-lg" style="margin-bottom:14px;">
+          <div class="progress-fill" id="coachProgressFill" style="width:10%"></div>
         </div>
         <div class="coach-card" id="coachStage"></div>
       </section>
@@ -2105,8 +2194,10 @@ window.SEEKHO_WORDS = [{"id": "easy-water", "level": 1, "tier": "beginner", "emo
       <button type="button" class="btn btn-secondary" data-say="${esc(w.word)}">🔊 Normal</button>
       <button type="button" class="btn btn-secondary" data-slow="${esc(w.word)}">🐢 Slow</button>
     </div></div>
-    <p><b>Matlab:</b> ${esc(w.shortMeaning)}</p>` +
-    w.examples.map((e) => `<div class="dict-example"><button type="button" class="btn btn-ghost btn-sm" data-say="${esc(e.en)}">🔊</button> <b>${esc(e.en)}</b><br>${esc(e.hi)}</div>`).join('');
+    <p><b>Short meaning:</b> ${esc(w.shortMeaning)}</p>` +
+    ((w.meanings && w.meanings.length) ? `<div class="meaning-breakdown"><h3>Is word ke alag meanings / uses</h3>${w.meanings.map((m,i)=>`<div class="meaning-item"><b>${i+1}. ${esc(m.title)}</b><p>${esc(m.note || '')}</p>${m.example ? `<div class="dict-example"><b>${esc(m.example)}</b><br>${esc(m.hi || '')}</div>` : ''}</div>`).join('')}</div>` : '') +
+    `<h3 class="guide-subhead">Daily-use examples</h3>` +
+    w.examples.map((e) => `<div class="dict-example"><button type="button" class="btn btn-ghost btn-sm" data-say="${esc(e.en)}">🔊</button> <b>${esc(e.en)}</b><br>${esc(e.hi)}${e.context ? `<p class="example-context">Kab use karein: ${esc(e.context)}</p>` : ''}</div>`).join('');
 
   function study(i) {
     level = i;
@@ -3054,28 +3145,14 @@ window.SEEKHO_WORDS = [{"id": "easy-water", "level": 1, "tier": "beginner", "emo
 </script>
 
 <script>
-/* === 12-Rule Typed Hinglish -> English Coach Game === */
+/* === CLEAN UNIFIED GAME: 10 Questions (Type OR Mic) -> 5 Speaking Rounds === */
 (function () {
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  // Start with Food first as requested by user, then other daily-use words
-  const COACH_DATA = [
-    {
-      id: 'easy-food',
-      word: 'Food',
-      emoji: '🍛',
-      meaning: 'Khana / Bhojan',
-      uses: [
-        'Khana khaane ke liye (eat food / ate food)',
-        'Khane ki taarif ya complaint karne ke liye (The food is good / cold)',
-        'Khana maangne ya banane ke liye (I want food / cook food)'
-      ],
-      examples: [
-        { en: 'I eat food.', hi: 'Main khana khaata hoon.' },
-        { en: 'I ate food.', hi: 'Main khana khaaya / Maine khana khaaya.' },
-        { en: 'The food is good.', hi: 'Khana accha hai.' }
-      ],
+  const EXTRA_COACH = {
+    'easy-food': {
+      uses: ['Khana khaane ke liye (eat / ate food)', 'Taarif ya complaint (The food is good / cold)', 'Maangne ya banane ke liye (want / cook food)'],
       questions: [
         { hi: 'Main khana khaaya.', en: 'I ate food.', hint: 'Past tense: eat ka past "ate" hota hai.' },
         { hi: 'Main khana khaata hoon.', en: 'I eat food.', hint: 'Roz ki aadat ke liye "eat" lagao.' },
@@ -3086,24 +3163,11 @@ window.SEEKHO_WORDS = [{"id": "easy-water", "level": 1, "tier": "beginner", "emo
         { hi: 'Main khana bana raha hoon.', en: 'I am cooking food.', hint: 'Bana raha hoon = am cooking.' },
         { hi: 'Kya tumne khana khaaya?', en: 'Did you eat food?', hint: 'Past sawaal "Did you..." se shuru karo.' },
         { hi: 'Yeh mera khana hai.', en: 'This is my food.', hint: 'Yeh = This, mera = my.' },
-        { hi: 'Khana swadisht hai.', en: 'The food is delicious.', hint: 'Swadisht = delicious (ya tasty).' }
+        { hi: 'Khana swadisht hai.', en: 'The food is delicious.', hint: 'Swadisht = delicious.' }
       ]
     },
-    {
-      id: 'easy-water',
-      word: 'Water',
-      emoji: '💧',
-      meaning: 'Paani',
-      uses: [
-        'Paani maangne ke liye (I want water)',
-        'Paani peene ke liye (I drink water)',
-        'Paani kaisa hai batane ke liye (cold / hot / clean water)'
-      ],
-      examples: [
-        { en: 'I want water.', hi: 'Mujhe paani chahiye.' },
-        { en: 'I drink water.', hi: 'Main paani peeta hoon.' },
-        { en: 'This water is cold.', hi: 'Yeh paani thanda hai.' }
-      ],
+    'easy-water': {
+      uses: ['Paani maangne ke liye (I want water)', 'Paani peene ke liye (I drink water)', 'Paani kaisa hai (cold / hot / clean)'],
       questions: [
         { hi: 'Mujhe paani chahiye.', en: 'I want water.', hint: 'Chahiye = want.' },
         { hi: 'Main paani peeta hoon.', en: 'I drink water.', hint: 'Peena = drink.' },
@@ -3117,210 +3181,326 @@ window.SEEKHO_WORDS = [{"id": "easy-water", "level": 1, "tier": "beginner", "emo
         { hi: 'Main paani pee raha hoon.', en: 'I am drinking water.', hint: 'Pee raha hoon = am drinking.' }
       ]
     }
-  ];
+  };
 
-  let cIdx = 0; // current word index in COACH_DATA
-  let qIdx = 0; // current question index (0..9)
-  let autoTimer = null;
-  let lastFeedbackHtml = '';
+  function getWordPack(w) {
+    const added = (window.SEEKHO_COACH_PACKS || {})[w.id];
+    if (added) return added;
+    const ext = EXTRA_COACH[w.id];
+    if (ext) return ext;
+    const ex = w.examples || [];
+    const baseQ = [];
+    ex.forEach((e) => baseQ.push({ hi: e.hi, en: e.en, hint: 'Main word: ' + w.word }));
+    while (baseQ.length < 10) {
+      const e = ex[baseQ.length % Math.max(1, ex.length)] || { hi: w.shortMeaning, en: w.word };
+      baseQ.push({ hi: e.hi, en: e.en, hint: w.word + ' = ' + w.shortMeaning });
+    }
+    return {
+      uses: [w.shortMeaning, ex[0] ? ex[0].en : w.word],
+      questions: baseQ.slice(0, 10)
+    };
+  }
+
+  let wIdx = 0, phase = 'q', qIdx = 0, sIdx = 0, lastFb = '', autoT = null;
 
   const clean = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
 
-  function levenshtein(a, b) {
+  function lev(a, b) {
     const dp = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0));
     for (let i = 0; i <= a.length; i++) dp[i][0] = i;
     for (let j = 0; j <= b.length; j++) dp[0][j] = j;
     for (let i = 1; i <= a.length; i++) {
       for (let j = 1; j <= b.length; j++) {
-        dp[i][j] = a[i - 1] === b[j - 1]
-          ? dp[i - 1][j - 1]
-          : 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
+        dp[i][j] = a[i - 1] === b[j - 1] ? dp[i - 1][j - 1] : 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
       }
     }
     return dp[a.length][b.length];
   }
 
-  function analyzeMistake(userRaw, targetRaw, hint) {
-    const uWords = clean(userRaw).split(' ').filter(Boolean);
-    const tWords = clean(targetRaw).split(' ').filter(Boolean);
-    const reasons = [];
-
-    if (!uWords.length) {
-      return 'Aapne koi English jawab type nahi kiya.';
-    }
-
-    // Word-by-word comparison
-    const maxLen = Math.max(uWords.length, tWords.length);
-    for (let i = 0; i < maxLen; i++) {
-      const uw = uWords[i], tw = tWords[i];
-      if (!uw && tw) {
-        reasons.push(`Word missing hai: <b>"${esc(tw)}"</b> likhna zaroori tha.`);
-      } else if (uw && !tw) {
-        reasons.push(`Extra word aa gaya: <b>"${esc(uw)}"</b> ki zaroorat nahi thi.`);
-      } else if (uw !== tw) {
-        const dist = levenshtein(uw, tw);
-        if (dist <= 2) {
-          reasons.push(`Spelling galti: aapne <b>"${esc(uw)}"</b> likha, sahi spelling <b>"${esc(tw)}"</b> hai.`);
-        } else {
-          reasons.push(`Grammar/word galti: <b>"${esc(uw)}"</b> ki jagah <b>"${esc(tw)}"</b> hona chahiye.`);
-        }
+  function mistakeHtml(uRaw, tRaw, hint) {
+    const uw = clean(uRaw).split(' ').filter(Boolean);
+    const tw = clean(tRaw).split(' ').filter(Boolean);
+    if (!uw.length) return 'Aapne koi English jawab nahi diya.';
+    const out = [];
+    for (let i = 0; i < Math.max(uw.length, tw.length); i++) {
+      if (!uw[i] && tw[i]) out.push(`Missing word: <b>"${esc(tw[i])}"</b>`);
+      else if (uw[i] && !tw[i]) out.push(`Extra word: <b>"${esc(uw[i])}"</b>`);
+      else if (uw[i] !== tw[i]) {
+        out.push(lev(uw[i], tw[i]) <= 2
+          ? `Spelling galti: <b>"${esc(uw[i])}"</b> → sahi <b>"${esc(tw[i])}"</b>`
+          : `Word galti: <b>"${esc(uw[i])}"</b> → sahi <b>"${esc(tw[i])}"</b>`);
       }
     }
-
-    if (hint) reasons.push(`Tip: ${esc(hint)}`);
-    return reasons.join('<br>');
+    if (hint) out.push(`💡 ${esc(hint)}`);
+    return out.join('<br>');
   }
 
-  function showCoachView() {
-    clearTimeout(autoTimer);
+  function openUnified(idx) {
+    clearTimeout(autoT);
+    const W = window.SEEKHO_WORDS || [];
+    wIdx = Math.max(0, Math.min(idx, W.length - 1));
+    phase = 'q'; qIdx = 0; sIdx = 0; lastFb = '';
     document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === 'viewCoach'));
-    const nav = $('bottomNav');
-    if (nav) nav.hidden = true;
-    const fb = $('feedbackPanel');
-    if (fb) fb.hidden = true;
+    const nav = $('bottomNav'); if (nav) nav.hidden = true;
+    const fb = $('feedbackPanel'); if (fb) fb.hidden = true;
     window.scrollTo(0, 0);
-    renderCoach();
+    render();
   }
 
-  function renderCoach() {
-    const w = COACH_DATA[cIdx];
-    const q = w.questions[qIdx];
-    $('coachWordBadge').textContent = `${w.emoji} Word ${cIdx + 1}: ${w.word}`;
-    $('coachProgressBadge').textContent = `Q ${qIdx + 1} / ${w.questions.length}`;
+  function render() {
+    const W = window.SEEKHO_WORDS || [];
+    const w = W[wIdx];
+    const pack = getWordPack(w);
+    $('coachWordBadge').textContent = `${w.emoji} ${w.word}`;
 
-    const usesHtml = w.uses.map((u) => `<li>${esc(u)}</li>`).join('');
-    const exHtml = w.examples.map((e) =>
-      `<div><button type="button" class="btn btn-ghost btn-sm" style="min-height:28px;padding:2px 8px;" data-say="${esc(e.en)}">🔊</button> <b>${esc(e.en)}</b> — ${esc(e.hi)}</div>`
-    ).join('');
+    if (phase === 'q') {
+      const q = pack.questions[qIdx];
+      $('coachProgressBadge').textContent = `Q ${qIdx + 1} / 10`;
+      $('coachProgressFill').style.width = ((qIdx + 1) / 10) * 100 + '%';
+      $('stepPillQ').className = 'game-step-pill active';
+      $('stepPillS').className = 'game-step-pill';
 
-    $('coachStage').innerHTML = `
-      <div class="coach-info-box">
-        <div><b>🟣 Word meaning:</b> ${esc(w.word)} = <b>${esc(w.meaning)}</b></div>
-        <div style="margin-top:6px;"><b>🟡 Meaning &amp; Uses:</b><ul style="margin:4px 0 0;padding-left:18px;">${usesHtml}</ul></div>
-        <div style="margin-top:8px;"><b>🔵 Example:</b>${exHtml}</div>
-      </div>
-
-      <div class="coach-info-box" style="border-color:rgba(34,197,94,0.5);">
-        <div style="font-weight:900;color:#4ade80;margin-bottom:4px;">🟢 Question ${qIdx + 1} / 10 (Hinglish → English type karo)</div>
-        <div style="font-size:1.12rem;font-weight:800;">Main word <u>${esc(w.word)}</u> hai — "${esc(q.hi)}"</div>
-      </div>
-
-      ${lastFeedbackHtml}
-
-      <div class="coach-input-wrap">
-        <input type="text" id="coachInput" class="coach-input" placeholder="English mein apna jawab type karo..." autocomplete="off" />
-        <button type="button" class="btn btn-primary btn-lg btn-block" id="coachCheckBtn">✅ Answer Check Karo</button>
-      </div>
-    `;
-
-    const inp = $('coachInput');
-    if (inp) {
-      inp.focus();
-      inp.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') checkCoachAnswer();
-      });
-    }
-    const chk = $('coachCheckBtn');
-    if (chk) chk.onclick = checkCoachAnswer;
-  }
-
-  function checkCoachAnswer() {
-    const inp = $('coachInput');
-    if (!inp) return;
-    const raw = inp.value.trim();
-    const w = COACH_DATA[cIdx];
-    const q = w.questions[qIdx];
-
-    const isOk = clean(raw) === clean(q.en);
-
-    if (isOk) {
-      if (window.SeekhoSpeech) window.SeekhoSpeech.playSfx('correct');
-      lastFeedbackHtml = `
-        <div class="coach-feedback ok">
-          <b>✅ Shabaash! Bilkul sahi jawab!</b><br>
-          Correct sentence: <b>${esc(q.en)}</b><br>
-          Hinglish meaning: ${esc(q.hi)}<br>
-          <span style="font-size:0.84rem;color:var(--text-secondary);">Agla question apne aap aa raha hai...</span>
-        </div>`;
-      renderCoach();
-      clearTimeout(autoTimer);
-      autoTimer = setTimeout(() => {
-        lastFeedbackHtml = '';
-        if (qIdx + 1 < w.questions.length) {
-          qIdx++;
-          renderCoach();
-        } else {
-          // Rule 11: 10 questions complete -> 5 speaking practice rounds!
-          renderCoachComplete(w);
-        }
-      }, 1700);
-    } else {
-      if (window.SeekhoSpeech) window.SeekhoSpeech.playSfx('wrong');
-      const reason = analyzeMistake(raw, q.en, q.hint);
-      lastFeedbackHtml = `
-        <div class="coach-feedback err">
-          <b>🔴 Mistake! (Wahi sawaal dobara try karo)</b><br>
-          ${reason}<br>
-          <div style="margin-top:6px;">
-            <b>Correct sentence:</b> ${esc(q.en)}<br>
-            <b>Hinglish meaning:</b> ${esc(q.hi)}
+      $('coachStage').innerHTML = `
+        <div class="coach-q-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span class="c-pill c-green">🟢 Q ${qIdx + 1}/10</span>
+            <button type="button" class="btn btn-secondary btn-sm" data-say="${esc(q.en)}">🔊 Suno</button>
           </div>
-        </div>`;
-      renderCoach();
+          <div class="coach-q-text">"${esc(q.hi)}"</div>
+          <div style="font-size:0.86rem;color:var(--text-secondary);">Main word: <b>${esc(w.word)}</b> (${esc(w.shortMeaning)})</div>
+        </div>
+
+        ${lastFb}
+
+        <div class="coach-input-wrap">
+          <div class="coach-action-row">
+            <input type="text" id="coachInput" class="coach-input" placeholder="English type karo ya mic dabao..." autocomplete="off" />
+            <button type="button" class="btn btn-mic" id="coachQMicBtn" aria-label="Bolkar jawab do">🎤</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-lg btn-block" id="coachCheckBtn">✅ Check Answer</button>
+        </div>
+
+        <p id="coachMicStatus" style="margin:0;font-size:0.86rem;color:var(--sky);font-weight:700;" aria-live="polite"></p>
+
+        <details class="coach-meaning-toggle">
+          <summary>💡 Word Help (${esc(w.word)} meaning &amp; examples dekho)</summary>
+          <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px;">
+            <div><b>Uses:</b> ${pack.uses.map(esc).join(' • ')}</div>
+            ${(w.meanings || []).map((m,i) => `<div class="grammar-example"><b>Meaning ${i+1}: ${esc(m.title)}</b><br>${esc(m.note || '')}${m.example ? `<br><b>${esc(m.example)}</b> — ${esc(m.hi || '')}` : ''}</div>`).join('')}
+            ${(w.examples || []).map((e) => `<div><button type="button" class="btn btn-ghost btn-sm" style="min-height:26px;padding:2px 7px;" data-say="${esc(e.en)}">🔊</button> <b>${esc(e.en)}</b> — ${esc(e.hi)}</div>`).join('')}
+          </div>
+        </details>
+      `;
+
+      const inp = $('coachInput');
+      inp.focus();
+      inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') checkQ(inp.value); });
+      $('coachCheckBtn').onclick = () => checkQ(inp.value);
+      $('coachQMicBtn').onclick = () => {
+        const stEl = $('coachMicStatus');
+        stEl.textContent = '🎤 Sun raha hoon... bolo!';
+        window.SeekhoSpeech.startListening({
+          onInterim: (t) => { inp.value = t; stEl.textContent = 'Sun raha hoon: ' + t; },
+          onError: (c, m) => { stEl.textContent = m; },
+          onResult: (t) => { inp.value = t; stEl.textContent = 'Aapne bola: "' + t + '"'; checkQ(t); }
+        });
+      };
+    } else if (phase === 'speak') {
+      const ex = w.examples || [{ en: w.word, hi: w.shortMeaning }];
+      const rounds = [
+        { t: 'Suno aur dohrao', show: w.word, say: w.word, target: w.word },
+        { t: 'Bina sune khud bolo', show: w.word, target: w.word },
+        { t: 'Sentence suno aur bolo', show: ex[0].en, say: ex[0].en, target: ex[0].en },
+        { t: 'English mein bolo', show: (ex[1] || ex[0]).hi, target: (ex[1] || ex[0]).en },
+        { t: 'Final round! Bolo', show: ex[0].hi, target: ex[0].en }
+      ];
+      const r = rounds[sIdx];
+      $('coachProgressBadge').textContent = `Speak ${sIdx + 1} / 5`;
+      $('coachProgressFill').style.width = ((sIdx + 1) / 5) * 100 + '%';
+      $('stepPillQ').className = 'game-step-pill done';
+      $('stepPillS').className = 'game-step-pill active';
+
+      $('coachStage').innerHTML = `
+        <div class="coach-q-box" style="border-color:rgba(249,115,22,0.5);">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="c-pill" style="background:rgba(249,115,22,0.18);color:#fb923c;border-color:rgba(249,115,22,0.45);">🎤 Speak ${sIdx + 1}/5</span>
+            ${r.say ? `<button type="button" class="btn btn-secondary btn-sm" data-say="${esc(r.say)}">🔊 Suno</button>` : ''}
+          </div>
+          <div style="font-size:0.9rem;color:var(--text-secondary);font-weight:800;">${esc(r.t)}</div>
+          <div class="coach-q-text">${esc(r.show)}</div>
+        </div>
+        <button type="button" class="btn btn-mic btn-lg btn-block" id="coachSpeakMicBtn">🎤 Mic dabao aur bolo</button>
+        <p id="coachSpeakStatus" style="margin:0;font-weight:800;text-align:center;" aria-live="polite"></p>
+      `;
+
+      $('coachSpeakMicBtn').onclick = () => {
+        const stEl = $('coachSpeakStatus');
+        stEl.textContent = 'Sun raha hoon...';
+        window.SeekhoSpeech.startListening({
+          onInterim: (t) => (stEl.textContent = t),
+          onError: (c, m) => (stEl.textContent = m),
+          onResult: (t, alts) => {
+            const ok = window.SeekhoSpeech.evaluateSpokenText(alts, r.target, !r.target.includes(' ')).passed;
+            window.SeekhoSpeech.playSfx(ok ? 'correct' : 'wrong');
+            if (ok) {
+              stEl.innerHTML = `<span style="color:#4ade80;">✅ Shabaash! "${esc(t)}" — sahi hai!</span>`;
+              clearTimeout(autoT);
+              autoT = setTimeout(() => {
+                if (sIdx + 1 < 5) { sIdx++; render(); }
+                else { phase = 'done'; render(); }
+              }, 1100);
+            } else {
+              stEl.innerHTML = `<span style="color:#f87171;">❌ Dobara bolo: "${esc(r.target)}"</span>`;
+            }
+          }
+        });
+      };
+    } else {
+      window.SeekhoSpeech.playSfx('complete');
+      $('coachProgressBadge').textContent = '🏆 Complete';
+      $('stepPillQ').className = 'game-step-pill done';
+      $('stepPillS').className = 'game-step-pill done';
+      $('coachStage').innerHTML = `
+        <div style="text-align:center;display:flex;flex-direction:column;gap:12px;padding:12px 4px;">
+          <div style="font-size:3.2rem;">🏆</div>
+          <h2 style="margin:0;">${esc(w.word)} Level Complete!</h2>
+          <p style="margin:0;color:var(--text-secondary);">10 Questions + 5 Speaking Rounds poore ho gaye!</p>
+          <button type="button" class="btn btn-primary btn-lg btn-block" id="coachNextLvlBtn">Next Word →</button>
+        </div>
+      `;
+      $('coachNextLvlBtn').onclick = () => openUnified((wIdx + 1) % W.length);
     }
   }
 
-  function renderCoachComplete(w) {
-    if (window.SeekhoSpeech) window.SeekhoSpeech.playSfx('complete');
-    $('coachStage').innerHTML = `
-      <div style="text-align:center;padding:10px 4px;display:flex;flex-direction:column;gap:12px;">
-        <div style="font-size:3rem;">🏆</div>
-        <h2 style="margin:0;">10 Questions Complete (${esc(w.word)})!</h2>
-        <p style="margin:0;color:var(--text-secondary);">Ab rule ke hisaab se <b>5 Speaking Practice Rounds</b> (bolne ki practice) shuru karo. Uske baad hi next word aayega!</p>
-        <button type="button" class="btn btn-mic btn-lg btn-block" id="coachStartSpeakBtn">🎤 5 Rounds Speaking Practice Shuru Karo</button>
-        <button type="button" class="btn btn-secondary btn-block" id="coachNextWordBtn">⏭️ Next Word par jao</button>
-      </div>`;
+  function checkQ(raw) {
+    const W = window.SEEKHO_WORDS || [];
+    const w = W[wIdx];
+    const pack = getWordPack(w);
+    const q = pack.questions[qIdx];
+    const ok = clean(raw) === clean(q.en);
 
-    $('coachStartSpeakBtn').onclick = () => {
-      // Find matching word in SEEKHO_WORDS and trigger the app's 5-round speaking practice
-      const W = window.SEEKHO_WORDS || [];
-      const foundIdx = W.findIndex((x) => x.id === w.id || x.word.toLowerCase() === w.word.toLowerCase());
-      const lvlIdx = foundIdx >= 0 ? foundIdx : 0;
-      const cards = document.querySelectorAll('.level-card');
-      if (cards[lvlIdx]) {
-        cards[lvlIdx].click();
-        setTimeout(() => {
-          const skip = $('studySkipToQuizBtn');
-          // Trigger practice() via openRevision or direct speaking round button
-          const startBtn = $('startRoundBtn');
-          if (startBtn) {
-            // If user wants speaking directly, click quiz or fallback to study card
-            if (window.SeekhoSpeech) window.SeekhoSpeech.speak(w.word);
-          }
-        }, 120);
-      }
-    };
-
-    $('coachNextWordBtn').onclick = () => {
-      cIdx = (cIdx + 1) % COACH_DATA.length;
-      qIdx = 0;
-      lastFeedbackHtml = '';
-      renderCoach();
-    };
+    if (ok) {
+      window.SeekhoSpeech.playSfx('correct');
+      lastFb = `<div class="coach-feedback ok"><b>✅ Sahi jawab!</b> <b>${esc(q.en)}</b><br><span style="font-size:0.84rem;">Agla question aa raha hai...</span></div>`;
+      render();
+      clearTimeout(autoT);
+      autoT = setTimeout(() => {
+        lastFb = '';
+        if (qIdx + 1 < 10) { qIdx++; render(); }
+        else { phase = 'speak'; sIdx = 0; render(); }
+      }, 1300);
+    } else {
+      window.SeekhoSpeech.playSfx('wrong');
+      lastFb = `<div class="coach-feedback err"><b>🔴 Mistake! Dobara try karo:</b><br>${mistakeHtml(raw, q.en, q.hint)}<br><b>Sahi:</b> ${esc(q.en)}</div>`;
+      render();
+    }
   }
 
+  // Intercept Home "Continue" button & Level cards so everything opens this ONE clean unified game!
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
-    if (b.id === 'openTypedCoachBtn') {
-      cIdx = 0; qIdx = 0; lastFeedbackHtml = '';
-      showCoachView();
-    } else if (b.id === 'coachExitBtn') {
-      clearTimeout(autoTimer);
-      const hb = $('brandHomeBtn');
-      if (hb) hb.click();
+    if (b.id === 'coachExitBtn') {
+      clearTimeout(autoT);
+      const hb = $('brandHomeBtn'); if (hb) hb.click();
+    } else if (b.id === 'continuePlayBtn') {
+      e.preventDefault(); e.stopImmediatePropagation();
+      // Start at Food (level 2, index 1) or next uncompleted
+      openUnified(1);
+    } else if (b.classList.contains('level-card') && b.dataset.i !== undefined) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      openUnified(Number(b.dataset.i));
     }
+  }, true);
+})();
+</script>
+
+
+<style>
+/* Complete upgrade additions */
+.meaning-breakdown{background:var(--surface-elevated);border:1px solid var(--border);border-radius:16px;padding:12px;margin:14px 0}
+.meaning-breakdown h3,.guide-subhead{font-size:1rem;margin:0 0 10px}
+.meaning-item{padding:10px 0;border-top:1px solid var(--border)}.meaning-item:first-of-type{border-top:0}.meaning-item p{margin:5px 0;color:var(--text-secondary);font-size:.9rem}.example-context{font-size:.82rem;color:var(--sky);margin:6px 0 0}
+.grammar-topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.grammar-topic{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:13px;text-align:left;min-height:86px;font-weight:800}
+.grammar-topic small{display:block;color:var(--text-muted);font-weight:500;margin-top:5px}
+.grammar-lesson-block{background:var(--surface-elevated);border:1px solid var(--border);border-radius:13px;padding:12px;margin:10px 0}
+.grammar-lesson-block p{margin:6px 0;color:var(--text-secondary)}.grammar-example{padding:8px 10px;border-left:3px solid var(--sky);background:var(--surface);border-radius:8px;margin:7px 0}
+@media(min-width:560px){.grammar-topic-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<script>
+/* English Seekho PRO: vocabulary expansion + grammar course. Existing data/progress remain intact. */
+(function(){
+  const W=window.SEEKHO_WORDS||[];
+  const extra=[
+    {id:'verb-take',tier:'beginner',emoji:'🤲',word:'Take',pronounce:'TAYK',shortMeaning:'Lena / saath le jaana / pakadna',meanings:[
+      {title:'Lena',note:'Jab aap kisi cheez ko apne paas lete ho.',example:'Take this pen.',hi:'Yeh pen le lo.'},
+      {title:'Saath le jaana',note:'Jab kisi cheez ko apne saath kisi jagah le jaate ho.',example:'Take your bag with you.',hi:'Apna bag apne saath le jaana.'},
+      {title:'Pakadna / haath thamna',note:'Jab kisi ka haath ya koi cheez pakadte ho.',example:'Take my hand.',hi:'Mera haath pakdo.'}
+    ],examples:[{en:'Take this pen.',hi:'Yeh pen le lo.',context:'Kisi ko pen dene ya lene ke liye.'},{en:'Take your umbrella.',hi:'Apni chhatri saath le jaana.',context:'Bahar jaate waqt.'},{en:'Take my hand.',hi:'Mera haath pakdo.',context:'Kisi ka haath thamne ke liye.'}]},
+    {id:'verb-get',tier:'beginner',emoji:'📦',word:'Get',pronounce:'GET',shortMeaning:'Paana / milna / samajhna',meanings:[{title:'Paana ya milna',note:'Koi cheez receive karna.',example:'I got a gift.',hi:'Mujhe ek gift mila.'},{title:'Samajhna',note:'Jab kisi baat ka meaning samajh aaye.',example:'I get it.',hi:'Main samajh gaya.'}],examples:[{en:'I get up early.',hi:'Main jaldi uthta hoon.'},{en:'I got your message.',hi:'Mujhe tumhara message mil gaya.'},{en:'Do you get it?',hi:'Kya tum samajh rahe ho?'}]},
+    {id:'verb-make',tier:'beginner',emoji:'🛠️',word:'Make',pronounce:'MAYK',shortMeaning:'Banana / taiyar karna',meanings:[{title:'Banana',note:'Koi cheez create ya prepare karna.',example:'I make tea.',hi:'Main chai banata hoon.'},{title:'Majboor / kar dena (make someone...)',note:'Kisi par asar daalna ya kisi se kuch karwana.',example:'You make me happy.',hi:'Tum mujhe khush kar dete ho.'}],examples:[{en:'I make tea every morning.',hi:'Main har subah chai banata hoon.'},{en:'Let us make a plan.',hi:'Chalo ek plan banate hain.'},{en:'You make me happy.',hi:'Tum mujhe khush kar dete ho.'}]},
+    {id:'verb-give',tier:'beginner',emoji:'🎁',word:'Give',pronounce:'GIV',shortMeaning:'Dena',meanings:[{title:'Kisi ko dena',note:'Jab aap koi cheez kisi doosre ko dete ho.',example:'Give me the book.',hi:'Mujhe kitaab do.'}],examples:[{en:'Give me some water.',hi:'Mujhe thoda paani do.'},{en:'Please give him a chance.',hi:'Please use ek mauka do.'},{en:'I gave her my number.',hi:'Maine use apna number diya.'}]},
+    {id:'verb-bring',tier:'beginner',emoji:'🧺',word:'Bring',pronounce:'BRING',shortMeaning:'Laana',meanings:[{title:'Laana',note:'Kisi cheez ko apni taraf ya kisi jagah par laane ke liye.',example:'Bring your book here.',hi:'Apni kitaab yahan lao.'}],examples:[{en:'Bring me a glass of water.',hi:'Mere liye ek glass paani lao.'},{en:'Please bring your phone.',hi:'Please apna phone le aana.'},{en:'I will bring food.',hi:'Main khana le aaunga.'}]},
+    {id:'verb-keep',tier:'beginner',emoji:'🗂️',word:'Keep',pronounce:'KEEP',shortMeaning:'Rakhna / jaari rakhna',meanings:[{title:'Rakhna',note:'Kisi cheez ko kisi jagah par rakhna.',example:'Keep it here.',hi:'Ise yahan rakho.'},{title:'Jaari rakhna',note:'Kisi kaam ko continue karna.',example:'Keep learning.',hi:'Seekhte raho.'}],examples:[{en:'Keep your phone safe.',hi:'Apna phone surakshit rakho.'},{en:'Keep the door open.',hi:'Darwaza khula rakho.'},{en:'Keep trying.',hi:'Koshish karte raho.'}]},
+    {id:'verb-hold',tier:'beginner',emoji:'✊',word:'Hold',pronounce:'HOHLD',shortMeaning:'Pakadna / thaame rakhna',meanings:[{title:'Pakadna',note:'Kisi cheez ko haath se pakadne ke liye.',example:'Hold this bag.',hi:'Yeh bag pakdo.'},{title:'Thaame rakhna',note:'Kisi cheez ko ek position mein banaye rakhna.',example:'Hold the door, please.',hi:'Please darwaza pakad kar rakho.'}],examples:[{en:'Hold my hand.',hi:'Mera haath pakdo.'},{en:'Please hold this for a minute.',hi:'Please ise ek minute pakdo.'},{en:'Hold the line.',hi:'Phone par line par bane raho.'}]},
+    {id:'verb-leave',tier:'intermediate',emoji:'🚶',word:'Leave',pronounce:'LEEV',shortMeaning:'Chhodna / nikalna',meanings:[{title:'Chhodna',note:'Kisi cheez ko wahin rehne dena ya abandon karna.',example:'Leave it here.',hi:'Ise yahin chhod do.'},{title:'Nikalna / rawana hona',note:'Kisi jagah se jaana.',example:'I leave home at eight.',hi:'Main aath baje ghar se nikalta hoon.'}],examples:[{en:'Do not leave me alone.',hi:'Mujhe akela mat chhodo.'},{en:'What time do you leave?',hi:'Tum kis waqt nikalte ho?'},{en:'Leave the keys on the table.',hi:'Chaabiyan table par chhod do.'}]},
+    {id:'verb-find',tier:'intermediate',emoji:'🔎',word:'Find',pronounce:'FYND',shortMeaning:'Dhoondhna / mil jaana',meanings:[{title:'Dhoondhna',note:'Kisi cheez ko search karna.',example:'Find your book.',hi:'Apni kitaab dhoondho.'},{title:'Mil jaana',note:'Search ke baad koi cheez milne par.',example:'I found my phone.',hi:'Mujhe mera phone mil gaya.'}],examples:[{en:'I cannot find my keys.',hi:'Mujhe meri chaabiyan nahi mil rahi hain.'},{en:'Find the right answer.',hi:'Sahi jawab dhoondho.'},{en:'I found a new job.',hi:'Mujhe nayi naukri mil gayi.'}]},
+    {id:'verb-ask',tier:'beginner',emoji:'❓',word:'Ask',pronounce:'AASK',shortMeaning:'Poochhna / maangna',meanings:[{title:'Sawaal poochhna',note:'Information jaanne ke liye.',example:'Ask me a question.',hi:'Mujhse ek sawaal poochho.'},{title:'Maangna / request karna',note:'Kisi se koi cheez ya madad maangne ke liye.',example:'I asked for help.',hi:'Maine madad maangi.'}],examples:[{en:'Can I ask you something?',hi:'Kya main tumse kuch poochh sakta hoon?'},{en:'Ask your teacher.',hi:'Apne teacher se poochho.'},{en:'Do not be afraid to ask.',hi:'Poochhne se daro mat.'}]},
+    {id:'verb-tell',tier:'beginner',emoji:'🗣️',word:'Tell',pronounce:'TEL',shortMeaning:'Batana / kehna',meanings:[{title:'Kisi ko batana',note:'Kisi person ko information dena. Aksar tell ke baad person aata hai.',example:'Tell me the truth.',hi:'Mujhe sach batao.'}],examples:[{en:'Tell me your name.',hi:'Mujhe apna naam batao.'},{en:'I will tell you later.',hi:'Main tumhe baad mein bataunga.'},{en:'Please tell him.',hi:'Please use bata dena.'}]},
+    {id:'verb-know',tier:'intermediate',emoji:'🧠',word:'Know',pronounce:'NOH',shortMeaning:'Jaanna / pata hona',meanings:[{title:'Jaanna',note:'Kisi fact ya person ke baare mein knowledge hona.',example:'I know him.',hi:'Main use jaanta hoon.'},{title:'Pata hona',note:'Kisi information ka maloom hona.',example:'I know the answer.',hi:'Mujhe jawab pata hai.'}],examples:[{en:'I know your name.',hi:'Mujhe tumhara naam pata hai.'},{en:'Do you know the way?',hi:'Kya tumhe raasta pata hai?'},{en:'I do not know.',hi:'Mujhe nahi pata.'}]},
+    {id:'verb-think',tier:'intermediate',emoji:'💭',word:'Think',pronounce:'THINGK',shortMeaning:'Sochna / rai rakhna',meanings:[{title:'Sochna',note:'Kisi baat par dimaag lagana.',example:'Think before you speak.',hi:'Bolne se pehle socho.'},{title:'Rai rakhna',note:'Apni opinion batane ke liye.',example:'I think it is good.',hi:'Mujhe lagta hai yeh achha hai.'}],examples:[{en:'I think about you.',hi:'Main tumhare baare mein sochta hoon.'},{en:'What do you think?',hi:'Tum kya sochte ho?'},{en:'I think we are ready.',hi:'Mujhe lagta hai hum taiyar hain.'}]},
+    {id:'verb-need',tier:'beginner',emoji:'🧩',word:'Need',pronounce:'NEED',shortMeaning:'Zaroorat hona',meanings:[{title:'Zaroorat hona',note:'Jab koi cheez necessary ho.',example:'I need your help.',hi:'Mujhe tumhari madad ki zaroorat hai.'}],examples:[{en:'I need some time.',hi:'Mujhe thoda waqt chahiye.'},{en:'Do you need help?',hi:'Kya tumhe madad chahiye?'},{en:'We need more water.',hi:'Humein aur paani chahiye.'}]},
+    {id:'verb-want',tier:'beginner',emoji:'⭐',word:'Want',pronounce:'WONT',shortMeaning:'Chahna',meanings:[{title:'Chahna',note:'Apni ichchha batane ke liye.',example:'I want to learn English.',hi:'Main English seekhna chahta hoon.'}],examples:[{en:'I want a new book.',hi:'Mujhe ek nayi kitaab chahiye.'},{en:'What do you want?',hi:'Tum kya chahte ho?'},{en:'I want to speak English.',hi:'Main English bolna chahta hoon.'}]},
+    {id:'verb-feel',tier:'intermediate',emoji:'🙂',word:'Feel',pronounce:'FEEL',shortMeaning:'Mehsoos karna / lagna',meanings:[{title:'Mehsoos karna',note:'Apni feeling ya physical sensation batane ke liye.',example:'I feel happy.',hi:'Main khush mehsoos karta hoon.'},{title:'Haath se mehsoos karna',note:'Touch karke kisi cheez ka ehsaas karna.',example:'Feel the fabric.',hi:'Kapde ko chhoo kar mehsoos karo.'}],examples:[{en:'I feel better today.',hi:'Aaj main behtar mehsoos kar raha hoon.'},{en:'How do you feel?',hi:'Tum kaisa mehsoos kar rahe ho?'},{en:'I feel cold.',hi:'Mujhe thand lag rahi hai.'}]},
+    {id:'verb-look',tier:'beginner',emoji:'👀',word:'Look',pronounce:'LOOK',shortMeaning:'Dekhna / nazar aana',meanings:[{title:'Dekhna (look at)',note:'Jab aap jaan-boojhkar kisi taraf dekhte ho; look ke baad aksar at aata hai.',example:'Look at the sky.',hi:'Aasmaan ki taraf dekho.'},{title:'Nazar aana',note:'Kisi ki appearance batane ke liye.',example:'You look happy.',hi:'Tum khush nazar aa rahe ho.'}],examples:[{en:'Look at me.',hi:'Meri taraf dekho.'},{en:'You look tired.',hi:'Tum thake hue lag rahe ho.'},{en:'Look for your bag.',hi:'Apna bag dhoondho.'}]},
+    {id:'verb-watch',tier:'beginner',emoji:'📺',word:'Watch',pronounce:'WOCH',shortMeaning:'Dhyaan se dekhna',meanings:[{title:'Dhyaan se dekhna',note:'Video, TV, match ya movement ko kuch waqt tak dekhna.',example:'I watch movies.',hi:'Main movies dekhta hoon.'}],examples:[{en:'Watch this video.',hi:'Yeh video dekho.'},{en:'We watched a match.',hi:'Humne match dekha.'},{en:'I watch English videos daily.',hi:'Main roz English videos dekhta hoon.'}]},
+    {id:'verb-wait',tier:'beginner',emoji:'⏳',word:'Wait',pronounce:'WAYT',shortMeaning:'Intezaar karna / rukna',meanings:[{title:'Intezaar karna',note:'Kisi person ya cheez ke aane tak rukna.',example:'Wait for me.',hi:'Mera intezaar karo.'}],examples:[{en:'Please wait here.',hi:'Please yahan intezaar karo.'},{en:'I am waiting for you.',hi:'Main tumhara intezaar kar raha hoon.'},{en:'Wait a minute.',hi:'Ek minute ruko.'}]},
+    {id:'verb-move',tier:'intermediate',emoji:'➡️',word:'Move',pronounce:'MOOV',shortMeaning:'Hिलna / hilaana / jagah badalna',meanings:[{title:'Hिलna ya jagah badalna',note:'Ek jagah se doosri jagah jaana.',example:'Move to the left.',hi:'Baayi taraf ho jao.'},{title:'Kisi cheez ko hilaana',note:'Kisi object ki position badalna.',example:'Move the chair.',hi:'Kursi ko hilaao.'}],examples:[{en:'Please move slowly.',hi:'Please dheere hिलो.'},{en:'Move this table.',hi:'Yeh table hटा do.'},{en:'We are moving tomorrow.',hi:'Hum kal doosri jagah ja rahe hain.'}]},
+    {id:'verb-keepup',tier:'advanced',emoji:'🚀',word:'Improve',pronounce:'im-PROOV',shortMeaning:'Sudhaar karna / behtar banana',meanings:[{title:'Behtar banana',note:'Skill ya quality ko pehle se achha karna.',example:'I want to improve my English.',hi:'Main apni English behtar banana chahta hoon.'}],examples:[{en:'Practice helps you improve.',hi:'Practice aapko behtar banane mein madad karti hai.'},{en:'My speaking is improving.',hi:'Meri speaking behtar ho rahi hai.'},{en:'I want to improve every day.',hi:'Main har din sudharna chahta hoon.'}]},
+    {id:'verb-explain',tier:'advanced',emoji:'💡',word:'Explain',pronounce:'ik-SPLAYN',shortMeaning:'Samjhana / wazahat karna',meanings:[{title:'Samjhana',note:'Kisi topic ko clear tarike se batana.',example:'Please explain this rule.',hi:'Please yeh rule samjhao.'}],examples:[{en:'Can you explain it again?',hi:'Kya tum ise dobara samjha sakte ho?'},{en:'Let me explain.',hi:'Mujhe samjhane do.'},{en:'She explained the problem.',hi:'Usne problem samjhai.'}]},
+    {id:'verb-decide',tier:'advanced',emoji:'🎯',word:'Decide',pronounce:'di-SYD',shortMeaning:'Faisla karna',meanings:[{title:'Faisla karna',note:'Options sochne ke baad ek choice karna.',example:'I decided to learn English.',hi:'Maine English seekhne ka faisla kiya.'}],examples:[{en:'You must decide today.',hi:'Tumhe aaj faisla karna hoga.'},{en:'I cannot decide.',hi:'Main faisla nahi kar paa raha hoon.'},{en:'We decided to go home.',hi:'Humne ghar jaane ka faisla kiya.'}]}
+  ];
+  const existing=new Set(W.map(x=>x.id));
+  extra.forEach((w)=>{if(!existing.has(w.id)){w.level=W.length+1;w.pos='Daily-use verb';w.questions=[];W.push(w);}});
+  // Keep level numbering consistent if file is re-opened after a prior extension.
+  W.forEach((w,i)=>w.level=i+1);
+  window.SEEKHO_WORDS=W;
+  window.SEEKHO_COACH_PACKS=window.SEEKHO_COACH_PACKS||{};
+  extra.forEach(w=>{
+    const prompts=['Iska English sentence bolo:','Is sentence ka Hinglish meaning yaad karo:','Daily conversation mein kaise kahoge?','Sahi sentence practice karo:','Iska English translation bolo:'];
+    window.SEEKHO_COACH_PACKS[w.id]={
+      uses:(w.meanings||[]).map(m=>m.title+' — '+m.note),
+      questions:Array.from({length:10},(_,i)=>{const e=w.examples[i%w.examples.length];return {hi:e.hi,en:e.en,hint:(w.meanings||[])[i%(w.meanings.length||1)]?.note||('Main word: '+w.word)};})
+    };
   });
+
+  const grammar=[
+    {title:'Is / Am / Are',sub:'Present mein hona',rule:'I ke saath am, he/she/it ya singular ke saath is, aur you/we/they ke saath are.',examples:[['I am happy.','Main khush hoon.'],['She is at home.','Woh ghar par hai.'],['They are ready.','Woh taiyar hain.']],mistake:'I is happy ❌ → I am happy ✅'},
+    {title:'Was / Were',sub:'Past mein hona',rule:'Past ke liye I/he/she/it ke saath was; you/we/they ke saath were.',examples:[['I was busy yesterday.','Main kal busy tha.'],['We were at school.','Hum school mein the.']],mistake:'They was late ❌ → They were late ✅'},
+    {title:'Do / Does / Did',sub:'Questions aur negatives',rule:'Present mein I/you/we/they ke saath do, he/she/it ke saath does. Past mein sabke saath did. Inke baad verb ki base form aati hai.',examples:[['Do you speak English?','Kya tum English bolte ho?'],['Does he work here?','Kya woh yahan kaam karta hai?'],['Did you call me?','Kya tumne mujhe call kiya?']],mistake:'Did you went? ❌ → Did you go? ✅'},
+    {title:'Present Simple',sub:'Daily routine / habit',rule:'Habit ya routine ke liye. He/She/It ke saath verb mein aam taur par s/es lagta hai.',examples:[['I work every day.','Main roz kaam karta hoon.'],['She speaks English.','Woh English bolti hai.']],mistake:'He go to school ❌ → He goes to school ✅'},
+    {title:'Present Continuous',sub:'Abhi chal raha kaam',rule:'am/is/are + verb-ing ka use abhi chal rahe kaam ke liye hota hai.',examples:[['I am learning English.','Main English seekh raha hoon.'],['They are playing.','Woh khel rahe hain.']],mistake:'I learning English ❌ → I am learning English ✅'},
+    {title:'Past Simple',sub:'Past mein poora hua kaam',rule:'Past mein complete kaam ke liye verb ka past form use hota hai. Question/negative mein did + base verb.',examples:[['I watched a movie.','Maine movie dekhi.'],['She went home.','Woh ghar gayi.'],['I did not go.','Main nahi gaya.']],mistake:'I did not went ❌ → I did not go ✅'},
+    {title:'Future Simple',sub:'Aage hone wala kaam',rule:'will + verb ki base form. Plans ke liye going to bhi use hota hai.',examples:[['I will call you.','Main tumhe call karunga.'],['We will learn English.','Hum English seekhenge.']],mistake:'I will goes ❌ → I will go ✅'},
+    {title:'Has / Have / Had',sub:'Possession aur perfect forms',rule:'Present mein I/you/we/they ke saath have; he/she/it ke saath has. Had past form hai.',examples:[['I have a phone.','Mere paas phone hai.'],['She has a book.','Uske paas kitaab hai.'],['I had a bicycle.','Mere paas cycle thi.']],mistake:'He have a car ❌ → He has a car ✅'},
+    {title:'Can / Could / Should',sub:'Ability, polite request, advice',rule:'Can = sakna; could = polite request ya past ability; should = chahiye / advice. Modal ke baad base verb.',examples:[['I can swim.','Main tair sakta hoon.'],['Could you help me?','Kya aap meri madad kar sakte hain?'],['You should practice.','Tumhe practice karni chahiye.']],mistake:'She can speaks ❌ → She can speak ✅'},
+    {title:'Sentence order',sub:'Subject + Verb + Object',rule:'Basic English sentence mein aam order Subject + Verb + Object hota hai.',examples:[['I like tea.','Mujhe chai pasand hai.'],['He plays cricket.','Woh cricket khelta hai.'],['They watch videos.','Woh videos dekhte hain.']],mistake:'Like I tea ❌ → I like tea ✅'}
+  ];
+  const root=document.getElementById('grammarTopics'), lesson=document.getElementById('grammarLesson');
+  if(root){root.innerHTML=grammar.map((g,i)=>`<button class="grammar-topic" type="button" data-grammar="${i}">📘 ${g.title}<small>${g.sub}</small></button>`).join('');}
+  document.addEventListener('click',function(e){
+    const b=e.target.closest('button'); if(!b)return;
+    if(b.id==='openGrammarBtn'){
+      document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='viewGrammar'));
+      document.getElementById('bottomNav').hidden=false; document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active')); window.scrollTo(0,0);
+    }
+    if(b.dataset.grammar!==undefined){const g=grammar[+b.dataset.grammar];lesson.innerHTML=`<h2 style="margin:0 0 6px;">${g.title}</h2><p class="setting-help">${g.sub}</p><div class="grammar-lesson-block"><b>Simple rule</b><p>${g.rule}</p></div><div class="grammar-lesson-block"><b>Examples</b>${g.examples.map(x=>`<div class="grammar-example"><b>${x[0]}</b><br><span>${x[1]}</span><button class="btn btn-ghost btn-sm" type="button" data-say="${x[0]}">🔊 Suno</button></div>`).join('')}</div><div class="grammar-lesson-block"><b>Common mistake</b><p>${g.mistake}</p></div>`;lesson.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+  // Update word-count labels after the new levels have been appended.
+  document.querySelectorAll('#dictCountBadge').forEach(x=>x.textContent=W.length+' Words');
+  document.querySelectorAll('[data-tier="all"]').forEach(x=>x.textContent='All ('+W.length+')');
+  const allFilter=document.querySelector('#viewHome [data-tier="all"]'); if(allFilter) allFilter.click();
 })();
 </script>
 
