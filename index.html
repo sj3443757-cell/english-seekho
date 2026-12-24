@@ -3604,27 +3604,138 @@ window.SEEKHO_WORDS = [{"id": "easy-water", "level": 1, "tier": "beginner", "emo
 })();
 </script>
 
+
 <script>
 (function () {
-  const fab = document.createElement('button');
-  fab.type = 'button';
-  fab.textContent = '🤖 AI';
-  fab.setAttribute('aria-label', 'AI se Poochho');
-  fab.style.cssText = 'position:fixed;right:14px;bottom:100px;z-index:60;width:64px;height:64px;border:0;border-radius:50%;background:#f5a623;color:#231500;font-weight:800;font-size:16px;box-shadow:0 4px 14px rgba(0,0,0,.4)';
-  fab.addEventListener('click', () => {
-    const badge = document.getElementById('studyLevelBadge');
-    const n = ((badge && badge.textContent.match(/\d+/)) || [1])[0];
-    const list = window.SEEKHO_WORDS || [];
-    const w = list[n - 1] || list[0];
-    const hidden = document.createElement('button');
-    hidden.dataset.aiWord = w.id;
-    hidden.hidden = true;
-    document.body.append(hidden);
-    hidden.click();
-    hidden.remove();
+  const S = window.SeekhoSpeech, K = 'seekho-gemini-key';
+  const getKey = () => { try { return localStorage.getItem(K) || ''; } catch (_) { return ''; } };
+  const el = (tag, css, text) => { const e = document.createElement(tag); if (css) e.style.cssText = css; if (text) e.textContent = text; if (tag === 'button') e.type = 'button'; return e; };
+  const BTN = 'min-height:48px;min-width:48px;border:0;border-radius:14px;padding:8px 14px;font-weight:800;font-size:16px;background:#f5a623;color:#231500';
+  const page = el('div', 'position:fixed;inset:0;z-index:9000;background:#0f1420;color:#f2f5fa;display:none;flex-direction:column');
+  const head = el('div', 'display:flex;gap:8px;align-items:center;padding:12px');
+  const back = el('button', BTN, '← Game');
+  const title = el('b', 'flex:1;font-size:18px', 'AI Chat');
+  const clear = el('button', BTN, 'Nayi chat');
+  const list = el('div', 'flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px');
+  const bar = el('div', 'display:flex;gap:8px;padding:12px');
+  const mic = el('button', BTN, '🎤');
+  const input = el('input', 'flex:1;min-width:0;border-radius:14px;border:1px solid #556;background:#1c2436;color:#fff;padding:0 12px;font-size:16px');
+  const send = el('button', BTN, 'Bhejo');
+  input.placeholder = 'Sawaal likho...';
+  mic.setAttribute('aria-label', 'Bolkar likho');
+  page.className = 'cx'; head.className = 'cx-head'; list.className = 'cx-list'; bar.className = 'cx-bar';
+  title.textContent = '🤖 English Teacher'; back.textContent = '←'; back.setAttribute('aria-label', 'Game par wapas'); clear.textContent = 'Nayi chat';
+  back.className = clear.className = 'cx-soft'; mic.className = 'cx-round'; send.className = 'cx-round'; send.textContent = '➤'; send.setAttribute('aria-label', 'Bhejo');
+  const chips = el('div'); chips.className = 'cx-chips';
+  ['Water ko image ke saath samjhao', 'Mujhse English mein baat karo', 'Mera sentence sahi karo', 'Aaj ke 3 aasaan words'].forEach((q) => {
+    const c = el('button', '', q);
+    c.onclick = () => { if (busy) return; input.value = q; if (q === 'Mera sentence sahi karo') { input.value = 'Mera sentence sahi karo: '; input.focus(); } else ask(); };
+    chips.append(c);
   });
+  head.append(back, title, clear); bar.append(mic, input, send); page.append(head, list, chips, bar); document.body.append(page);
+  let history = [], busy = false, chatId = 0;
+
+  function bubble(text, mine) {
+    const b = el('div', 'max-width:88%;padding:12px;border-radius:16px;white-space:pre-wrap;line-height:1.5;' + (mine ? 'align-self:flex-end;background:#2563eb' : 'align-self:flex-start;background:#1c2436'));
+    b.className = 'cx-msg ' + (mine ? 'me' : 'ai'); const t = el('div', '', text); b.append(t); list.append(b); list.scrollTop = list.scrollHeight;
+    return { box: b, text: t };
+  }
+  function addSpeaker(b, text) {
+    const s = el('button', '', '🔊 Suno'); s.className = 'cx-say';
+    s.onclick = () => { S.stopListening(); S.speak(text, { button: s, rate: 0.85, onError: (m) => alert(m) }); };
+    b.box.append(s);
+  }
+  async function addPicture(b, name) {
+    try {
+      const res = await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(name.replace(/ /g, '_')));
+      const d = res.ok ? await res.json() : {};
+      if (!d.thumbnail) { b.box.append(el('div', 'opacity:.7;margin-top:8px', 'Is word ki photo nahi mili.')); return; }
+      const img = el('img', 'display:block;max-width:100%;max-height:240px;border-radius:12px;margin-top:8px');
+      img.src = d.thumbnail.source; img.alt = name;
+      img.onload = () => (list.scrollTop = list.scrollHeight);
+      const link = el('a', 'color:#9cc3ff;font-size:13px', 'Photo: Wikipedia');
+      link.href = d.content_urls.desktop.page; link.target = '_blank'; link.rel = 'noopener';
+      b.box.append(img, link);
+    } catch (_) { b.box.append(el('div', 'opacity:.7;margin-top:8px', 'Photo load nahi hui.')); }
+  }
+  async function ask() {
+    const q = input.value.trim();
+    if (!q || busy) return;
+    if (!getKey()) { bubble('Pehle AI key save karo: Nayi chat dabao.', false); return; }
+    busy = true; input.value = ''; const mine = chatId;
+    bubble(q, true);
+    const r = bubble('Soch raha hoon...', false);
+    const contents = history.slice(-12).concat({ role: 'user', parts: [{ text: q }] });
+    try {
+      let res;
+      for (const model of ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite']) {
+        res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': getKey() },
+          body: JSON.stringify({ systemInstruction: { parts: [{ text: 'Tum ek dostana English teacher ho. Roman Hinglish mein chhota aur aasaan jawab do. Hindi script aur ** jaise nishaan mat use karo. Student ki English galti pyaar se sudharo aur aakhir mein ek chhota sawaal poochho. Jab student kisi word ko samjhane ya photo/image dikhane ko kahe, to matlab, 2 aasaan English example Hinglish matlab ke saath do, aur bilkul aakhri line mein sirf IMAGE: ke baad us cheez ka English Wikipedia article title likho.' }] }, contents })
+        });
+        if (res.status !== 429 && res.status !== 404) break;
+      }
+      if (!res.ok) r.text.textContent = res.status === 429 ? 'Free limit poori ho gayi. Thodi der baad try karo.' : 'Jawab nahi mila (error ' + res.status + ').';
+      else {
+        const d = await res.json();
+        let a = ((d.candidates || [])[0]?.content?.parts || []).map((p) => p.text || '').join('').replace(/\*\*/g, '');
+        const pic = (a.match(/^\s*IMAGE:\s*(.+)$/m) || [])[1];
+        a = a.replace(/^\s*IMAGE:.*$/gm, '').trim();
+        if (!a) r.text.textContent = 'Khali jawab aaya, dobara poochho.';
+        else if (mine === chatId) {
+          r.text.textContent = a; addSpeaker(r, a); if (pic) addPicture(r, pic.trim());
+          history.push({ role: 'user', parts: [{ text: q }] }, { role: 'model', parts: [{ text: a }] });
+        }
+      }
+    } catch (_) { r.text.textContent = 'Internet check karo aur dobara try karo.'; }
+    busy = false; list.scrollTop = list.scrollHeight;
+  }
+  function start() {
+    chatId++; history = []; list.textContent = '';
+    bubble('Namaste! Kuch bhi poochho. Likho ya mic dabao.', false);
+    if (getKey()) return;
+    const k = el('input', 'width:100%;box-sizing:border-box;min-height:48px;margin:8px 0;border-radius:12px;padding:0 12px');
+    k.type = 'password'; k.placeholder = 'Gemini key yahan paste karo';
+    const save = el('button', BTN, 'Key save karo');
+    const b = bubble('Pehle apni key daalo (sirf ek baar).', false);
+    b.box.append(k, save);
+    save.onclick = () => {
+      if (!k.value.trim()) return;
+      try { localStorage.setItem(K, k.value.trim()); start(); } catch (_) { b.text.textContent = 'Key save nahi ho payi.'; }
+    };
+  }
+  send.onclick = ask;
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') ask(); });
+  clear.onclick = start;
+  back.onclick = () => { S.stopSpeaking(); S.stopListening(); page.style.display = 'none'; };
+  mic.onclick = () => {
+    S.stopSpeaking(); input.value = ''; input.placeholder = 'Sun raha hoon...';
+    S.startListening({
+      onInterim: (t) => (input.value = t),
+      onResult: (t) => { input.value = t; input.placeholder = 'Sawaal likho...'; },
+      onError: (c, m) => { input.placeholder = 'Sawaal likho...'; bubble(m, false); }
+    });
+  };
+  const fab = el('button', 'position:fixed;right:14px;bottom:100px;z-index:60;width:68px;height:68px;border:0;border-radius:50%;background:#f5a623;color:#231500;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.4)', '💬 Chat');
+  fab.onclick = () => { page.style.display = 'flex'; if (!list.childNodes.length) start(); };
   document.body.append(fab);
 })();
 </script>
+<style>
+.cx{background:radial-gradient(circle at 15% 0,#3b2a7a 0,transparent 55%),radial-gradient(circle at 100% 100%,#0b5563 0,transparent 50%),#0d1024!important;font-family:inherit}
+.cx-head{background:rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.12);padding-top:max(12px,env(safe-area-inset-top))!important}
+.cx button{cursor:pointer}
+.cx .cx-soft{background:rgba(255,255,255,.12)!important;color:#fff!important;font-size:15px!important}
+.cx .cx-msg{border-radius:20px!important;font-size:17px;box-shadow:0 4px 14px rgba(0,0,0,.25);flex-shrink:0}
+.cx .cx-msg.me{background:linear-gradient(135deg,#7c5cff,#2f80ed)!important;border-bottom-right-radius:6px!important;color:#fff}
+.cx .cx-msg.ai{background:#fff!important;color:#171a2e;border-bottom-left-radius:6px!important}
+.cx .cx-msg.ai a{color:#2457c5!important}
+.cx .cx-say{display:block;margin-top:10px;min-height:48px;padding:8px 20px;border:0;border-radius:999px;background:linear-gradient(135deg,#ffe08a,#f5a623);color:#231500;font-weight:800;font-size:16px}
+.cx-chips{display:flex;gap:8px;overflow-x:auto;padding:6px 12px;flex-shrink:0}
+.cx-chips button{flex:none;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:14px}
+.cx-bar{padding-bottom:max(12px,env(safe-area-inset-bottom))!important}
+.cx-bar input{border-radius:999px!important;background:#fff!important;color:#171a2e!important;border:0!important}
+.cx .cx-round{width:52px;height:52px;flex:none;padding:0!important;border-radius:50%!important;font-size:22px!important}
+</style>
 </body>
 </html>
