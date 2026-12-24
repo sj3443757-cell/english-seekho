@@ -1,0 +1,2957 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" id="metaThemeColor" />
+  <meta name="description" content="English Seekho Pro — Hinglish se daily-use English seekhne ka free interactive game app. Speaking mic check, slow/normal pronunciation, aur 15 levels ke saath!" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>English Seekho Pro — Hinglish to English Speaking Game</title>
+  
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230ea5e9'/%3E%3Cpath d='M18 17h28v7H26v6h18v7H26v6h21v7H18V17z' fill='%23ffffff'/%3E%3Ccircle cx='50' cy='14' r='7' fill='%23f59e0b'/%3E%3C/svg%3E" />
+  <style>
+/* English Seekho Pro — Tactile Game Design System */
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Vibrant Game Palette */
+  --sky: #0ea5e9;
+  --sky-dark: #0284c7;
+  --sky-soft: rgba(14, 165, 233, 0.16);
+  --emerald: #22c55e;
+  --emerald-dark: #16a34a;
+  --emerald-soft: rgba(34, 197, 94, 0.16);
+  --amber: #f59e0b;
+  --amber-dark: #d97706;
+  --amber-soft: rgba(245, 158, 11, 0.16);
+  --coral: #f97316;
+  --coral-dark: #ea580c;
+  --coral-soft: rgba(249, 115, 22, 0.16);
+  --rose: #ef4444;
+  --rose-dark: #dc2626;
+  --rose-soft: rgba(239, 68, 68, 0.16);
+  --teal: #14b8a6;
+  --teal-dark: #0d9488;
+  --teal-soft: rgba(20, 184, 166, 0.16);
+
+  /* Radii & Spacing */
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 28px;
+  --r-full: 999px;
+
+  --topbar-h: 64px;
+  --bottomnav-h: 68px;
+}
+
+/* Dark Mode (Default) */
+html[data-theme="dark"] {
+  --bg: #0b1220;
+  --bg-accent: #0f1a2e;
+  --surface: #131f35;
+  --surface-elevated: #1a2a47;
+  --surface-hover: #213457;
+  --border: #253654;
+  --border-strong: #31476d;
+  --text: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #8aa0bf;
+  --shadow-card: 0 10px 30px rgba(2, 8, 23, 0.45);
+  --btn-secondary-bg: #1f3152;
+  --btn-secondary-border: #132138;
+  --btn-ghost-bg: rgba(255, 255, 255, 0.06);
+  --feedback-ok-bg: #0c261c;
+  --feedback-err-bg: #2c1218;
+  --hero-grad: linear-gradient(135deg, #0d2b45 0%, #10324c 52%, #0e3336 100%);
+  --input-bg: #0f192c;
+}
+
+/* Light Mode */
+html[data-theme="light"] {
+  --bg: #f1f6fb;
+  --bg-accent: #e5eff9;
+  --surface: #ffffff;
+  --surface-elevated: #f8fbff;
+  --surface-hover: #edf4fc;
+  --border: #d5e2f0;
+  --border-strong: #b9cde4;
+  --text: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --btn-secondary-bg: #e2edf8;
+  --btn-secondary-border: #bfd4ea;
+  --btn-ghost-bg: rgba(15, 23, 42, 0.05);
+  --feedback-ok-bg: #e6f9ee;
+  --feedback-err-bg: #feecec;
+  --hero-grad: linear-gradient(135deg, #e0f2fe 0%, #ecfeff 52%, #dcfce7 100%);
+  --input-bg: #f8fbff;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(14, 165, 233, 0.12), transparent 36%),
+    radial-gradient(circle at 92% 12%, rgba(34, 197, 94, 0.09), transparent 32%);
+  background-attachment: fixed;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+  border: none;
+  background: none;
+}
+
+code {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 0.88em;
+  color: var(--sky);
+}
+
+#confettiCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 900;
+}
+
+.app-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  max-width: 820px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Top Bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--topbar-h);
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: rgba(11, 18, 32, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+html[data-theme="light"] .topbar {
+  background: rgba(241, 246, 251, 0.88);
+}
+
+.brand-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 2px;
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+.brand-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--sky) 0%, var(--teal) 100%);
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 0.92rem;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 3px 0 var(--sky-dark);
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pro-tag {
+  background: var(--amber);
+  color: #1e1300;
+  font-size: 0.62rem;
+  font-weight: 900;
+  padding: 2px 6px;
+  border-radius: 6px;
+  letter-spacing: 0.05em;
+}
+
+.topbar-stats {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 34px;
+  padding: 0 9px;
+  border-radius: var(--r-full);
+  font-weight: 800;
+  font-size: 0.84rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-streak { color: var(--coral); }
+.stat-xp { color: var(--amber); }
+
+.speed-chip {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: var(--r-full);
+  background: var(--sky-soft);
+  color: var(--sky);
+  border: 1px solid rgba(14, 165, 233, 0.35);
+  font-weight: 800;
+  font-size: 0.78rem;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.speed-chip.is-slow {
+  background: var(--amber-soft);
+  color: var(--amber);
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+.speed-chip:active {
+  transform: scale(0.95);
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  transition: background 0.15s ease, transform 0.1s ease;
+  flex-shrink: 0;
+}
+
+.icon-btn:hover {
+  background: var(--surface-elevated);
+  color: var(--text);
+}
+
+.icon-btn:active {
+  transform: scale(0.94);
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  padding: 16px 14px calc(var(--bottomnav-h) + env(safe-area-inset-bottom, 12px) + 34px);
+}
+
+.view {
+  display: none;
+  animation: viewFade 0.22s ease;
+}
+
+.view.active {
+  display: block;
+}
+
+@keyframes viewFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.app-shell.in-quiz .bottom-nav {
+  display: none;
+}
+
+.app-shell.in-quiz .main-content {
+  padding-bottom: 185px;
+}
+
+/* Tactile Game Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 18px;
+  border-radius: var(--r-md);
+  font-weight: 800;
+  font-size: 0.96rem;
+  letter-spacing: 0.01em;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+  user-select: none;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(3px);
+}
+
+.btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.btn-lg {
+  min-height: 54px;
+  font-size: 1.04rem;
+  padding: 12px 22px;
+  border-radius: 18px;
+}
+
+.btn-sm {
+  min-height: 38px;
+  padding: 7px 12px;
+  font-size: 0.86rem;
+  border-radius: 12px;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #2ed36c 0%, var(--emerald) 100%);
+  color: #052e16;
+  box-shadow: 0 4px 0 var(--emerald-dark);
+}
+
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.btn-primary:active:not(:disabled) {
+  box-shadow: 0 1px 0 var(--emerald-dark);
+}
+
+.btn-secondary {
+  background: var(--btn-secondary-bg);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 3px 0 var(--btn-secondary-border);
+}
+
+.btn-secondary:active:not(:disabled) {
+  box-shadow: 0 1px 0 var(--btn-secondary-border);
+}
+
+.btn-mic {
+  background: linear-gradient(180deg, #38bdf8 0%, var(--sky) 100%);
+  color: #041e2e;
+  box-shadow: 0 4px 0 var(--sky-dark);
+}
+
+.btn-mic:active:not(:disabled) {
+  box-shadow: 0 1px 0 var(--sky-dark);
+}
+
+.btn-mic.listening {
+  background: linear-gradient(180deg, #fb7185 0%, var(--rose) 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 0 var(--rose-dark);
+  animation: micPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes micPulse {
+  0%, 100% { box-shadow: 0 4px 0 var(--rose-dark), 0 0 0 0 rgba(239, 68, 68, 0.55); }
+  50% { box-shadow: 0 4px 0 var(--rose-dark), 0 0 0 14px rgba(239, 68, 68, 0); }
+}
+
+.btn-danger {
+  background: var(--rose);
+  color: #ffffff;
+  box-shadow: 0 4px 0 var(--rose-dark);
+}
+
+.btn-ghost {
+  background: var(--btn-ghost-bg);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.btn-ghost:hover {
+  color: var(--text);
+  background: var(--surface-elevated);
+}
+
+.btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn-group-inline {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Hero */
+.hero-card {
+  background: var(--hero-grad);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-xl);
+  padding: 22px 18px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hero-title {
+  margin: 0 0 6px;
+  font-size: clamp(1.42rem, 4.8vw, 1.95rem);
+  line-height: 1.18;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.hero-subtitle {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.hero-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.progress-track {
+  height: 11px;
+  background: rgba(15, 23, 42, 0.28);
+  border-radius: var(--r-full);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="light"] .progress-track {
+  background: rgba(15, 23, 42, 0.1);
+}
+
+.progress-track-lg {
+  height: 14px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--sky) 0%, var(--emerald) 100%);
+  border-radius: var(--r-full);
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+/* Quick Stats */
+.quick-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.mini-stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 13px 10px;
+  text-align: center;
+  box-shadow: 0 3px 0 rgba(2, 8, 23, 0.22);
+}
+
+.mini-stat-num {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-stat-lbl {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* NEW FEATURE HUB CARDS */
+.pro-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.pro-hub-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 13px 12px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 3px 0 rgba(2, 8, 23, 0.22);
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+
+.pro-hub-card:hover {
+  border-color: var(--sky);
+  transform: translateY(-2px);
+}
+
+.pro-hub-card:active {
+  transform: translateY(2px);
+}
+
+.pro-hub-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1.3rem;
+}
+
+.pro-hub-badge {
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: var(--r-full);
+  background: var(--sky-soft);
+  color: var(--sky);
+}
+
+.pro-hub-badge.is-warn {
+  background: var(--rose-soft);
+  color: var(--rose);
+}
+
+.pro-hub-badge.is-good {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+
+.pro-hub-badge.is-amber {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.pro-hub-title {
+  font-size: 0.92rem;
+  font-weight: 900;
+  color: var(--text);
+}
+
+.pro-hub-sub {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+/* Section Heading & Tier Filters */
+.section-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 22px 0 12px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 1.18rem;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+.tier-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding-bottom: 2px;
+  max-width: 100%;
+}
+
+.filter-pill {
+  padding: 7px 13px;
+  border-radius: var(--r-full);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.filter-pill.active {
+  background: var(--sky);
+  color: #041e2e;
+  border-color: var(--sky);
+}
+
+/* Levels Grid */
+.levels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 12px;
+}
+
+.level-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+  box-shadow: 0 4px 0 rgba(2, 8, 23, 0.28);
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.level-card:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--sky);
+  background: var(--surface-elevated);
+}
+
+.level-card.completed {
+  border-color: rgba(34, 197, 94, 0.55);
+}
+
+.level-card.current {
+  border-color: var(--amber);
+  box-shadow: 0 4px 0 rgba(217, 119, 6, 0.45);
+}
+
+.level-emoji {
+  font-size: 1.55rem;
+  line-height: 1;
+}
+
+.level-word {
+  font-size: 1.24rem;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+.level-meaning {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.level-stars {
+  color: var(--amber);
+  letter-spacing: 2px;
+  font-size: 0.92rem;
+}
+
+.mastery-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  padding: 2px 9px;
+  border-radius: var(--r-full);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.m-new { background: var(--btn-ghost-bg); color: var(--text-muted); }
+.m-learning { background: var(--sky-soft); color: var(--sky); }
+.m-weak { background: var(--rose-soft); color: var(--rose); }
+.m-master { background: var(--emerald-soft); color: var(--emerald); }
+
+/* Subview Header */
+.subview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.badge-level {
+  padding: 5px 12px;
+  border-radius: var(--r-full);
+  font-size: 0.8rem;
+  font-weight: 800;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.badge-count {
+  padding: 4px 10px;
+  border-radius: var(--r-full);
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: var(--sky-soft);
+  color: var(--sky);
+}
+
+/* Word Study Card */
+.study-card {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-xl);
+  padding: 22px 18px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.study-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.study-emoji {
+  font-size: 2.8rem;
+  line-height: 1;
+}
+
+.study-word {
+  margin: 0;
+  font-size: clamp(2rem, 8vw, 2.7rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.study-pronounce {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-soft);
+  padding: 4px 12px;
+  border-radius: var(--r-full);
+}
+
+.study-footer {
+  margin-top: 16px;
+}
+
+/* QUIZ TOPBAR & STAGE */
+.quiz-topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.quiz-progress-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.quiz-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+  gap: 8px;
+}
+
+.hint-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.question-stage {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-xl);
+  padding: 22px 18px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 360px;
+}
+
+.q-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--r-full);
+  font-size: 0.76rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--sky-soft);
+  color: var(--sky);
+  align-self: flex-start;
+}
+
+.q-type-badge.type-speak { background: var(--coral-soft); color: var(--coral); }
+.q-type-badge.type-listen { background: var(--teal-soft); color: var(--teal); }
+.q-type-badge.type-scramble { background: var(--amber-soft); color: var(--amber); }
+.q-type-badge.type-sentence { background: var(--emerald-soft); color: var(--emerald); }
+
+.q-prompt-text {
+  margin: 0;
+  font-size: clamp(1.18rem, 4vw, 1.42rem);
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.q-focus-card {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.q-focus-main {
+  font-size: clamp(1.15rem, 4.4vw, 1.45rem);
+  font-weight: 900;
+  color: var(--text);
+  line-height: 1.35;
+  flex: 1;
+  min-width: 170px;
+}
+
+.q-focus-sub {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Word Order Builder (NEW) */
+.word-order-slots {
+  min-height: 64px;
+  padding: 12px;
+  border-radius: var(--r-md);
+  background: var(--input-bg);
+  border: 2px dashed var(--sky);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.word-order-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.wo-chip {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--surface-elevated);
+  border: 2px solid var(--border-strong);
+  box-shadow: 0 3px 0 var(--border);
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--text);
+  transition: transform 0.08s ease;
+}
+
+.wo-chip:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+.wo-chip.in-slot {
+  background: var(--sky-soft);
+  border-color: var(--sky);
+  color: var(--sky);
+}
+
+/* MCQ Options */
+.options-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option-btn {
+  flex: 1;
+  min-width: 0;
+  min-height: 58px;
+  padding: 13px 15px;
+  border-radius: var(--r-md);
+  background: var(--surface-elevated);
+  border: 2px solid var(--border);
+  box-shadow: 0 3px 0 var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.35;
+  transition: border-color 0.14s ease, background 0.14s ease, transform 0.08s ease;
+}
+
+.option-btn:hover:not(:disabled) {
+  border-color: var(--sky);
+  background: var(--surface-hover);
+}
+
+.option-btn.selected-correct {
+  background: var(--emerald-soft);
+  border-color: var(--emerald);
+  box-shadow: 0 3px 0 var(--emerald-dark);
+}
+
+.option-btn.selected-wrong {
+  background: var(--rose-soft);
+  border-color: var(--rose);
+  box-shadow: 0 3px 0 var(--rose-dark);
+}
+
+/* Conversation Bubbles (NEW) */
+.chat-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chat-bubble {
+  max-width: 88%;
+  padding: 12px 14px;
+  border-radius: 16px;
+  font-size: 0.95rem;
+  line-height: 1.42;
+}
+
+.chat-bot {
+  align-self: flex-start;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+  border-bottom-left-radius: 4px;
+}
+
+.chat-user {
+  align-self: flex-end;
+  background: var(--sky-soft);
+  border: 1px solid rgba(14, 165, 233, 0.35);
+  border-bottom-right-radius: 4px;
+}
+
+.chat-meta {
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: var(--sky);
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+/* Feedback Drawer */
+.feedback-panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 250;
+  padding: 14px 14px calc(env(safe-area-inset-bottom, 12px) + 14px);
+  background: var(--feedback-ok-bg);
+  border-top: 2px solid var(--emerald);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.45);
+  animation: slideUp 0.22s ease;
+}
+
+.feedback-panel.is-wrong {
+  background: var(--feedback-err-bg);
+  border-top-color: var(--rose);
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.feedback-inner {
+  max-width: 792px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.feedback-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.feedback-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--emerald);
+  color: #052e16;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.feedback-panel.is-wrong .feedback-icon {
+  background: var(--rose);
+  color: #ffffff;
+}
+
+.feedback-title {
+  margin: 0 0 2px;
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: var(--emerald);
+}
+
+.feedback-panel.is-wrong .feedback-title {
+  color: var(--rose);
+}
+
+.feedback-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.feedback-extra {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+/* Complete Screen */
+.complete-card {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-xl);
+  padding: 20px 18px;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-bottom: 14px;
+}
+
+.complete-trophy { font-size: 3rem; line-height: 1; }
+.complete-title { margin: 0; font-size: 1.7rem; font-weight: 900; }
+.complete-sub { margin: 0; color: var(--text-secondary); font-size: 0.96rem; }
+.stars-row { display: flex; justify-content: center; gap: 10px; font-size: 2.3rem; }
+.complete-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.complete-stat { background: var(--surface-elevated); border: 1px solid var(--border); border-radius: var(--r-md); padding: 12px 8px; }
+.cs-val { display: block; font-size: 1.35rem; font-weight: 900; color: var(--amber); }
+.cs-lbl { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); }
+.complete-actions { display: flex; flex-direction: column; gap: 10px; }
+
+/* Dictionary & Inputs */
+.search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  padding: 0 13px;
+  margin-bottom: 12px;
+  color: var(--text-muted);
+}
+
+.search-wrap input {
+  flex: 1;
+  min-height: 46px;
+  border: none;
+  background: none;
+  outline: none;
+  font-size: 0.96rem;
+  color: var(--text);
+}
+
+.dict-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.dict-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dict-example {
+  background: var(--surface-elevated);
+  border-radius: 12px;
+  padding: 9px 11px;
+  font-size: 0.88rem;
+}
+
+.select-input, .backup-textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 13px;
+  border-radius: var(--r-md);
+  background: var(--input-bg);
+  border: 1px solid var(--border-strong);
+  font-size: 0.92rem;
+  color: var(--text);
+  outline: none;
+}
+
+.backup-textarea {
+  min-height: 92px;
+  resize: vertical;
+  font-family: monospace;
+  font-size: 0.8rem;
+}
+
+/* Settings */
+.settings-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 16px;
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.settings-danger { border-color: rgba(239, 68, 68, 0.35); }
+.settings-group-title { margin: 0; font-size: 0.92rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em; color: var(--sky); }
+.settings-danger .settings-group-title { color: var(--rose); }
+.setting-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 10px; border-top: 1px solid var(--border); }
+.setting-row:first-of-type { border-top: none; padding-top: 0; }
+.setting-label { font-weight: 800; font-size: 0.96rem; }
+.setting-help { font-size: 0.84rem; color: var(--text-muted); margin: 2px 0 0; }
+
+.segmented { display: inline-flex; background: var(--input-bg); border: 1px solid var(--border); border-radius: 12px; padding: 3px; gap: 3px; }
+.seg-btn { padding: 7px 12px; border-radius: 9px; font-size: 0.82rem; font-weight: 800; color: var(--text-muted); }
+.seg-btn.active { background: var(--sky); color: #041e2e; }
+
+.toggle-switch { width: 52px; height: 30px; border-radius: var(--r-full); background: var(--surface-elevated); border: 1px solid var(--border-strong); position: relative; padding: 3px; transition: background 0.18s ease; flex-shrink: 0; }
+.toggle-switch.active { background: var(--emerald); border-color: var(--emerald); }
+.toggle-thumb { display: block; width: 22px; height: 22px; border-radius: 50%; background: #ffffff; transition: transform 0.18s ease; }
+.toggle-switch.active .toggle-thumb { transform: translateX(22px); }
+
+.mic-test-box { display: flex; flex-direction: column; gap: 10px; }
+.mic-test-result { background: var(--surface-elevated); border: 1px solid var(--border); border-radius: var(--r-md); padding: 12px; font-size: 0.9rem; }
+.tip-box { background: var(--sky-soft); border: 1px solid rgba(14, 165, 233, 0.28); border-radius: var(--r-md); padding: 12px 14px; font-size: 0.84rem; color: var(--text-secondary); }
+.tip-box ul { margin: 6px 0 0; padding-left: 18px; }
+
+/* Bottom Navigation */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 120;
+  height: calc(var(--bottomnav-h) + env(safe-area-inset-bottom, 0px));
+  padding: 6px 12px env(safe-area-inset-bottom, 6px);
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(11, 18, 32, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid var(--border);
+}
+
+html[data-theme="light"] .bottom-nav {
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.nav-item {
+  flex: 1;
+  max-width: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 14px;
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.nav-item.active {
+  color: var(--sky);
+  background: var(--sky-soft);
+}
+
+/* Modal & Toast */
+.modal-backdrop { position: fixed; inset: 0; z-index: 400; background: rgba(2, 8, 23, 0.72); backdrop-filter: blur(4px); display: grid; place-items: end center; padding: 16px; }
+.modal-backdrop[hidden] { display: none !important; }
+.modal-sheet { width: 100%; max-width: 600px; max-height: 82dvh; background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--r-xl); overflow: hidden; display: flex; flex-direction: column; }
+.modal-compact { max-width: 420px; align-self: center; }
+.modal-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+.modal-header h3 { margin: 0; font-size: 1.08rem; font-weight: 900; }
+.modal-body { padding: 16px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+.confirm-text { margin: 0; color: var(--text-secondary); font-size: 0.94rem; }
+
+.toast { position: fixed; left: 50%; bottom: calc(var(--bottomnav-h) + 18px); transform: translateX(-50%); z-index: 500; background: #0f172a; color: #f8fafc; border: 1px solid var(--border-strong); padding: 10px 16px; border-radius: var(--r-full); font-size: 0.88rem; font-weight: 800; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4); max-width: 92vw; text-align: center; }
+.toast[hidden] { display: none !important; }
+
+@media (min-width: 600px) {
+  .modal-backdrop { place-items: center; }
+  .pro-hub-grid { grid-template-columns: repeat(4, 1fr); }
+  .options-grid { display: grid; grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 440px) {
+  .brand-prefix, .pro-tag { display: none; }
+  .hero-actions { grid-template-columns: 1fr; }
+  .levels-grid { grid-template-columns: 1fr; }
+}
+
+[hidden] { display: none !important; }
+
+/* === NEW: Image Learning & AI se Poochho === */
+.meaning-visual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin: 8px 0 4px;
+}
+.meaning-visual-card {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.meaning-svg-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: linear-gradient(135deg, rgba(14,165,233,0.14), rgba(34,197,94,0.10));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--border);
+  padding: 6px;
+}
+.meaning-svg-wrap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 10px;
+}
+.meaning-visual-body {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.meaning-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.7rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--sky-soft);
+  color: var(--sky);
+}
+.meaning-title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 900;
+  color: var(--text);
+}
+.meaning-note {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.38;
+}
+.meaning-ex {
+  margin-top: 2px;
+  padding: 7px 9px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.82rem;
+  color: var(--text);
+}
+.ai-ask-btn {
+  background: linear-gradient(135deg, rgba(14,165,233,0.22), rgba(20,184,166,0.22));
+  border: 1px solid rgba(14,165,233,0.55);
+  color: var(--text);
+  font-weight: 800;
+}
+.ai-ask-btn:hover {
+  border-color: var(--sky);
+}
+.ai-context-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--sky-soft);
+  color: var(--sky);
+  border: 1px solid rgba(14,165,233,0.35);
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  align-self: flex-start;
+}
+.ai-quick-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ai-quick-chip {
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+}
+.ai-quick-chip:hover {
+  border-color: var(--sky);
+  color: var(--text);
+}
+.ai-chat-log {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  max-height: 40dvh;
+  overflow-y: auto;
+  padding: 4px 2px;
+}
+.ai-msg {
+  max-width: 92%;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: 0.89rem;
+  line-height: 1.44;
+}
+.ai-msg-bot {
+  align-self: flex-start;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+  border-bottom-left-radius: 4px;
+}
+.ai-msg-user {
+  align-self: flex-end;
+  background: var(--sky-soft);
+  border: 1px solid rgba(14,165,233,0.4);
+  border-bottom-right-radius: 4px;
+}
+.ai-input-row {
+  display: flex;
+  gap: 8px;
+}
+.ai-input-row input {
+  flex: 1;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--input-bg);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  outline: none;
+  font-size: 0.9rem;
+}
+
+</style>
+</head>
+<body>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell" id="appShell">
+    <header class="topbar" id="topbar">
+      <button class="brand-btn" id="brandHomeBtn" type="button" aria-label="Go to Home">
+        <span class="brand-badge" aria-hidden="true">ES</span>
+        <span class="brand-text">
+          <span class="brand-title"><span class="brand-prefix">English </span>Seekho <span class="pro-tag">PRO</span></span>
+        </span>
+      </button>
+
+      <div class="topbar-stats" id="topbarStats">
+        <div class="stat-pill stat-streak" title="Daily Streak">🔥 <span id="headerStreak">0</span></div>
+        <div class="stat-pill stat-xp" title="Total XP">⭐ <span id="headerXP">0</span></div>
+        <button class="speed-chip" id="globalSpeedBtn" type="button"><span id="globalSpeedLabel">1.0x</span></button>
+        <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="Toggle Theme">🌓</button>
+      </div>
+    </header>
+
+    <main class="main-content" id="mainContent">
+
+      <!-- VIEW 1: HOME -->
+      <section class="view active" id="viewHome" aria-label="Home">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <h1 class="hero-title">Daily English Bolo, Game Ki Tarah Seekho!</h1>
+            <p class="hero-subtitle">Hinglish explanations, Smart Revision, Mistake Notebook, Sentence Builder, Conversation Mode aur Backup &amp; Restore ke saath.</p>
+          </div>
+          <div class="hero-progress-wrap">
+            <div class="hero-progress-meta">
+              <span id="overallProgressLabel">0 / 15 Levels Completed</span>
+              <span id="overallPercentLabel">0%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="overallProgressFill" style="width: 0%"></div></div>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" id="continuePlayBtn" type="button">
+              <span id="continueBtnText">Continue Learning</span>
+            </button>
+            <button class="btn btn-secondary btn-lg" id="openMicPracticeBtn" type="button">🎤 Mic Test</button>
+          </div>
+        </div>
+
+        <div class="quick-stats-row">
+          <div class="mini-stat-card"><span class="mini-stat-num" id="statWordsDone">0/15</span><span class="mini-stat-lbl">Words Mastered</span></div>
+          <div class="mini-stat-card"><span class="mini-stat-num" id="statCorrect">0</span><span class="mini-stat-lbl">Correct Answers</span></div>
+          <div class="mini-stat-card"><span class="mini-stat-num" id="statAccuracy">0%</span><span class="mini-stat-lbl">Accuracy</span></div>
+        </div>
+
+        <!-- NEW: PRO LEARNING HUB -->
+        <div class="pro-hub-grid">
+          <button class="pro-hub-card" id="openRevisionBtn" type="button">
+            <div class="pro-hub-top"><span>🔁</span><span class="pro-hub-badge is-amber" id="revisionBadge">0 due</span></div>
+            <div class="pro-hub-title">Smart Revision</div>
+            <div class="pro-hub-sub">Purane words dohrao</div>
+          </button>
+          <button class="pro-hub-card" id="openMistakesBtn" type="button">
+            <div class="pro-hub-top"><span>📓</span><span class="pro-hub-badge is-warn" id="mistakesBadge">0</span></div>
+            <div class="pro-hub-title">Mistake Notebook</div>
+            <div class="pro-hub-sub">Galat words sudharo</div>
+          </button>
+          <button class="pro-hub-card" id="openWordOrderBtn" type="button">
+            <div class="pro-hub-top"><span>🧩</span><span class="pro-hub-badge is-good">New</span></div>
+            <div class="pro-hub-title">Sentence Order</div>
+            <div class="pro-hub-sub">Words arrange karo</div>
+          </button>
+          <button class="pro-hub-card" id="openConvoBtn" type="button">
+            <div class="pro-hub-top"><span>💬</span><span class="pro-hub-badge">Speak</span></div>
+            <div class="pro-hub-title">Conversation Mode</div>
+            <div class="pro-hub-sub">Real-life English chat</div>
+          </button>
+        </div>
+
+        <div class="section-heading-row">
+          <h2 class="section-title">Levels Roadmap</h2>
+          <div class="tier-filter-row" role="tablist">
+            <button class="filter-pill active" data-tier="all" type="button">All (15)</button>
+            <button class="filter-pill" data-tier="beginner" type="button">Beginner</button>
+            <button class="filter-pill" data-tier="intermediate" type="button">Intermediate</button>
+            <button class="filter-pill" data-tier="advanced" type="button">Advanced</button>
+          </div>
+        </div>
+        <div class="levels-grid" id="levelsGrid"></div>
+      </section>
+
+      <!-- VIEW 2: WORD STUDY -->
+      <section class="view" id="viewStudy" aria-label="Word Study">
+        <div class="subview-header">
+          <button class="btn btn-ghost btn-sm" id="studyBackBtn" type="button">← Levels</button>
+          <span class="badge-level" id="studyLevelBadge">Level 1 • Beginner</span>
+          <button class="btn btn-ghost btn-sm" id="studySkipToQuizBtn" type="button">Quiz →</button>
+        </div>
+        <article class="study-card" id="studyCardBody"></article>
+        <div class="study-footer">
+          <button class="btn btn-primary btn-lg btn-block" id="startRoundBtn" type="button">
+            <span id="startRoundBtnText">Start 10 Easy Questions</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW 3: QUIZ / PRACTICE STAGE -->
+      <section class="view" id="viewQuiz" aria-label="Quiz Game">
+        <div class="quiz-topbar">
+          <button class="icon-btn" id="quizExitBtn" type="button" aria-label="Exit">✕</button>
+          <div class="quiz-progress-wrap">
+            <div class="quiz-progress-meta">
+              <span id="quizLevelLabel">Level 1</span>
+              <span id="quizRoundLabel">Q 1 / 10</span>
+            </div>
+            <div class="progress-track progress-track-lg"><div class="progress-fill" id="quizProgressFill" style="width: 10%"></div></div>
+          </div>
+          <button class="btn btn-ghost btn-sm hint-btn" id="quizHintBtn" type="button">💡 Word</button>
+        </div>
+        <div class="question-stage" id="questionStage"></div>
+        <div class="feedback-panel" id="feedbackPanel" hidden aria-live="polite">
+          <div class="feedback-inner">
+            <div class="feedback-header">
+              <div class="feedback-icon" id="feedbackIcon"></div>
+              <div class="feedback-text-wrap">
+                <h3 class="feedback-title" id="feedbackTitle">Shabaash!</h3>
+                <p class="feedback-desc" id="feedbackDesc"></p>
+              </div>
+            </div>
+            <div class="feedback-extra" id="feedbackExtra"></div>
+            <div class="feedback-actions" id="feedbackActions"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: COMPLETE -->
+      <section class="view" id="viewComplete" aria-label="Level Complete">
+        <div class="complete-card">
+          <div class="complete-trophy" id="completeTrophy">🏆</div>
+          <h2 class="complete-title" id="completeTitle">Level 1 Clear!</h2>
+          <p class="complete-sub" id="completeSub"></p>
+          <div class="stars-row" id="completeStars"></div>
+          <div class="complete-stats">
+            <div class="complete-stat"><span class="cs-val" id="completeScore">10/10</span><span class="cs-lbl">Score</span></div>
+            <div class="complete-stat"><span class="cs-val" id="completeXP">+100</span><span class="cs-lbl">XP Earned</span></div>
+            <div class="complete-stat"><span class="cs-val" id="completeAccuracy">100%</span><span class="cs-lbl">Accuracy</span></div>
+          </div>
+          <div class="complete-actions">
+            <button class="btn btn-primary btn-lg btn-block" id="nextLevelBtn" type="button">Next Level →</button>
+            <div class="btn-row">
+              <button class="btn btn-secondary btn-block" id="replayLevelBtn" type="button">Replay Round</button>
+              <button class="btn btn-ghost btn-block" id="backHomeFromCompleteBtn" type="button">All Levels</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: WORD BANK -->
+      <section class="view" id="viewDictionary" aria-label="Word Bank">
+        <div class="section-heading-row">
+          <h2 class="section-title">Daily-Use Word Bank</h2>
+          <span class="badge-count" id="dictCountBadge">15 Words</span>
+        </div>
+        <div class="search-wrap">
+          <span>🔍</span>
+          <input type="search" id="dictSearchInput" placeholder="Search English word ya Hinglish meaning..." autocomplete="off" />
+        </div>
+        <div class="tier-filter-row" id="dictTierFilter">
+          <button class="filter-pill active" data-dict-tier="all" type="button">All</button>
+          <button class="filter-pill" data-dict-tier="beginner" type="button">Beginner</button>
+          <button class="filter-pill" data-dict-tier="intermediate" type="button">Intermediate</button>
+          <button class="filter-pill" data-dict-tier="advanced" type="button">Advanced</button>
+        </div>
+        <div class="dict-list" id="dictList"></div>
+      </section>
+
+      <!-- VIEW 6: MISTAKE NOTEBOOK (NEW) -->
+      <section class="view" id="viewMistakes" aria-label="Mistake Notebook">
+        <div class="subview-header">
+          <button class="btn btn-ghost btn-sm" data-nav="home" type="button">← Home</button>
+          <span class="badge-level">Mistake Notebook</span>
+          <button class="btn btn-ghost btn-sm" id="clearMistakesBtn" type="button">Clear</button>
+        </div>
+        <p class="setting-help" style="margin-bottom:12px;">Jo words ya questions aapne galat kiye hain, woh yahan auto-save hote hain. Sahi practice karke inko clear karo.</p>
+        <div id="mistakesList" class="dict-list"></div>
+      </section>
+
+      <!-- VIEW 7: CONVERSATION MODE (NEW) -->
+      <section class="view" id="viewConvo" aria-label="English Conversation Mode">
+        <div class="subview-header">
+          <button class="btn btn-ghost btn-sm" data-nav="home" type="button">← Home</button>
+          <span class="badge-level">Conversation Mode</span>
+          <span class="badge-count" id="convoProgressBadge">1 / 3</span>
+        </div>
+        <div class="tier-filter-row" id="convoScenarioTabs" style="margin-bottom:12px;">
+          <button class="filter-pill active" data-convo="0" type="button">Interview</button>
+          <button class="filter-pill" data-convo="1" type="button">Dost ke saath</button>
+          <button class="filter-pill" data-convo="2" type="button">Office / Meeting</button>
+        </div>
+        <div class="study-card" id="convoStage"></div>
+      </section>
+
+      <!-- VIEW 8: SETTINGS & BACKUP -->
+      <section class="view" id="viewSettings" aria-label="Settings">
+        <h2 class="section-title">Settings, Mic &amp; Backup</h2>
+
+        <div class="settings-card">
+          <h3 class="settings-group-title">Speaker (Text-to-Speech)</h3>
+          <div class="setting-row">
+            <div><div class="setting-label">Speaking Speed</div><div class="setting-help">Normal ya Slow speed choose karo.</div></div>
+            <div class="segmented">
+              <button class="seg-btn" id="setSpeedSlowBtn" type="button">Slow 0.65x</button>
+              <button class="seg-btn active" id="setSpeedNormalBtn" type="button">Normal 1.0x</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div><div class="setting-label">English Voice</div><div class="setting-help">Best English voice select karo.</div></div>
+            <select id="voiceSelect" class="select-input"><option value="">Auto Best English Voice</option></select>
+          </div>
+          <div class="setting-row">
+            <div><div class="setting-label">Test Speaker</div></div>
+            <div class="btn-group-inline">
+              <button class="btn btn-secondary btn-sm" id="testSpeakNormalBtn" type="button">🔊 Normal</button>
+              <button class="btn btn-secondary btn-sm" id="testSpeakSlowBtn" type="button">🐢 Slow</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h3 class="settings-group-title">Microphone Test</h3>
+          <p class="setting-help" id="micEnvStatus">Checking microphone support...</p>
+          <div class="mic-test-box">
+            <button class="btn btn-mic btn-lg" id="settingsMicTestBtn" type="button">🎤 Tap to Test Mic ("I am confident")</button>
+            <div class="mic-test-result" id="settingsMicResult" hidden></div>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h3 class="settings-group-title">Backup &amp; Restore 💾</h3>
+          <p class="setting-help">Phone change hone par apna progress save aur recover karne ke liye backup code copy/download karo ya paste/import karo.</p>
+          <div class="btn-row">
+            <button class="btn btn-primary btn-sm" id="exportBackupBtn" type="button">📥 Backup Download</button>
+            <button class="btn btn-secondary btn-sm" id="copyBackupBtn" type="button">📋 Code Copy</button>
+          </div>
+          <textarea id="backupBox" class="backup-textarea" placeholder="Backup JSON code yahan paste karke Restore dabao..."></textarea>
+          <div class="btn-row">
+            <button class="btn btn-secondary btn-sm" id="restoreBackupBtn" type="button">♻️ Code se Restore</button>
+            <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
+              📂 File Upload
+              <input type="file" id="importBackupFile" accept=".json,application/json" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h3 class="settings-group-title">Game Preferences</h3>
+          <div class="setting-row">
+            <div><div class="setting-label">Dark Mode</div></div>
+            <button class="toggle-switch active" id="toggleDarkBtn" type="button" role="switch" aria-checked="true"><span class="toggle-thumb"></span></button>
+          </div>
+          <div class="setting-row">
+            <div><div class="setting-label">Auto Next After Correct</div></div>
+            <button class="toggle-switch active" id="toggleAutoNextBtn" type="button" role="switch" aria-checked="true"><span class="toggle-thumb"></span></button>
+          </div>
+          <div class="setting-row">
+            <div><div class="setting-label">Game Sound Effects</div></div>
+            <button class="toggle-switch active" id="toggleSfxBtn" type="button" role="switch" aria-checked="true"><span class="toggle-thumb"></span></button>
+          </div>
+        </div>
+
+        <div class="settings-card settings-danger">
+          <h3 class="settings-group-title">Progress Data</h3>
+          <p class="setting-help">Tumhara poora progress is device ke localStorage mein automatically save hota hai.</p>
+          <button class="btn btn-danger btn-sm" id="resetProgressBtn" type="button">Reset All Progress</button>
+        </div>
+      </section>
+
+    </main>
+
+    <nav class="bottom-nav" id="bottomNav" aria-label="Main Navigation">
+      <button class="nav-item active" data-nav="home" type="button">🏠<span>Levels</span></button>
+      <button class="nav-item" data-nav="dictionary" type="button">📚<span>Words</span></button>
+      <button class="nav-item" data-nav="settings" type="button">⚙️<span>Settings</span></button>
+    </nav>
+  </div>
+
+  <!-- Word Reference Modal -->
+  <div class="modal-backdrop" id="wordHintModal" hidden role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>Word Guide</h3>
+        <button class="icon-btn" id="closeHintModalBtn" type="button">✕</button>
+      </div>
+      <div class="modal-body" id="hintModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Confirm Reset Modal -->
+  <div class="modal-backdrop" id="confirmModal" hidden role="dialog" aria-modal="true">
+    <div class="modal-sheet modal-compact">
+      <div class="modal-header">
+        <h3>Progress Reset Karein?</h3>
+        <button class="icon-btn" id="closeConfirmBtn" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-text">Saare completed levels, XP, streak aur mistake notebook delete ho jayenge. Pakka reset karna hai?</p>
+        <div class="btn-row">
+          <button class="btn btn-ghost btn-block" id="cancelResetBtn" type="button">Cancel</button>
+          <button class="btn btn-danger btn-block" id="confirmResetBtn" type="button">Haan, Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+window.SEEKHO_WORDS = [{"id": "easy-water", "level": 1, "tier": "beginner", "emoji": "💧", "word": "Water", "pronounce": "WAW-ter", "pos": "Daily word", "shortMeaning": "Paani", "meanings": [{"title": "Paani", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "I want water.", "hi": "Mujhe paani chahiye."}, {"en": "This water is cold.", "hi": "Yeh paani thanda hai."}, {"en": "I want water.", "hi": "Mujhe paani chahiye."}], "questions": [{"type": "mcq", "label": "Easy Q1", "prompt": "\"Paani\" ko English mein kya kehte hain?", "focusText": "Paani", "options": ["Go", "Help", "Friend", "Water"], "answerIndex": 3, "explanation": "Paani = Water"}, {"type": "mcq", "label": "Easy Q2", "prompt": "\"Mujhe paani chahiye.\" ko English mein kaise bolein?", "focusText": "Mujhe paani chahiye.", "options": ["I drink milk.", "I sleep at night.", "I want water.", "I am at home."], "answerIndex": 2, "explanation": "Mujhe paani chahiye. = I want water."}, {"type": "mcq", "label": "Easy Q3", "prompt": "Sahi English word chuno: \"Paani\" (Shuruat: W...)", "focusText": "Paani", "options": ["Home", "Sleep", "Water", "Come"], "answerIndex": 2, "explanation": "Paani ki English spelling: Water"}, {"type": "mcq", "label": "Easy Q4", "prompt": "\"Yeh paani thanda hai.\" — iska sahi English sentence kya hai?", "focusText": "Yeh paani thanda hai.", "options": ["He is my friend.", "I drink milk.", "This water is cold.", "I eat food."], "answerIndex": 2, "explanation": "Yeh paani thanda hai. = This water is cold."}, {"type": "mcq", "label": "Easy Q5", "prompt": "Khaali jagah bharo: I want _____.", "focusText": "Mujhe paani chahiye.", "options": ["Eat", "Water", "Food", "Sleep"], "answerIndex": 1, "explanation": "Sahi sentence: I want water."}, {"type": "mcq", "label": "Easy Q6", "prompt": "Agar aapko bolna ho \"Mujhe paani chahiye.\", to English mein kya kahoge?", "focusText": "Mujhe paani chahiye.", "options": ["Please come here.", "I sleep at night.", "I want water.", "Thank you for the food."], "answerIndex": 2, "explanation": "Sahi jawab: I want water."}, {"type": "listen", "label": "Easy Q7 (Suno)", "prompt": "Suno aur \"Paani\" wala sahi English word chuno", "audioText": "Water", "focusText": "Paani", "options": ["Water", "Food", "Sleep", "Help"], "answerIndex": 0, "explanation": "Paani = Water"}, {"type": "mcq", "label": "Easy Q8", "prompt": "Roz ki baat: \"Yeh paani thanda hai.\" ko English mein kaise kahenge?", "focusText": "Yeh paani thanda hai.", "options": ["You are good.", "Please help me.", "Thank you for the food.", "This water is cold."], "answerIndex": 3, "explanation": "Sahi jawab: This water is cold."}, {"type": "mcq", "label": "Easy Q9", "prompt": "\"Water\" ka matlab \"Paani\" hai. Sahi English word pehchano:", "focusText": "Paani", "options": ["Help", "Eat", "Water", "Thank you"], "answerIndex": 2, "explanation": "Paani = Water"}, {"type": "mcq", "label": "Easy Q10 (Final)", "prompt": "Last easy sawaal: \"Mujhe paani chahiye.\" ka English sentence chuno", "focusText": "Mujhe paani chahiye.", "options": ["Thank you for the food.", "I want water.", "I eat food.", "I sleep at night."], "answerIndex": 1, "explanation": "Shabaash! Mujhe paani chahiye. = I want water."}]}, {"id": "easy-food", "level": 2, "tier": "beginner", "emoji": "🍛", "word": "Food", "pronounce": "FOOD", "pos": "Daily word", "shortMeaning": "Khana", "meanings": [{"title": "Khana", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "The food is good.", "hi": "Khana accha hai."}, {"en": "I want food.", "hi": "Mujhe khana chahiye."}, {"en": "The food is good.", "hi": "Khana accha hai."}], "questions": [{"type": "mcq", "label": "Easy Q1", "prompt": "\"Khana\" ko English mein kya kehte hain?", "focusText": "Khana", "options": ["Milk", "Eat", "Good", "Food"], "answerIndex": 3, "explanation": "Khana = Food"}, {"type": "mcq", "label": "Easy Q2", "prompt": "\"Khana accha hai.\" ko English mein kaise bolein?", "focusText": "Khana accha hai.", "options": ["The food is good.", "I want water.", "I eat food.", "This is my book."], "answerIndex": 0, "explanation": "Khana accha hai. = The food is good."}, {"type": "mcq", "label": "Easy Q3", "prompt": "Sahi English word chuno: \"Khana\" (Shuruat: F...)", "focusText": "Khana", "options": ["Milk", "Friend", "Food", "Come"], "answerIndex": 2, "explanation": "Khana ki English spelling: Food"}, {"type": "mcq", "label": "Easy Q4", "prompt": "\"Mujhe khana chahiye.\" — iska sahi English sentence kya hai?", "focusText": "Mujhe khana chahiye.", "options": ["I drink milk.", "Please help me.", "I want food.", "I want water."], "answerIndex": 2, "explanation": "Mujhe khana chahiye. = I want food."}, {"type": "mcq", "label": "Easy Q5", "prompt": "Khaali jagah bharo: The _____ is good.", "focusText": "Khana accha hai.", "options": ["Milk", "Eat", "Food", "Thank you"], "answerIndex": 2, "explanation": "Sahi sentence: The food is good."}, {"type": "mcq", "label": "Easy Q6", "prompt": "Agar aapko bolna ho \"Khana accha hai.\", to English mein kya kahoge?", "focusText": "Khana accha hai.", "options": ["You are good.", "I drink water.", "This is my book.", "The food is good."], "answerIndex": 3, "explanation": "Sahi jawab: The food is good."}, {"type": "listen", "label": "Easy Q7 (Suno)", "prompt": "Suno aur \"Khana\" wala sahi English word chuno", "audioText": "Food", "focusText": "Khana", "options": ["Food", "Drink", "Sleep", "Book"], "answerIndex": 0, "explanation": "Khana = Food"}, {"type": "mcq", "label": "Easy Q8", "prompt": "Roz ki baat: \"Mujhe khana chahiye.\" ko English mein kaise kahenge?", "focusText": "Mujhe khana chahiye.", "options": ["This is my book.", "Please come here.", "Please help me.", "I want food."], "answerIndex": 3, "explanation": "Sahi jawab: I want food."}, {"type": "mcq", "label": "Easy Q9", "prompt": "\"Food\" ka matlab \"Khana\" hai. Sahi English word pehchano:", "focusText": "Khana", "options": ["Eat", "Food", "Book", "Friend"], "answerIndex": 1, "explanation": "Khana = Food"}, {"type": "mcq", "label": "Easy Q10 (Final)", "prompt": "Last easy sawaal: \"Khana accha hai.\" ka English sentence chuno", "focusText": "Khana accha hai.", "options": ["The food is good.", "I eat food.", "I drink water.", "I want water."], "answerIndex": 0, "explanation": "Shabaash! Khana accha hai. = The food is good."}]}, {"id": "easy-home", "level": 3, "tier": "beginner", "emoji": "🏠", "word": "Home", "pronounce": "HOHM", "pos": "Daily word", "shortMeaning": "Ghar", "meanings": [{"title": "Ghar", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "I am at home.", "hi": "Main ghar par hoon."}, {"en": "This is my home.", "hi": "Yeh mera ghar hai."}, {"en": "I am at home.", "hi": "Main ghar par hoon."}], "questions": [{"type": "mcq", "label": "Easy Q1", "prompt": "\"Ghar\" ko English mein kya kehte hain?", "focusText": "Ghar", "options": ["Help", "Eat", "Sleep", "Home"], "answerIndex": 3, "explanation": "Ghar = Home"}, {"type": "mcq", "label": "Easy Q2", "prompt": "\"Main ghar par hoon.\" ko English mein kaise bolein?", "focusText": "Main ghar par hoon.", "options": ["I go to school.", "The food is good.", "I eat food.", "I am at home."], "answerIndex": 3, "explanation": "Main ghar par hoon. = I am at home."}, {"type": "mcq", "label": "Easy Q3", "prompt": "Sahi English word chuno: \"Ghar\" (Shuruat: H...)", "focusText": "Ghar", "options": ["School", "Good", "Home", "Food"], "answerIndex": 2, "explanation": "Ghar ki English spelling: Home"}, {"type": "mcq", "label": "Easy Q4", "prompt": "\"Yeh mera ghar hai.\" — iska sahi English sentence kya hai?", "focusText": "Yeh mera ghar hai.", "options": ["I go to school.", "This is my home.", "I go home.", "The food is good."], "answerIndex": 1, "explanation": "Yeh mera ghar hai. = This is my home."}, {"type": "mcq", "label": "Easy Q5", "prompt": "Khaali jagah bharo: I am at _____.", "focusText": "Main ghar par hoon.", "options": ["Food", "Home", "Eat", "Drink"], "answerIndex": 1, "explanation": "Sahi sentence: I am at home."}, {"type": "mcq", "label": "Easy Q6", "prompt": "Agar aapko bolna ho \"Main ghar par hoon.\", to English mein kya kahoge?", "focusText": "Main ghar par hoon.", "options": ["I want water.", "I am at home.", "I drink water.", "You are good."], "answerIndex": 1, "explanation": "Sahi jawab: I am at home."}, {"type": "listen", "label": "Easy Q7 (Suno)", "prompt": "Suno aur \"Ghar\" wala sahi English word chuno", "audioText": "Home", "focusText": "Ghar", "options": ["Book", "Go", "Home", "Thank you"], "answerIndex": 2, "explanation": "Ghar = Home"}, {"type": "mcq", "label": "Easy Q8", "prompt": "Roz ki baat: \"Yeh mera ghar hai.\" ko English mein kaise kahenge?", "focusText": "Yeh mera ghar hai.", "options": ["This is my home.", "I eat food.", "I sleep at night.", "He is my friend."], "answerIndex": 0, "explanation": "Sahi jawab: This is my home."}, {"type": "mcq", "label": "Easy Q9", "prompt": "\"Home\" ka matlab \"Ghar\" hai. Sahi English word pehchano:", "focusText": "Ghar", "options": ["Milk", "Help", "Home", "Go"], "answerIndex": 2, "explanation": "Ghar = Home"}, {"type": "mcq", "label": "Easy Q10 (Final)", "prompt": "Last easy sawaal: \"Main ghar par hoon.\" ka English sentence chuno", "focusText": "Main ghar par hoon.", "options": ["I am at home.", "The food is good.", "Please come here.", "He is my friend."], "answerIndex": 0, "explanation": "Shabaash! Main ghar par hoon. = I am at home."}]}, {"id": "easy-milk", "level": 4, "tier": "beginner", "emoji": "🥛", "word": "Milk", "pronounce": "MILK", "pos": "Daily word", "shortMeaning": "Doodh", "meanings": [{"title": "Doodh", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "I drink milk.", "hi": "Main doodh peeta hoon."}, {"en": "The milk is hot.", "hi": "Doodh garam hai."}, {"en": "I drink milk.", "hi": "Main doodh peeta hoon."}], "questions": [{"type": "mcq", "label": "Easy Q1", "prompt": "\"Doodh\" ko English mein kya kehte hain?", "focusText": "Doodh", "options": ["Water", "Milk", "Come", "Friend"], "answerIndex": 1, "explanation": "Doodh = Milk"}, {"type": "mcq", "label": "Easy Q2", "prompt": "\"Main doodh peeta hoon.\" ko English mein kaise bolein?", "focusText": "Main doodh peeta hoon.", "options": ["I am at home.", "I want water.", "Please help me.", "I drink milk."], "answerIndex": 3, "explanation": "Main doodh peeta hoon. = I drink milk."}, {"type": "mcq", "label": "Easy Q3", "prompt": "Sahi English word chuno: \"Doodh\" (Shuruat: M...)", "focusText": "Doodh", "options": ["Come", "Milk", "Home", "Friend"], "answerIndex": 1, "explanation": "Doodh ki English spelling: Milk"}, {"type": "mcq", "label": "Easy Q4", "prompt": "\"Doodh garam hai.\" — iska sahi English sentence kya hai?", "focusText": "Doodh garam hai.", "options": ["The milk is hot.", "The food is good.", "I go home.", "I sleep at night."], "answerIndex": 0, "explanation": "Doodh garam hai. = The milk is hot."}, {"type": "mcq", "label": "Easy Q5", "prompt": "Khaali jagah bharo: I drink _____.", "focusText": "Main doodh peeta hoon.", "options": ["Good", "Thank you", "Milk", "Sleep"], "answerIndex": 2, "explanation": "Sahi sentence: I drink milk."}, {"type": "mcq", "label": "Easy Q6", "prompt": "Agar aapko bolna ho \"Main doodh peeta hoon.\", to English mein kya kahoge?", "focusText": "Main doodh peeta hoon.", "options": ["I drink milk.", "I go to school.", "I want water.", "Please come here."], "answerIndex": 0, "explanation": "Sahi jawab: I drink milk."}, {"type": "listen", "label": "Easy Q7 (Suno)", "prompt": "Suno aur \"Doodh\" wala sahi English word chuno", "audioText": "Milk", "focusText": "Doodh", "options": ["Milk", "Help", "Drink", "Come"], "answerIndex": 0, "explanation": "Doodh = Milk"}, {"type": "mcq", "label": "Easy Q8", "prompt": "Roz ki baat: \"Doodh garam hai.\" ko English mein kaise kahenge?", "focusText": "Doodh garam hai.", "options": ["He is my friend.", "The milk is hot.", "The food is good.", "This is my book."], "answerIndex": 1, "explanation": "Sahi jawab: The milk is hot."}, {"type": "mcq", "label": "Easy Q9", "prompt": "\"Milk\" ka matlab \"Doodh\" hai. Sahi English word pehchano:", "focusText": "Doodh", "options": ["Thank you", "Milk", "Sleep", "Home"], "answerIndex": 1, "explanation": "Doodh = Milk"}, {"type": "mcq", "label": "Easy Q10 (Final)", "prompt": "Last easy sawaal: \"Main doodh peeta hoon.\" ka English sentence chuno", "focusText": "Main doodh peeta hoon.", "options": ["I drink milk.", "This is my book.", "Please come here.", "I drink water."], "answerIndex": 0, "explanation": "Shabaash! Main doodh peeta hoon. = I drink milk."}]}, {"id": "easy-eat", "level": 5, "tier": "beginner", "emoji": "🍽️", "word": "Eat", "pronounce": "EET", "pos": "Daily word", "shortMeaning": "Khana khaana", "meanings": [{"title": "Khana khaana", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "I eat food.", "hi": "Main khana khaata hoon."}, {"en": "Please eat now.", "hi": "Ab khana khaiye."}, {"en": "I eat food.", "hi": "Main khana khaata hoon."}], "questions": [{"type": "mcq", "label": "Easy Q1", "prompt": "\"Khana khaana\" ko English mein kya kehte hain?", "focusText": "Khana khaana", "options": ["Milk", "Thank you", "Eat", "Book"], "answerIndex": 2, "explanation": "Khana khaana = Eat"}, {"type": "mcq", "label": "Easy Q2", "prompt": "\"Main khana khaata hoon.\" ko English mein kaise bolein?", "focusText": "Main khana khaata hoon.", "options": ["I want water.", "I eat food.", "I drink water.", "I go home."], "answerIndex": 1, "explanation": "Main khana khaata hoon. = I eat food."}, {"type": "mcq", "label": "Easy Q3", "prompt": "Sahi English word chuno: \"Khana khaana\" (Shuruat: E...)", "focusText": "Khana khaana", "options": ["Friend", "Home", "Book", "Eat"], "answerIndex": 3, "explanation": "Khana khaana ki English spelling: Eat"}, {"type": "mcq", "label": "Easy Q4", "prompt": "\"Ab khana khaiye.\" — iska sahi English sentence kya hai?", "focusText": "Ab khana khaiye.", "options": ["I drink water.", "Please eat now.", "I am at home.", "Please help me."], "answerIndex": 1, "explanation": "Ab khana khaiye. = Please eat now."}, {"type": "mcq", "label": "Easy Q5", "prompt": "Khaali jagah bharo: I _____ food.", "focusText": "Main khana khaata hoon.", "options": ["Food", "Water", "Book", "Eat"], "answerIndex": 3, "explanation": "Sahi sentence: I eat food."}, {"type": "mcq", "label": "Easy Q6", "prompt": "Agar aapko bolna ho \"Main khana khaata hoon.\", to English mein kya kahoge?", "focusText": "Main khana khaata hoon.", "options": ["I eat food.", "You are good.", "I drink water.", "I go home."], "answerIndex": 0, "explanation": "Sahi jawab: I eat food."}, {"type": "listen", "label": "Easy Q7 (Suno)", "prompt": "Suno aur \"Khana khaana\" wala sahi English word chuno", "audioText": "Eat", "focusText": "Khana khaana", "options": ["Eat", "Book", "School", "Home"], "answerIndex": 0, "explanation": "Khana khaana = Eat"}, {"type": "mcq", "label": "Easy Q8", "prompt": "Roz ki baat: \"Ab khana khaiye.\" ko English mein kaise kahenge?", "focusText": "Ab khana khaiye.", "options": ["Please eat now.", "You are good.", "I go home.", "Thank you for the food."], "answerIndex": 0, "explanation": "Sahi jawab: Please eat now."}, {"type": "mcq", "label": "Easy Q9", "prompt": "\"Eat\" ka matlab \"Khana khaana\" hai. Sahi English word pehchano:", "focusText": "Khana khaana", "options": ["Help", "School", "Eat", "Go"], "answerIndex": 2, "explanation": "Khana khaana = Eat"}, {"type": "mcq", "label": "Easy Q10 (Final)", "prompt": "Last easy sawaal: \"Main khana khaata hoon.\" ka English sentence chuno", "focusText": "Main khana khaata hoon.", "options": ["I sleep at night.", "I drink milk.", "I eat food.", "I want water."], "answerIndex": 2, "explanation": "Shabaash! Main khana khaata hoon. = I eat food."}]}, {"id": "easy-drink", "level": 6, "tier": "intermediate", "emoji": "🥤", "word": "Drink", "pronounce": "DRINK", "pos": "Daily word", "shortMeaning": "Peena", "meanings": [{"title": "Peena", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "I drink water.", "hi": "Main paani peeta hoon."}, {"en": "Please drink milk.", "hi": "Doodh peejiye."}, {"en": "I drink water.", "hi": "Main paani peeta hoon."}], "questions": [{"type": "mcq", "label": "Easy Q1", "prompt": "\"Peena\" ko English mein kya kehte hain?", "focusText": "Peena", "options": ["Milk", "Drink", "Book", "Food"], "answerIndex": 1, "explanation": "Peena = Drink"}, {"type": "mcq", "label": "Easy Q2", "prompt": "\"Main paani peeta hoon.\" ko English mein kaise bolein?", "focusText": "Main paani peeta hoon.", "options": ["I am at home.", "I drink milk.", "This is my book.", "I drink water."], "answerIndex": 3, "explanation": "Main paani peeta hoon. = I drink water."}, {"type": "mcq", "label": "Easy Q3", "prompt": "Sahi English word chuno: \"Peena\" (Shuruat: D...)", "focusText": "Peena", "options": ["Eat", "Water", "Food", "Drink"], "answerIndex": 3, "explanation": "Peena ki English spelling: Drink"}, {"type": "mcq", "label": "Easy Q4", "prompt": "\"Doodh peejiye.\" — iska sahi English sentence kya hai?", "focusText": "Doodh peejiye.", "options": ["This is my book.", "I go home.", "Please drink milk.", "I go to school."], "answerIndex": 2, "explanation": "Doodh peejiye. = Please drink milk."}, {"type": "mcq", "label": "Easy Q5", "prompt": "Khaali jagah bharo: I _____ water.", "focusText": "Main paani peeta hoon.", "options": ["Go", "Drink", "Water", "Home"], "answerIndex": 1, "explanation": "Sahi sentence: I drink water."}, {"type": "mcq", "label": "Easy Q6", "prompt": "Agar aapko bolna ho \"Main paani peeta hoon.\", to English mein kya kahoge?", "focusText": "Main paani peeta hoon.", "options": ["I drink water.", "This is my book.", "He is my friend.", "You are good."], "answerIndex": 0, "explanation": "Sahi jawab: I drink water."}, {"type": "listen", "label": "Easy Q7 (Suno)", "prompt": "Suno aur \"Peena\" wala sahi English word chuno", "audioText": "Drink", "focusText": "Peena", "options": ["Thank you", "Milk", "Home", "Drink"], "answerIndex": 3, "explanation": "Peena = Drink"}, {"type": "mcq", "label": "Easy Q8", "prompt": "Roz ki baat: \"Doodh peejiye.\" ko English mein kaise kahenge?", "focusText": "Doodh peejiye.", "options": ["Please help me.", "Thank you for the food.", "The food is good.", "Please drink milk."], "answerIndex": 3, "explanation": "Sahi jawab: Please drink milk."}, {"type": "mcq", "label": "Easy Q9", "prompt": "\"Drink\" ka matlab \"Peena\" hai. Sahi English word pehchano:", "focusText": "Peena", "options": ["Come", "Drink", "Book", "Food"], "answerIndex": 1, "explanation": "Peena = Drink"}, {"type": "mcq", "label": "Easy Q10 (Final)", "prompt": "Last easy sawaal: \"Main paani peeta hoon.\" ka English sentence chuno", "focusText": "Main paani peeta hoon.", "options": ["I drink water.", "The food is good.", "Thank you for the food.", "I am at home."], "answerIndex": 0, "explanation": "Shabaash! Main paani peeta hoon. = I drink water."}]}, {"id": "easy-book", "level": 7, "tier": "intermediate", "emoji": "📘", "word": "Book", "pronounce": "BUK", "pos": "Daily word", "shortMeaning": "Kitaab", "meanings": [{"title": "Kitaab", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "This is my book.", "hi": "Yeh meri kitaab hai."}, {"en": "I read a book.", "hi": "Main kitaab padhta hoon."}, {"en": "This is my book.", "hi": "Yeh meri kitaab hai."}], "questions": [{"type": "mcq", "label": "Easy Q1", "prompt": "\"Kitaab\" ko English mein kya kehte hain?", "focusText": "Kitaab", "options": ["School", "Drink", "Thank you", "Book"], "answerIndex": 3, "explanation": "Kitaab = Book"}, {"type": "mcq", "label": "Easy Q2", "prompt": "\"Yeh meri kitaab hai.\" ko English mein kaise bolein?", "focusText": "Yeh meri kitaab hai.", "options": ["Please help me.", "I want water.", "This is my book.", "Please come here."], "answerIndex": 2, "explanation": "Yeh meri kitaab hai. = This is my book."}, {"type": "mcq", "label": "Easy Q3", "prompt": "Sahi English word chuno: \"Kitaab\" (Shuruat: B...)", "focusText": "Kitaab", "options": ["Book", "Help", "Milk", "Come"], "answerIndex": 0, "explanation": "Kitaab ki English spelling: Book"}, {"type": "mcq", "label": "Easy Q4", "prompt": "\"Main kitaab padhta hoon.\" — iska sahi English sentence kya hai?", "focusText": "Main kitaab padhta hoon.", "options": ["I want water.", "I eat food.", "I am at home.", "I read a book."], "answerIndex": 3, "explanation": "Main kitaab padhta hoon. = I read a book."}, {"type": "mcq", "label": "Easy Q5", "prompt": "Khaali jagah bharo: This is my _____.", "focusText": "Yeh meri kitaab hai.", "options": ["Go", "Milk", "Sleep", "Book"], "answerIndex": 3, "explanation": "Sahi sentence: This is my book."}, {"type": "mcq", "label": "Easy Q6", "prompt": "Agar aapko bolna ho \"Yeh meri kitaab hai.\", to English mein kya kahoge?", "focusText": "Yeh meri kitaab hai.", "options": ["This is my book.", "I go home.", "I eat food.", "Thank you for the food."], "answerIndex": 0, "explanation": "Sahi jawab: This is my book."}, {"type": "listen", "label": "Easy Q7 (Suno)", "prompt": "Suno aur \"Kitaab\" wala sahi English word chuno", "audioText": "Book", "focusText": "Kitaab", "options": ["Milk", "Come", "Book", "Eat"], "answerIndex": 2, "explanation": "Kitaab = Book"}, {"type": "mcq", "label": "Easy Q8", "prompt": "Roz ki baat: \"Main kitaab padhta hoon.\" ko English mein kaise kahenge?", "focusText": "Main kitaab padhta hoon.", "options": ["I drink milk.", "The food is good.", "I read a book.", "Thank you for the food."], "answerIndex": 2, "explanation": "Sahi jawab: I read a book."}, {"type": "mcq", "label": "Easy Q9", "prompt": "\"Book\" ka matlab \"Kitaab\" hai. Sahi English word pehchano:", "focusText": "Kitaab", "options": ["Book", "Water", "Thank you", "Friend"], "answerIndex": 0, "explanation": "Kitaab = Book"}, {"type": "mcq", "label": "Easy Q10 (Final)", "prompt": "Last easy sawaal: \"Yeh meri kitaab hai.\" ka English sentence chuno", "focusText": "Yeh meri kitaab hai.", "options": ["This is my book.", "I drink water.", "I go to school.", "The food is good."], "answerIndex": 0, "explanation": "Shabaash! Yeh meri kitaab hai. = This is my book."}]}, {"id": "easy-school", "level": 8, "tier": "intermediate", "emoji": "🏫", "word": "School", "pronounce": "SKOOL", "pos": "Daily word", "shortMeaning": "Paathshala", "meanings": [{"title": "Paathshala", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "I go to school.", "hi": "Main school jaata hoon."}, {"en": "My school is big.", "hi": "Mera school bada hai."}, {"en": "I go to school.", "hi": "Main school jaata hoon."}], "questions": [{"type": "mcq", "label": "Easy Q1", "prompt": "\"Paathshala\" ko English mein kya kehte hain?", "focusText": "Paathshala", "options": ["Come", "Go", "School", "Sleep"], "answerIndex": 2, "explanation": "Paathshala = School"}, {"type": "mcq", "label": "Easy Q2", "prompt": "\"Main school jaata hoon.\" ko English mein kaise bolein?", "focusText": "Main school jaata hoon.", "options": ["This is my book.", "Please help me.", "I want water.", "I go to school."], "answerIndex": 3, "explanation": "Main school jaata hoon. = I go to school."}, {"type": "mcq", "label": "Easy Q3", "prompt": "Sahi English word chuno: \"Paathshala\" (Shuruat: S...)", "focusText": "Paathshala", "options": ["School", "Book", "Thank you", "Food"], "answerIndex": 0, "explanation": "Paathshala ki English spelling: School"}, {"type": "mcq", "label": "Easy Q4", "prompt": "\"Mera school bada hai.\" — iska sahi English sentence kya hai?", "focusText": "Mera school bada hai.", "options": ["My school is big.", "Please help me.", "This is my book.", "The food is good."], "answerIndex": 0, "explanation": "Mera school bada hai. = My school is big."}, {"type": "mcq", "label": "Easy Q5", "prompt": "Khaali jagah bharo: I go to _____.", "focusText": "Main school jaata hoon.", "options": ["School", "Sleep", "Good", "Come"], "answerIndex": 0, "explanation": "Sahi sentence: I go to school."}, {"type": "mcq", "label": "Easy Q6", "prompt": "Agar aapko bolna ho \"Main school jaata hoon.\", to English mein kya kahoge?", "focusText": "Main school jaata hoon.", "options": ["This is my book.", "Please help me.", "I go to school.", "I am at home."], "answerIndex": 2, "explanation": "Sahi jawab: I go to school."}, {"type": "listen", "label": "Easy Q7 (Suno)", "prompt": "Suno aur \"Paathshala\" wala sahi English word chuno", "audioText": "School", "focusText": "Paathshala", "options": ["Home", "School", "Drink", "Help"], "answerIndex": 1, "explanation": "Paathshala = School"}, {"type": "mcq", "label": "Easy Q8", "prompt": "Roz ki baat: \"Mera school bada hai.\" ko English mein kaise kahenge?", "focusText": "Mera school bada hai.", "options": ["My school is big.", "I am at home.", "You are good.", "I go home."], "answerIndex": 0, "explanation": "Sahi jawab: My school is big."}, {"type": "mcq", "label": "Easy Q9", "prompt": "\"School\" ka matlab \"Paathshala\" hai. Sahi English word pehchano:", "focusText": "Paathshala", "options": ["Sleep", "Help", "School", "Home"], "answerIndex": 2, "explanation": "Paathshala = School"}, {"type": "mcq", "label": "Easy Q10 (Final)", "prompt": "Last easy sawaal: \"Main school jaata hoon.\" ka English sentence chuno", "focusText": "Main school jaata hoon.", "options": ["I go to school.", "I drink water.", "He is my friend.", "This is my book."], "answerIndex": 0, "explanation": "Shabaash! Main school jaata hoon. = I go to school."}]}, {"id": "easy-friend", "level": 9, "tier": "intermediate", "emoji": "🤝", "word": "Friend", "pronounce": "FREND", "pos": "Daily word", "shortMeaning": "Dost", "meanings": [{"title": "Dost", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "He is my friend.", "hi": "Woh mera dost hai."}, {"en": "I call my friend.", "hi": "Main apne dost ko phone karta hoon."}, {"en": "He is my friend.", "hi": "Woh mera dost hai."}], "questions": [{"type": "mcq", "label": "Easy Q1", "prompt": "\"Dost\" ko English mein kya kehte hain?", "focusText": "Dost", "options": ["Drink", "School", "Friend", "Milk"], "answerIndex": 2, "explanation": "Dost = Friend"}, {"type": "mcq", "label": "Easy Q2", "prompt": "\"Woh mera dost hai.\" ko English mein kaise bolein?", "focusText": "Woh mera dost hai.", "options": ["Please come here.", "I drink water.", "I drink milk.", "He is my friend."], "answerIndex": 3, "explanation": "Woh mera dost hai. = He is my friend."}, {"type": "mcq", "label": "Easy Q3", "prompt": "Sahi English word chuno: \"Dost\" (Shuruat: F...)", "focusText": "Dost", "options": ["Food", "Friend", "Come", "Home"], "answerIndex": 1, "explanation": "Dost ki English spelling: Friend"}, {"type": "mcq", "label": "Easy Q4", "prompt": "\"Main apne dost ko phone karta hoon.\" — iska sahi English sentence kya hai?", "focusText": "Main apne dost ko phone karta hoon.", "options": ["I want water.", "Thank you for the food.", "This is my book.", "I call my friend."], "answerIndex": 3, "explanation": "Main apne dost ko phone karta hoon. = I call my friend."}, {"type": "mcq", "label": "Easy Q5", "prompt": "Khaali jagah bharo: He is my _____.", "focusText": "Woh mera dost hai.", "options": ["Good", "Eat", "Water", "Friend"], "answerIndex": 3, "explanation": "Sahi sentence: He is my friend."}, {"type": "mcq", "label": "Easy Q6", "prompt": "Agar aapko bolna ho \"Woh mera dost hai.\", to English mein kya kahoge?", "focusText": "Woh mera dost hai.", "options": ["You are good.", "He is my friend.", "I go home.", "Please come here."], "answerIndex": 1, "explanation": "Sahi jawab: He is my friend."}, {"type": "listen", "label": "Easy Q7 (Suno)", "prompt": "Suno aur \"Dost\" wala sahi English word chuno", "audioText": "Friend", "focusText": "Dost", "options": ["Eat", "Thank you", "Friend", "Home"], "answerIndex": 2, "explanation": "Dost = Friend"}, {"type": "mcq", "label": "Easy Q8", "prompt": "Roz ki baat: \"Main apne dost ko phone karta hoon.\" ko English mein kaise kahenge?", "focusText": "Main apne dost ko phone karta hoon.", "options": ["You are good.", "Please help me.", "I call my friend.", "This is my book."], "answerIndex": 2, "explanation": "Sahi jawab: I call my friend."}, {"type": "mcq", "label": "Easy Q9", "prompt": "\"Friend\" ka matlab \"Dost\" hai. Sahi English word pehchano:", "focusText": "Dost", "options": ["Come", "School", "Go", "Friend"], "answerIndex": 3, "explanation": "Dost = Friend"}, {"type": "mcq", "label": "Easy Q10 (Final)", "prompt": "Last easy sawaal: \"Woh mera dost hai.\" ka English sentence chuno", "focusText": "Woh mera dost hai.", "options": ["I drink milk.", "He is my friend.", "Please help me.", "The food is good."], "answerIndex": 1, "explanation": "Shabaash! Woh mera dost hai. = He is my friend."}]}, {"id": "easy-go", "level": 10, "tier": "intermediate", "emoji": "🚶", "word": "Go", "pronounce": "GOH", "pos": "Daily word", "shortMeaning": "Jaana", "meanings": [{"title": "Jaana", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "I go home.", "hi": "Main ghar jaata hoon."}, {"en": "Let us go.", "hi": "Chalo chalein."}, {"en": "I go home.", "hi": "Main ghar jaata hoon."}], "questions": [{"type": "mcq", "label": "Easy Q1", "prompt": "\"Jaana\" ko English mein kya kehte hain?", "focusText": "Jaana", "options": ["Good", "Drink", "Come", "Go"], "answerIndex": 3, "explanation": "Jaana = Go"}, {"type": "mcq", "label": "Easy Q2", "prompt": "\"Main ghar jaata hoon.\" ko English mein kaise bolein?", "focusText": "Main ghar jaata hoon.", "options": ["Thank you for the food.", "I go home.", "You are good.", "Please come here."], "answerIndex": 1, "explanation": "Main ghar jaata hoon. = I go home."}, {"type": "mcq", "label": "Easy Q3", "prompt": "Sahi English word chuno: \"Jaana\" (Shuruat: G...)", "focusText": "Jaana", "options": ["Help", "Thank you", "Milk", "Go"], "answerIndex": 3, "explanation": "Jaana ki English spelling: Go"}, {"type": "mcq", "label": "Easy Q4", "prompt": "\"Chalo chalein.\" — iska sahi English sentence kya hai?", "focusText": "Chalo chalein.", "options": ["Let us go.", "Thank you for the food.", "I eat food.", "Please help me."], "answerIndex": 0, "explanation": "Chalo chalein. = Let us go."}, {"type": "mcq", "label": "Easy Q5", "prompt": "Khaali jagah bharo: I _____ home.", "focusText": "Main ghar jaata hoon.", "options": ["Eat", "Friend", "Water", "Go"], "answerIndex": 3, "explanation": "Sahi sentence: I go home."}, {"type": "mcq", "label": "Easy Q6", "prompt": "Agar aapko bolna ho \"Main ghar jaata hoon.\", to English mein kya kahoge?", "focusText": "Main ghar jaata hoon.", "options": ["I eat food.", "I go to school.", "This is my book.", "I go home."], "answerIndex": 3, "explanation": "Sahi jawab: I go home."}, {"type": "listen", "label": "Easy Q7 (Suno)", "prompt": "Suno aur \"Jaana\" wala sahi English word chuno", "audioText": "Go", "focusText": "Jaana", "options": ["Eat", "Go", "Book", "Home"], "answerIndex": 1, "explanation": "Jaana = Go"}, {"type": "mcq", "label": "Easy Q8", "prompt": "Roz ki baat: \"Chalo chalein.\" ko English mein kaise kahenge?", "focusText": "Chalo chalein.", "options": ["I drink milk.", "Let us go.", "You are good.", "I sleep at night."], "answerIndex": 1, "explanation": "Sahi jawab: Let us go."}, {"type": "mcq", "label": "Easy Q9", "prompt": "\"Go\" ka matlab \"Jaana\" hai. Sahi English word pehchano:", "focusText": "Jaana", "options": ["Home", "Book", "Friend", "Go"], "answerIndex": 3, "explanation": "Jaana = Go"}, {"type": "mcq", "label": "Easy Q10 (Final)", "prompt": "Last easy sawaal: \"Main ghar jaata hoon.\" ka English sentence chuno", "focusText": "Main ghar jaata hoon.", "options": ["The food is good.", "Thank you for the food.", "I eat food.", "I go home."], "answerIndex": 3, "explanation": "Shabaash! Main ghar jaata hoon. = I go home."}]}, {"id": "easy-come", "level": 11, "tier": "advanced", "emoji": "👋", "word": "Come", "pronounce": "KUM", "pos": "Daily word", "shortMeaning": "Aana", "meanings": [{"title": "Aana", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "Please come here.", "hi": "Yahan aaiye."}, {"en": "Come to my home.", "hi": "Mere ghar aaiye."}, {"en": "Please come here.", "hi": "Yahan aaiye."}], "questions": [{"type": "mcq", "label": "Easy Q1", "prompt": "\"Aana\" ko English mein kya kehte hain?", "focusText": "Aana", "options": ["Come", "Water", "Milk", "Home"], "answerIndex": 0, "explanation": "Aana = Come"}, {"type": "mcq", "label": "Easy Q2", "prompt": "\"Yahan aaiye.\" ko English mein kaise bolein?", "focusText": "Yahan aaiye.", "options": ["Please come here.", "I drink water.", "I want water.", "Please help me."], "answerIndex": 0, "explanation": "Yahan aaiye. = Please come here."}, {"type": "mcq", "label": "Easy Q3", "prompt": "Sahi English word chuno: \"Aana\" (Shuruat: C...)", "focusText": "Aana", "options": ["Sleep", "Thank you", "Go", "Come"], "answerIndex": 3, "explanation": "Aana ki English spelling: Come"}, {"type": "mcq", "label": "Easy Q4", "prompt": "\"Mere ghar aaiye.\" — iska sahi English sentence kya hai?", "focusText": "Mere ghar aaiye.", "options": ["I go to school.", "I drink milk.", "I want water.", "Come to my home."], "answerIndex": 3, "explanation": "Mere ghar aaiye. = Come to my home."}, {"type": "mcq", "label": "Easy Q5", "prompt": "Khaali jagah bharo: Please _____ here.", "focusText": "Yahan aaiye.", "options": ["Come", "Help", "Drink", "Water"], "answerIndex": 0, "explanation": "Sahi sentence: Please come here."}, {"type": "mcq", "label": "Easy Q6", "prompt": "Agar aapko bolna ho \"Yahan aaiye.\", to English mein kya kahoge?", "focusText": "Yahan aaiye.", "options": ["I want water.", "Please come here.", "I am at home.", "I drink milk."], "answerIndex": 1, "explanation": "Sahi jawab: Please come here."}, {"type": "listen", "label": "Easy Q7 (Suno)", "prompt": "Suno aur \"Aana\" wala sahi English word chuno", "audioText": "Come", "focusText": "Aana", "options": ["Help", "Come", "Drink", "Water"], "answerIndex": 1, "explanation": "Aana = Come"}, {"type": "mcq", "label": "Easy Q8", "prompt": "Roz ki baat: \"Mere ghar aaiye.\" ko English mein kaise kahenge?", "focusText": "Mere ghar aaiye.", "options": ["I go home.", "I eat food.", "Come to my home.", "I sleep at night."], "answerIndex": 2, "explanation": "Sahi jawab: Come to my home."}, {"type": "mcq", "label": "Easy Q9", "prompt": "\"Come\" ka matlab \"Aana\" hai. Sahi English word pehchano:", "focusText": "Aana", "options": ["Milk", "Drink", "Help", "Come"], "answerIndex": 3, "explanation": "Aana = Come"}, {"type": "mcq", "label": "Easy Q10 (Final)", "prompt": "Last easy sawaal: \"Yahan aaiye.\" ka English sentence chuno", "focusText": "Yahan aaiye.", "options": ["Please come here.", "I drink water.", "I am at home.", "He is my friend."], "answerIndex": 0, "explanation": "Shabaash! Yahan aaiye. = Please come here."}]}, {"id": "easy-sleep", "level": 12, "tier": "advanced", "emoji": "😴", "word": "Sleep", "pronounce": "SLEEP", "pos": "Daily word", "shortMeaning": "Sona", "meanings": [{"title": "Sona", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "I sleep at night.", "hi": "Main raat ko sota hoon."}, {"en": "Go to sleep.", "hi": "So jaao."}, {"en": "I sleep at night.", "hi": "Main raat ko sota hoon."}], "questions": [{"type": "mcq", "label": "Easy Q1", "prompt": "\"Sona\" ko English mein kya kehte hain?", "focusText": "Sona", "options": ["Come", "Sleep", "Food", "Eat"], "answerIndex": 1, "explanation": "Sona = Sleep"}, {"type": "mcq", "label": "Easy Q2", "prompt": "\"Main raat ko sota hoon.\" ko English mein kaise bolein?", "focusText": "Main raat ko sota hoon.", "options": ["I sleep at night.", "He is my friend.", "Thank you for the food.", "I drink milk."], "answerIndex": 0, "explanation": "Main raat ko sota hoon. = I sleep at night."}, {"type": "mcq", "label": "Easy Q3", "prompt": "Sahi English word chuno: \"Sona\" (Shuruat: S...)", "focusText": "Sona", "options": ["Eat", "Drink", "Sleep", "Friend"], "answerIndex": 2, "explanation": "Sona ki English spelling: Sleep"}, {"type": "mcq", "label": "Easy Q4", "prompt": "\"So jaao.\" — iska sahi English sentence kya hai?", "focusText": "So jaao.", "options": ["You are good.", "Go to sleep.", "I drink milk.", "Please help me."], "answerIndex": 1, "explanation": "So jaao. = Go to sleep."}, {"type": "mcq", "label": "Easy Q5", "prompt": "Khaali jagah bharo: I _____ at night.", "focusText": "Main raat ko sota hoon.", "options": ["Eat", "Water", "Friend", "Sleep"], "answerIndex": 3, "explanation": "Sahi sentence: I sleep at night."}, {"type": "mcq", "label": "Easy Q6", "prompt": "Agar aapko bolna ho \"Main raat ko sota hoon.\", to English mein kya kahoge?", "focusText": "Main raat ko sota hoon.", "options": ["I drink milk.", "I go to school.", "I sleep at night.", "Thank you for the food."], "answerIndex": 2, "explanation": "Sahi jawab: I sleep at night."}, {"type": "listen", "label": "Easy Q7 (Suno)", "prompt": "Suno aur \"Sona\" wala sahi English word chuno", "audioText": "Sleep", "focusText": "Sona", "options": ["Help", "Home", "Food", "Sleep"], "answerIndex": 3, "explanation": "Sona = Sleep"}, {"type": "mcq", "label": "Easy Q8", "prompt": "Roz ki baat: \"So jaao.\" ko English mein kaise kahenge?", "focusText": "So jaao.", "options": ["Go to sleep.", "Please help me.", "He is my friend.", "Please come here."], "answerIndex": 0, "explanation": "Sahi jawab: Go to sleep."}, {"type": "mcq", "label": "Easy Q9", "prompt": "\"Sleep\" ka matlab \"Sona\" hai. Sahi English word pehchano:", "focusText": "Sona", "options": ["Sleep", "Eat", "Water", "Milk"], "answerIndex": 0, "explanation": "Sona = Sleep"}, {"type": "mcq", "label": "Easy Q10 (Final)", "prompt": "Last easy sawaal: \"Main raat ko sota hoon.\" ka English sentence chuno", "focusText": "Main raat ko sota hoon.", "options": ["I am at home.", "I go home.", "I sleep at night.", "This is my book."], "answerIndex": 2, "explanation": "Shabaash! Main raat ko sota hoon. = I sleep at night."}]}, {"id": "easy-good", "level": 13, "tier": "advanced", "emoji": "👍", "word": "Good", "pronounce": "GUD", "pos": "Daily word", "shortMeaning": "Accha", "meanings": [{"title": "Accha", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "You are good.", "hi": "Aap acche hain."}, {"en": "The book is good.", "hi": "Kitaab acchi hai."}, {"en": "You are good.", "hi": "Aap acche hain."}], "questions": [{"type": "mcq", "label": "Easy Q1", "prompt": "\"Accha\" ko English mein kya kehte hain?", "focusText": "Accha", "options": ["School", "Water", "Milk", "Good"], "answerIndex": 3, "explanation": "Accha = Good"}, {"type": "mcq", "label": "Easy Q2", "prompt": "\"Aap acche hain.\" ko English mein kaise bolein?", "focusText": "Aap acche hain.", "options": ["You are good.", "I am at home.", "I sleep at night.", "This is my book."], "answerIndex": 0, "explanation": "Aap acche hain. = You are good."}, {"type": "mcq", "label": "Easy Q3", "prompt": "Sahi English word chuno: \"Accha\" (Shuruat: G...)", "focusText": "Accha", "options": ["Thank you", "Good", "Come", "Sleep"], "answerIndex": 1, "explanation": "Accha ki English spelling: Good"}, {"type": "mcq", "label": "Easy Q4", "prompt": "\"Kitaab acchi hai.\" — iska sahi English sentence kya hai?", "focusText": "Kitaab acchi hai.", "options": ["The book is good.", "I eat food.", "I drink milk.", "I go home."], "answerIndex": 0, "explanation": "Kitaab acchi hai. = The book is good."}, {"type": "mcq", "label": "Easy Q5", "prompt": "Khaali jagah bharo: You are _____.", "focusText": "Aap acche hain.", "options": ["Come", "Book", "Good", "Help"], "answerIndex": 2, "explanation": "Sahi sentence: You are good."}, {"type": "mcq", "label": "Easy Q6", "prompt": "Agar aapko bolna ho \"Aap acche hain.\", to English mein kya kahoge?", "focusText": "Aap acche hain.", "options": ["You are good.", "This is my book.", "He is my friend.", "I am at home."], "answerIndex": 0, "explanation": "Sahi jawab: You are good."}, {"type": "listen", "label": "Easy Q7 (Suno)", "prompt": "Suno aur \"Accha\" wala sahi English word chuno", "audioText": "Good", "focusText": "Accha", "options": ["Home", "Good", "Friend", "Thank you"], "answerIndex": 1, "explanation": "Accha = Good"}, {"type": "mcq", "label": "Easy Q8", "prompt": "Roz ki baat: \"Kitaab acchi hai.\" ko English mein kaise kahenge?", "focusText": "Kitaab acchi hai.", "options": ["I drink milk.", "He is my friend.", "The book is good.", "I go to school."], "answerIndex": 2, "explanation": "Sahi jawab: The book is good."}, {"type": "mcq", "label": "Easy Q9", "prompt": "\"Good\" ka matlab \"Accha\" hai. Sahi English word pehchano:", "focusText": "Accha", "options": ["Sleep", "Go", "Good", "Drink"], "answerIndex": 2, "explanation": "Accha = Good"}, {"type": "mcq", "label": "Easy Q10 (Final)", "prompt": "Last easy sawaal: \"Aap acche hain.\" ka English sentence chuno", "focusText": "Aap acche hain.", "options": ["The food is good.", "This is my book.", "You are good.", "I am at home."], "answerIndex": 2, "explanation": "Shabaash! Aap acche hain. = You are good."}]}, {"id": "easy-help", "level": 14, "tier": "advanced", "emoji": "🆘", "word": "Help", "pronounce": "HELP", "pos": "Daily word", "shortMeaning": "Madad", "meanings": [{"title": "Madad", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "Please help me.", "hi": "Meri madad kijiye."}, {"en": "I help my friend.", "hi": "Main apne dost ki madad karta hoon."}, {"en": "Please help me.", "hi": "Meri madad kijiye."}], "questions": [{"type": "mcq", "label": "Easy Q1", "prompt": "\"Madad\" ko English mein kya kehte hain?", "focusText": "Madad", "options": ["Home", "Help", "Drink", "Friend"], "answerIndex": 1, "explanation": "Madad = Help"}, {"type": "mcq", "label": "Easy Q2", "prompt": "\"Meri madad kijiye.\" ko English mein kaise bolein?", "focusText": "Meri madad kijiye.", "options": ["Thank you for the food.", "The food is good.", "I am at home.", "Please help me."], "answerIndex": 3, "explanation": "Meri madad kijiye. = Please help me."}, {"type": "mcq", "label": "Easy Q3", "prompt": "Sahi English word chuno: \"Madad\" (Shuruat: H...)", "focusText": "Madad", "options": ["Help", "Go", "Come", "Food"], "answerIndex": 0, "explanation": "Madad ki English spelling: Help"}, {"type": "mcq", "label": "Easy Q4", "prompt": "\"Main apne dost ki madad karta hoon.\" — iska sahi English sentence kya hai?", "focusText": "Main apne dost ki madad karta hoon.", "options": ["I help my friend.", "I want water.", "I drink milk.", "I drink water."], "answerIndex": 0, "explanation": "Main apne dost ki madad karta hoon. = I help my friend."}, {"type": "mcq", "label": "Easy Q5", "prompt": "Khaali jagah bharo: Please _____ me.", "focusText": "Meri madad kijiye.", "options": ["Book", "Help", "Food", "Thank you"], "answerIndex": 1, "explanation": "Sahi sentence: Please help me."}, {"type": "mcq", "label": "Easy Q6", "prompt": "Agar aapko bolna ho \"Meri madad kijiye.\", to English mein kya kahoge?", "focusText": "Meri madad kijiye.", "options": ["I drink milk.", "Thank you for the food.", "Please help me.", "I eat food."], "answerIndex": 2, "explanation": "Sahi jawab: Please help me."}, {"type": "listen", "label": "Easy Q7 (Suno)", "prompt": "Suno aur \"Madad\" wala sahi English word chuno", "audioText": "Help", "focusText": "Madad", "options": ["Help", "Go", "Sleep", "Eat"], "answerIndex": 0, "explanation": "Madad = Help"}, {"type": "mcq", "label": "Easy Q8", "prompt": "Roz ki baat: \"Main apne dost ki madad karta hoon.\" ko English mein kaise kahenge?", "focusText": "Main apne dost ki madad karta hoon.", "options": ["I help my friend.", "The food is good.", "I want water.", "You are good."], "answerIndex": 0, "explanation": "Sahi jawab: I help my friend."}, {"type": "mcq", "label": "Easy Q9", "prompt": "\"Help\" ka matlab \"Madad\" hai. Sahi English word pehchano:", "focusText": "Madad", "options": ["Food", "Help", "Come", "Water"], "answerIndex": 1, "explanation": "Madad = Help"}, {"type": "mcq", "label": "Easy Q10 (Final)", "prompt": "Last easy sawaal: \"Meri madad kijiye.\" ka English sentence chuno", "focusText": "Meri madad kijiye.", "options": ["You are good.", "I am at home.", "Please help me.", "This is my book."], "answerIndex": 2, "explanation": "Shabaash! Meri madad kijiye. = Please help me."}]}, {"id": "easy-thank-you", "level": 15, "tier": "advanced", "emoji": "🙏", "word": "Thank you", "pronounce": "THANK yoo", "pos": "Daily word", "shortMeaning": "Dhanyavaad", "meanings": [{"title": "Dhanyavaad", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "Thank you for the food.", "hi": "Khane ke liye dhanyavaad."}, {"en": "Thank you, my friend.", "hi": "Dhanyavaad, mere dost."}, {"en": "Thank you for the food.", "hi": "Khane ke liye dhanyavaad."}], "questions": [{"type": "mcq", "label": "Easy Q1", "prompt": "\"Dhanyavaad\" ko English mein kya kehte hain?", "focusText": "Dhanyavaad", "options": ["School", "Home", "Thank you", "Book"], "answerIndex": 2, "explanation": "Dhanyavaad = Thank you"}, {"type": "mcq", "label": "Easy Q2", "prompt": "\"Khane ke liye dhanyavaad.\" ko English mein kaise bolein?", "focusText": "Khane ke liye dhanyavaad.", "options": ["The food is good.", "You are good.", "Please help me.", "Thank you for the food."], "answerIndex": 3, "explanation": "Khane ke liye dhanyavaad. = Thank you for the food."}, {"type": "mcq", "label": "Easy Q3", "prompt": "Sahi English word chuno: \"Dhanyavaad\" (Shuruat: T...)", "focusText": "Dhanyavaad", "options": ["Eat", "Help", "School", "Thank you"], "answerIndex": 3, "explanation": "Dhanyavaad ki English spelling: Thank you"}, {"type": "mcq", "label": "Easy Q4", "prompt": "\"Dhanyavaad, mere dost.\" — iska sahi English sentence kya hai?", "focusText": "Dhanyavaad, mere dost.", "options": ["I want water.", "This is my book.", "Thank you, my friend.", "Please come here."], "answerIndex": 2, "explanation": "Dhanyavaad, mere dost. = Thank you, my friend."}, {"type": "mcq", "label": "Easy Q5", "prompt": "Khaali jagah bharo: _____ for the food.", "focusText": "Khane ke liye dhanyavaad.", "options": ["Thank you", "Go", "Milk", "Help"], "answerIndex": 0, "explanation": "Sahi sentence: Thank you for the food."}, {"type": "mcq", "label": "Easy Q6", "prompt": "Agar aapko bolna ho \"Khane ke liye dhanyavaad.\", to English mein kya kahoge?", "focusText": "Khane ke liye dhanyavaad.", "options": ["Thank you for the food.", "I eat food.", "I drink milk.", "I drink water."], "answerIndex": 0, "explanation": "Sahi jawab: Thank you for the food."}, {"type": "listen", "label": "Easy Q7 (Suno)", "prompt": "Suno aur \"Dhanyavaad\" wala sahi English word chuno", "audioText": "Thank you", "focusText": "Dhanyavaad", "options": ["Thank you", "Home", "Book", "Milk"], "answerIndex": 0, "explanation": "Dhanyavaad = Thank you"}, {"type": "mcq", "label": "Easy Q8", "prompt": "Roz ki baat: \"Dhanyavaad, mere dost.\" ko English mein kaise kahenge?", "focusText": "Dhanyavaad, mere dost.", "options": ["Thank you, my friend.", "I want water.", "Please help me.", "I am at home."], "answerIndex": 0, "explanation": "Sahi jawab: Thank you, my friend."}, {"type": "mcq", "label": "Easy Q9", "prompt": "\"Thank you\" ka matlab \"Dhanyavaad\" hai. Sahi English word pehchano:", "focusText": "Dhanyavaad", "options": ["Help", "Book", "Go", "Thank you"], "answerIndex": 3, "explanation": "Dhanyavaad = Thank you"}, {"type": "mcq", "label": "Easy Q10 (Final)", "prompt": "Last easy sawaal: \"Khane ke liye dhanyavaad.\" ka English sentence chuno", "focusText": "Khane ke liye dhanyavaad.", "options": ["I eat food.", "This is my book.", "Please come here.", "Thank you for the food."], "answerIndex": 3, "explanation": "Shabaash! Khane ke liye dhanyavaad. = Thank you for the food."}]}];
+</script>
+  <script>
+/* Speech (TTS + STT), Matcher & SFX Engine */
+(function (global) {
+  'use strict';
+  const SpeechRecognitionAPI = global.SpeechRecognition || global.webkitSpeechRecognition || null;
+  const synth = 'speechSynthesis' in global ? global.speechSynthesis : null;
+  let cachedVoices = [], selectedVoiceURI = '', defaultRate = 1.0, activeRecognition = null, audioCtx = null, sfxEnabled = true;
+
+  function loadVoices() {
+    if (!synth) return [];
+    const list = synth.getVoices() || [];
+    const en = list.filter((v) => /^en([-_]|$)/i.test(v.lang));
+    cachedVoices = en.length ? en : list;
+    return cachedVoices;
+  }
+  function pickBestVoice() {
+    const v = cachedVoices.length ? cachedVoices : loadVoices();
+    if (!v.length) return null;
+    if (selectedVoiceURI) { const e = v.find((x) => x.voiceURI === selectedVoiceURI); if (e) return e; }
+    return v.find((x) => /en[-_]IN/i.test(x.lang)) || v.find((x) => /en[-_]US/i.test(x.lang)) || v[0];
+  }
+  function stopSpeaking() { if (synth) try { synth.cancel(); } catch (_) {} }
+  function speak(text, opts = {}) {
+    const clean = String(text || '').trim();
+    if (!clean || !synth) { if (opts.onError) opts.onError('Is browser mein speaker support nahi hai.'); return Promise.resolve(false); }
+    stopSpeaking();
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        try {
+          const u = new SpeechSynthesisUtterance(clean);
+          const v = pickBestVoice();
+          if (v) { u.voice = v; u.lang = v.lang || 'en-IN'; } else { u.lang = 'en-IN'; }
+          u.rate = Math.max(0.5, Math.min(1.4, typeof opts.rate === 'number' ? opts.rate : defaultRate));
+          u.onend = () => resolve(true);
+          u.onerror = () => resolve(false);
+          synth.speak(u);
+        } catch (_) { resolve(false); }
+      }, 50);
+    });
+  }
+  function getMicEnvironmentInfo() {
+    return { isSecure: global.isSecureContext || location.protocol === 'https:' || location.hostname === 'localhost', hasRecognition: Boolean(SpeechRecognitionAPI) };
+  }
+  function stopListening() { if (activeRecognition) { try { activeRecognition.stop(); } catch (_) {} activeRecognition = null; } }
+  async function startListening(cb = {}) {
+    stopSpeaking(); stopListening();
+    if (!SpeechRecognitionAPI) { if (cb.onError) cb.onError('unsupported', 'Is browser mein mic support nahi hai. Chrome use karo.'); return false; }
+    try {
+      const rec = new SpeechRecognitionAPI();
+      activeRecognition = rec; rec.lang = 'en-IN'; rec.interimResults = true; rec.maxAlternatives = 3;
+      let finalT = '', interimT = '', alts = [];
+      rec.onresult = (e) => {
+        let f = '', iT = '';
+        for (let i = 0; i < e.results.length; i++) {
+          const r = e.results[i];
+          if (r.isFinal) { f += r[0].transcript + ' '; for (let a = 0; a < r.length; a++) alts.push(r[a].transcript.trim()); }
+          else iT += r[0].transcript + ' ';
+        }
+        if (f.trim()) finalT = f.trim();
+        interimT = iT.trim();
+        if (cb.onInterim) cb.onInterim((finalT + ' ' + interimT).trim());
+      };
+      rec.onerror = (e) => { activeRecognition = null; if (cb.onError) cb.onError(e.error, 'Aawaz sunai nahi di ya permission block hai.'); };
+      rec.onend = () => {
+        activeRecognition = null;
+        const best = (finalT || interimT).trim();
+        if (!best) { if (cb.onError) cb.onError('no-speech', 'Aawaz sunai nahi di. Dobara bolo.'); return; }
+        if (cb.onResult) cb.onResult(best, alts.length ? alts : [best]);
+      };
+      rec.start(); return true;
+    } catch (_) { if (cb.onError) cb.onError('err', 'Mic start nahi hua.'); return false; }
+  }
+  const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+  function evalText(cands, target, single) {
+    const arr = Array.isArray(cands) ? cands : [cands];
+    const t = norm(target);
+    let best = 0;
+    for (const c of arr) {
+      const s = norm(c);
+      if (!s.length) continue;
+      if (single) { if (s.includes(t[0])) best = 100; }
+      else {
+        let hit = 0;
+        t.forEach((w) => { if (s.includes(w)) hit++; });
+        best = Math.max(best, Math.round((hit / Math.max(1, t.length)) * 100));
+      }
+    }
+    return { passed: best >= 75, score: best };
+  }
+  function playSfx(kind) {
+    if (!sfxEnabled) return;
+    const AC = global.AudioContext || global.webkitAudioContext; if (!AC) return;
+    if (!audioCtx) audioCtx = new AC();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = 'triangle'; o.frequency.value = kind === 'correct' ? 660 : kind === 'complete' ? 880 : 220;
+    g.gain.value = 0.09; o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + 0.16);
+  }
+  global.SeekhoSpeech = { getVoices: loadVoices, setVoiceURI: (u) => { selectedVoiceURI = u || ''; }, setDefaultRate: (r) => { defaultRate = +r || 1; }, setSfxEnabled: (v) => { sfxEnabled = !!v; }, speak, stopSpeaking, getMicEnvironmentInfo, startListening, stopListening, evaluateSpokenText: evalText, playSfx };
+})(window);
+</script>
+  <script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const $$ = (s) => document.querySelectorAll(s);
+  const W = window.SEEKHO_WORDS, S = window.SeekhoSpeech, KEY = 'seekho-v1';
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  const fresh = () => ({
+    xp: 0, streak: 0, day: '', right: 0, total: 0,
+    done: {}, spoke: {}, prog: {},
+    mastery: {},      // Word Mastery System: { [id]: { ok, bad, stage, nextReview } }
+    mistakes: [],     // Mistake Notebook: [{ wordId, label, answer, time }]
+    lastActivity: null, // Continue Learning System: { type, level, label }
+    dark: true, auto: true, sfx: true, slow: false
+  });
+
+  let st = fresh();
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+    Object.assign(st, saved);
+    if (!st.mastery) st.mastery = {};
+    if (!Array.isArray(st.mistakes)) st.mistakes = [];
+  } catch (_) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (_) {} };
+
+  let level = 0, qi = 0, score = 0, answered = false, tier = 'all', dTier = 'all', timer;
+  let round = 0, fails = 0, mode = 'quiz'; // mode: 'quiz' | 'speak' | 'revision' | 'wordorder'
+  let revisionQueue = [];
+  let woIdx = 0, woPicked = [], woPool = [];
+  let convoIdx = 0, convoStep = 0;
+
+  const CONVERSATIONS = [{"name": "Ghar par", "turns": [{"bot": "Do you want water?", "hi": "Kya aapko paani chahiye?", "user": "Yes, I want water.", "tip": "Dheere aur saaf bolo."}, {"bot": "Is the food good?", "hi": "Kya khana accha hai?", "user": "The food is good.", "tip": "Dheere aur saaf bolo."}]}, {"name": "School mein", "turns": [{"bot": "Where do you go?", "hi": "Aap kahan jaate ho?", "user": "I go to school.", "tip": "Dheere aur saaf bolo."}, {"bot": "Is he your friend?", "hi": "Kya woh aapka dost hai?", "user": "He is my friend.", "tip": "Dheere aur saaf bolo."}]}, {"name": "Madad maango", "turns": [{"bot": "How can I help?", "hi": "Main kaise madad karoon?", "user": "Please help me.", "tip": "Dheere aur saaf bolo."}, {"bot": "Here is your book.", "hi": "Yeh rahi aapki kitaab.", "user": "Thank you, my friend.", "tip": "Dheere aur saaf bolo."}]}];
+
+  const SENTENCE_ORDERS = [{"hi": "Mujhe paani chahiye.", "en": "I want water"}, {"hi": "Yeh mera ghar hai.", "en": "This is my home"}, {"hi": "Main doodh peeta hoon.", "en": "I drink milk"}, {"hi": "Woh mera dost hai.", "en": "He is my friend"}, {"hi": "Meri madad kijiye.", "en": "Please help me"}];
+
+  function toast(m) { const t = $('toast'); t.textContent = m; t.hidden = false; setTimeout(() => (t.hidden = true), 3400); }
+  const say = (text, button) => S.speak(text, { button, onError: toast });
+
+  function show(name) {
+    clearTimeout(timer); S.stopSpeaking(); S.stopListening();
+    $$('.view').forEach((v) => v.classList.toggle('active', v.id === 'view' + name));
+    $$('.nav-item').forEach((n) => n.classList.toggle('active', n.dataset.nav === (name === 'Home' ? 'home' : name.toLowerCase())));
+    $('bottomNav').hidden = name === 'Quiz';
+    $('feedbackPanel').hidden = true;
+    window.scrollTo(0, 0);
+  }
+
+  function prefs() {
+    document.documentElement.dataset.theme = st.dark ? 'dark' : 'light';
+    S.setDefaultRate(st.slow ? 0.65 : 1); S.setSfxEnabled(st.sfx);
+    $('globalSpeedLabel').textContent = st.slow ? '0.65x' : '1.0x';
+    $('setSpeedSlowBtn').classList.toggle('active', st.slow);
+    $('setSpeedNormalBtn').classList.toggle('active', !st.slow);
+    [['toggleDarkBtn', st.dark], ['toggleAutoNextBtn', st.auto], ['toggleSfxBtn', st.sfx]].forEach(([id, on]) => {
+      $(id).classList.toggle('active', on); $(id).setAttribute('aria-checked', on);
+    });
+    save();
+  }
+
+  /* Word Mastery System helpers */
+  function recordWordResult(wordId, ok, label, rightAns) {
+    if (!st.mastery[wordId]) st.mastery[wordId] = { ok: 0, bad: 0, stage: 0, nextReview: 0 };
+    const m = st.mastery[wordId];
+    const now = Date.now();
+    if (ok) {
+      m.ok++;
+      m.stage = Math.min(3, m.stage + 1);
+      // Simple spaced revision interval: 1 day, 3 days, 7 days
+      const days = m.stage === 1 ? 1 : m.stage === 2 ? 3 : 7;
+      m.nextReview = now + days * 864e5;
+      // Remove resolved mistake if user answered right
+      st.mistakes = st.mistakes.filter((x) => !(x.wordId === wordId && x.answer === rightAns));
+    } else {
+      m.bad++;
+      m.stage = Math.max(0, m.stage - 1);
+      m.nextReview = now; // Due immediately for Smart Revision
+      if (rightAns && !st.mistakes.some((x) => x.wordId === wordId && x.answer === rightAns)) {
+        st.mistakes.unshift({ wordId, label: label || 'Practice', answer: rightAns, time: now });
+        st.mistakes = st.mistakes.slice(0, 40);
+      }
+    }
+    save();
+  }
+
+  function getMasteryInfo(wordId) {
+    const m = st.mastery[wordId];
+    if (!m || (m.ok === 0 && m.bad === 0)) return { cls: 'm-new', text: 'New' };
+    if (m.bad > m.ok || m.stage === 0) return { cls: 'm-weak', text: 'Needs Practice' };
+    if (m.stage >= 3 || (m.ok >= 3 && m.ok > m.bad)) return { cls: 'm-master', text: 'Mastered' };
+    return { cls: 'm-learning', text: 'Learning' };
+  }
+
+  function getDueRevisionWords() {
+    const now = Date.now();
+    return W.filter((w) => {
+      const m = st.mastery[w.id];
+      return m && (m.bad > 0 || (m.nextReview && m.nextReview <= now));
+    });
+  }
+
+  const cleared = (w) => !!(st.spoke[w.id] || st.done[w.id]);
+  const unlocked = (i) => i === 0 || cleared(W[i]) || cleared(W[i - 1]);
+  const nextIndex = () => { const i = W.findIndex((w) => !cleared(w)); return i < 0 ? 0 : i; };
+
+  function setContinue(type, lvlIdx, label) {
+    st.lastActivity = { type, level: lvlIdx, label };
+    save();
+  }
+
+  function home() {
+    const n = W.filter(cleared).length, pct = Math.round((n / W.length) * 100);
+    $('headerXP').textContent = st.xp; $('headerStreak').textContent = st.streak;
+    $('overallProgressLabel').textContent = n + ' / ' + W.length + ' Levels Completed';
+    $('overallPercentLabel').textContent = pct + '%';
+    $('overallProgressFill').style.width = pct + '%';
+    $('statWordsDone').textContent = n + '/' + W.length;
+    $('statCorrect').textContent = st.right;
+    $('statAccuracy').textContent = (st.total ? Math.round((st.right / st.total) * 100) : 0) + '%';
+
+    const due = getDueRevisionWords().length;
+    $('revisionBadge').textContent = due ? due + ' due' : 'All clear';
+    $('mistakesBadge').textContent = st.mistakes.length;
+
+    const c = nextIndex();
+    if (st.lastActivity && st.lastActivity.label) {
+      $('continueBtnText').textContent = 'Continue: ' + st.lastActivity.label;
+    } else {
+      $('continueBtnText').textContent = 'Start Level ' + W[c].level + ': ' + W[c].word;
+    }
+
+    $('levelsGrid').innerHTML = W.map((w, i) => {
+      if (tier !== 'all' && w.tier !== tier) return '';
+      const mi = getMasteryInfo(w.id);
+      return `<button type="button" class="level-card ${cleared(w) ? 'completed' : i === c ? 'current' : ''}" data-i="${i}" ${unlocked(i) ? '' : 'disabled style="opacity:.45"'}>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="level-emoji">${unlocked(i) ? w.emoji : '🔒'}</span>
+          <span class="mastery-chip ${mi.cls}">${mi.text}</span>
+        </div>
+        <span class="level-word">${w.level}. ${esc(w.word)}</span>
+        <span class="level-meaning">${esc(w.shortMeaning)}</span>
+        ${st.done[w.id] ? '<span class="level-stars">' + '⭐'.repeat(st.done[w.id]) + '</span>' : ''}
+      </button>`;
+    }).join('');
+    show('Home');
+  }
+
+  const guide = (w) => `<div class="study-hero"><div class="study-emoji">${w.emoji}</div><h2 class="study-word">${esc(w.word)}</h2>
+    <p class="study-pronounce">${esc(w.pronounce)}</p>
+    <div class="btn-group-inline">
+      <button type="button" class="btn btn-secondary" data-say="${esc(w.word)}">🔊 Normal</button>
+      <button type="button" class="btn btn-secondary" data-slow="${esc(w.word)}">🐢 Slow</button>
+    </div></div>
+    <p><b>Matlab:</b> ${esc(w.shortMeaning)}</p>` +
+    w.examples.map((e) => `<div class="dict-example"><button type="button" class="btn btn-ghost btn-sm" data-say="${esc(e.en)}">🔊</button> <b>${esc(e.en)}</b><br>${esc(e.hi)}</div>`).join('');
+
+  function study(i) {
+    level = i;
+    setContinue('study', i, 'Level ' + W[i].level + ': ' + W[i].word);
+    $('studyLevelBadge').textContent = 'Level ' + W[i].level + ' • ' + W[i].tier;
+    $('studyCardBody').innerHTML = guide(W[i]);
+    show('Study');
+  }
+
+  function rounds(i) {
+    const w = W[i], ex = w.examples, old = i ? W[i - 1].examples[0] : ex[2] || ex[0];
+    return [
+      { t: 'Suno aur dohrao', say: w.word, show: w.word, target: w.word },
+      { t: 'Bina sune khud bolo', show: w.word, target: w.word },
+      { t: 'Yeh sentence bolo', say: ex[0].en, show: ex[0].en, note: ex[0].hi, target: ex[0].en },
+      { t: 'English mein bolo', show: ex[1].hi, hint: ex[1].en, target: ex[1].en },
+      { t: i ? 'Purana word yaad karo, bina hint bolo' : 'Bina hint English mein bolo', show: old.hi, target: old.en }
+    ];
+  }
+
+  function practice() {
+    mode = 'speak';
+    round = st.prog[W[level].id] || 0; fails = 0;
+    setContinue('speak', level, 'Speaking L' + W[level].level + ': ' + W[level].word);
+    show('Quiz'); practiceRound();
+  }
+
+  function practiceRound() {
+    S.stopSpeaking(); S.stopListening();
+    const w = W[level], r = rounds(level)[round];
+    fails = 0; $('quizHintBtn').hidden = true;
+    $('quizLevelLabel').textContent = 'Level ' + w.level + ' • ' + w.word;
+    $('quizRoundLabel').textContent = 'Speaking ' + (round + 1) + '/5';
+    $('quizProgressFill').style.width = ((round) / 5) * 100 + '%';
+    $('questionStage').innerHTML = `<span class="q-type-badge type-speak">Speaking Round ${round + 1}/5</span>
+      <h2 class="q-prompt-text">${r.t}</h2>
+      <div class="q-focus-card"><div class="q-focus-main">${esc(r.show)}</div><div class="q-focus-sub">${esc(r.note || '')}</div></div>
+      ${r.say ? `<div class="btn-group-inline"><button type="button" class="btn btn-secondary" data-say="${esc(r.say)}">🔊 Normal</button><button type="button" class="btn btn-secondary" data-slow="${esc(r.say)}">🐢 Slow</button></div>` : ''}
+      ${r.hint ? `<button type="button" class="btn btn-ghost" id="showHint">💡 Hint dekho</button>` : ''}
+      <button type="button" class="btn btn-mic btn-lg btn-block" id="roundMic">🎤 Mic dabao aur bolo</button>
+      <p id="heard" aria-live="polite"></p><div id="roundNext"></div>`;
+  }
+
+  function roundMic() {
+    const r = rounds(level)[round], out = $('heard');
+    out.textContent = 'Sun raha hoon...';
+    S.startListening({
+      onInterim: (t) => (out.textContent = t),
+      onError: (c, m) => (out.textContent = m + ' Dobara try karo.'),
+      onResult: (t, alts) => {
+        const ok = S.evaluateSpokenText(alts, r.target, !r.target.includes(' ')).passed;
+        S.playSfx(ok ? 'correct' : 'wrong');
+        recordWordResult(W[level].id, ok, 'Speaking Round', r.target);
+        if (!ok) {
+          fails++;
+          out.textContent = 'Aapne bola: "' + t + '". Dobara bolo.' + (fails >= 3 ? ' Sahi: ' + r.target : '');
+          return;
+        }
+        out.textContent = 'Aapne bola: "' + t + '". Shabaash, bilkul sahi!';
+        st.prog[W[level].id] = round + 1; st.xp += 10;
+        if (round === 4) { st.spoke[W[level].id] = true; st.prog[W[level].id] = 0; }
+        save();
+        $('quizProgressFill').style.width = ((round + 1) / 5) * 100 + '%';
+        $('roundNext').innerHTML = `<button type="button" class="btn btn-primary btn-block" id="roundGo">${round === 4 ? 'Level poora! Aage badho' : 'Agla round'}</button>`;
+      }
+    });
+  }
+
+  function startQuiz() {
+    mode = 'quiz'; qi = 0; score = 0;
+    setContinue('quiz', level, 'Quiz L' + W[level].level + ': ' + W[level].word);
+    $('quizHintBtn').hidden = false; show('Quiz'); question();
+  }
+
+  function question() {
+    clearTimeout(timer); S.stopSpeaking(); S.stopListening();
+    const w = W[level], q = w.questions[qi], n = w.questions.length, stage = $('questionStage');
+    answered = false; $('feedbackPanel').hidden = true;
+    $('quizLevelLabel').textContent = 'Level ' + w.level + ' • ' + w.word;
+    $('quizRoundLabel').textContent = 'Q ' + (qi + 1) + ' / ' + n;
+    $('quizProgressFill').style.width = ((qi + 1) / n) * 100 + '%';
+    let h = `<span class="q-type-badge type-${q.type}">${esc(q.label)}</span><h2 class="q-prompt-text">${esc(q.prompt)}</h2>`;
+    if (q.focusText) h += `<div class="q-focus-card"><div class="q-focus-main">${esc(q.focusText)}</div><div class="q-focus-sub">${esc(q.focusSub || '')}</div></div>`;
+    if (q.type === 'listen' || q.type === 'speak') h += `<button type="button" class="btn btn-secondary btn-block" data-say="${esc(q.audioText)}">🔊 English word suno</button>`;
+    if (q.options) {
+      h += '<div class="options-grid">' + q.options.map((o, i) => `<button type="button" class="option-btn" data-opt="${i}">${esc(o)}</button>`).join('') + '</div>';
+    } else if (q.type === 'speak') {
+      h += `<div class="q-focus-card"><div class="q-focus-main">${esc(q.targetText)}</div></div>
+        <button type="button" class="btn btn-mic btn-lg btn-block" id="micBtn">🎤 Mic dabao aur bolo</button><p id="heard"></p>
+        <input id="typed" class="select-input" placeholder="Ya yahan type karo" autocomplete="off">
+        <button type="button" class="btn btn-primary btn-block" id="checkBtn">Check karo</button>`;
+    } else {
+      const a = q.targetWord.split('').sort(() => Math.random() - 0.5);
+      h += '<div class="q-focus-card"><div class="q-focus-main" id="built">&nbsp;</div></div><div>' +
+        a.map((c) => `<button type="button" class="btn btn-secondary" data-ch="${esc(c)}">${esc(c)}</button> `).join('') +
+        '</div><button type="button" class="btn btn-ghost btn-block" id="clearBtn">Mitao</button>';
+    }
+    stage.innerHTML = h;
+  }
+
+  function finishQ(ok) {
+    if (answered) return;
+    answered = true; S.stopListening();
+    const w = W[level], q = w.questions[qi];
+    const right = q.options ? q.options[q.answerIndex] : q.targetText || q.targetWord;
+    recordWordResult(w.id, ok, q.label, right);
+    st.total++; if (ok) { st.right++; score++; st.xp += 10; }
+    save(); S.playSfx(ok ? 'correct' : 'wrong');
+    const p = $('feedbackPanel'); p.hidden = false; p.classList.toggle('is-wrong', !ok);
+    $('feedbackIcon').textContent = ok ? '✅' : '❌';
+    $('feedbackTitle').textContent = ok ? 'Shabaash!' : 'Mistake Notebook mein save hua!';
+    $('feedbackDesc').textContent = q.explanation || '';
+    $('feedbackExtra').textContent = ok ? '' : 'Sahi jawab: ' + right;
+    $('feedbackActions').innerHTML = '<button type="button" class="btn btn-primary btn-block" id="nextQ">Aage badho</button>';
+    $('nextQ').onclick = next;
+    if (ok && st.auto) timer = setTimeout(next, 2200);
+  }
+
+  function next() {
+    clearTimeout(timer);
+    if (++qi < W[level].questions.length) return question();
+    const w = W[level], n = w.questions.length, pct = Math.round((score / n) * 100);
+    const stars = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 50 ? 1 : 0;
+    if (stars) st.done[w.id] = Math.max(stars, st.done[w.id] || 0);
+    const today = new Date().toDateString(), y = new Date(Date.now() - 864e5).toDateString();
+    if (st.day !== today) { st.streak = st.day === y ? st.streak + 1 : 1; st.day = today; }
+    save(); S.playSfx('complete');
+    $('completeTitle').textContent = '10 Easy Questions Poore!';
+    $('completeSub').textContent = 'Ab ' + w.word + ' ki bolne ki practice (5 Rounds) shuru karo!';
+    $('completeStars').textContent = '⭐'.repeat(stars);
+    $('completeScore').textContent = score + '/' + n;
+    $('completeXP').textContent = '+' + score * 10;
+    $('completeAccuracy').textContent = pct + '%';
+    $('nextLevelBtn').textContent = '🎤 5 Rounds Bolne ki Practice Shuru Karo →';
+    show('Complete');
+  }
+
+  /* NEW: Smart Revision System */
+  function openRevision() {
+    const due = getDueRevisionWords();
+    revisionQueue = due.length ? due.slice(0, 5) : W.slice(0, 5);
+    mode = 'revision'; qi = 0; score = 0;
+    $('quizHintBtn').hidden = true;
+    show('Quiz');
+    renderRevisionQ();
+  }
+
+  function renderRevisionQ() {
+    const w = revisionQueue[qi];
+    if (!w) return home();
+    $('quizLevelLabel').textContent = 'Smart Revision';
+    $('quizRoundLabel').textContent = (qi + 1) + ' / ' + revisionQueue.length;
+    $('quizProgressFill').style.width = ((qi + 1) / revisionQueue.length) * 100 + '%';
+    const others = W.filter((x) => x.id !== w.id).sort(() => Math.random() - 0.5).slice(0, 3);
+    const opts = [w, ...others].sort(() => Math.random() - 0.5);
+    $('questionStage').innerHTML = `<span class="q-type-badge type-listen">Smart Revision</span>
+      <h2 class="q-prompt-text">Is word ka sahi Hinglish meaning kya hai?</h2>
+      <div class="q-focus-card"><div class="q-focus-main">${esc(w.word)}</div>
+      <button type="button" class="btn btn-secondary btn-sm" data-say="${esc(w.word)}">🔊 Suno</button></div>
+      <div class="options-grid">${opts.map((o) => `<button type="button" class="option-btn" data-rev="${o.id === w.id ? '1' : '0'}" data-wid="${w.id}" data-ans="${esc(w.shortMeaning)}">${esc(o.shortMeaning)}</button>`).join('')}</div>`;
+  }
+
+  /* NEW: Sentence Word Order Builder */
+  function openWordOrder() {
+    mode = 'wordorder'; woIdx = 0; score = 0;
+    $('quizHintBtn').hidden = true;
+    show('Quiz');
+    renderWordOrder();
+  }
+
+  function renderWordOrder() {
+    const item = SENTENCE_ORDERS[woIdx];
+    woPicked = [];
+    woPool = item.en.split(' ').map((txt, i) => ({ txt, id: i, used: false })).sort(() => Math.random() - 0.5);
+    $('quizLevelLabel').textContent = 'Sentence Builder';
+    $('quizRoundLabel').textContent = (woIdx + 1) + ' / ' + SENTENCE_ORDERS.length;
+    $('quizProgressFill').style.width = ((woIdx + 1) / SENTENCE_ORDERS.length) * 100 + '%';
+    updateWordOrderUI();
+  }
+
+  function updateWordOrderUI() {
+    const item = SENTENCE_ORDERS[woIdx];
+    $('questionStage').innerHTML = `<span class="q-type-badge type-sentence">Word Order Game</span>
+      <h2 class="q-prompt-text">English words ko sahi order mein lagao:</h2>
+      <div class="q-focus-card"><div class="q-focus-main">${esc(item.hi)}</div>
+      <button type="button" class="btn btn-secondary btn-sm" data-say="${esc(item.en)}">🔊 Hint suno</button></div>
+      <div class="word-order-slots" id="woSlots">
+        ${woPicked.length ? woPicked.map((p, idx) => `<button type="button" class="wo-chip in-slot" data-worem="${idx}">${esc(p.txt)}</button>`).join('') : '<span style="color:var(--text-muted);font-size:.9rem;">Neeche se words tap karke sentence banao...</span>'}
+      </div>
+      <div class="word-order-bank">
+        ${woPool.map((p) => `<button type="button" class="wo-chip" data-woadd="${p.id}" ${p.used ? 'disabled style="opacity:.25"' : ''}>${esc(p.txt)}</button>`).join('')}
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-ghost" id="woClearBtn">Mitao</button>
+        <button type="button" class="btn btn-primary" id="woCheckBtn">Check Sentence</button>
+      </div>`;
+  }
+
+  /* NEW: Mistake Notebook */
+  function renderMistakes() {
+    const el = $('mistakesList');
+    if (!st.mistakes.length) {
+      el.innerHTML = `<div class="dict-item"><p style="margin:0;text-align:center;">🎉 Badhiya! Abhi koi mistake saved nahi hai.</p></div>`;
+      return;
+    }
+    el.innerHTML = st.mistakes.map((m) => {
+      const w = W.find((x) => x.id === m.wordId) || { word: m.wordId, emoji: '📝' };
+      return `<div class="dict-item">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <b>${w.emoji} ${esc(w.word)}</b>
+          <span class="badge-count">${esc(m.label)}</span>
+        </div>
+        <div class="dict-example">Sahi jawab: <b>${esc(m.answer)}</b> <button type="button" class="btn btn-ghost btn-sm" data-say="${esc(m.answer)}">🔊</button></div>
+      </div>`;
+    }).join('');
+  }
+
+  /* NEW: English Conversation Mode */
+  function renderConvo() {
+    const sc = CONVERSATIONS[convoIdx];
+    const turn = sc.turns[convoStep];
+    $('convoProgressBadge').textContent = (convoStep + 1) + ' / ' + sc.turns.length;
+    $('convoStage').innerHTML = `<div class="chat-box">
+        <div class="chat-bubble chat-bot">
+          <div class="chat-meta">Friend / Boss</div>
+          <b>${esc(turn.bot)}</b><br><span style="color:var(--text-muted);font-size:.86rem;">${esc(turn.hi)}</span><br>
+          <button type="button" class="btn btn-secondary btn-sm" style="margin-top:6px;" data-say="${esc(turn.bot)}">🔊 Suno</button>
+        </div>
+        <div class="chat-bubble chat-user">
+          <div class="chat-meta">Aapka Jawab (Bolo)</div>
+          <b>"${esc(turn.user)}"</b><br><span style="color:var(--text-muted);font-size:.82rem;">Tip: ${esc(turn.tip)}</span><br>
+          <button type="button" class="btn btn-ghost btn-sm" style="margin-top:6px;" data-say="${esc(turn.user)}">🔊 Jawab suno</button>
+        </div>
+      </div>
+      <button type="button" class="btn btn-mic btn-lg btn-block" id="convoMicBtn">🎤 Mic dabao aur apni line bolo</button>
+      <p id="convoHeard" aria-live="polite" style="margin:0;font-weight:700;"></p>
+      <div id="convoNextWrap"></div>`;
+  }
+
+  function dictionary() {
+    const f = $('dictSearchInput').value.trim().toLowerCase();
+    $('dictList').innerHTML = W.filter((w) => (dTier === 'all' || w.tier === dTier) && (w.word + ' ' + w.shortMeaning).toLowerCase().includes(f))
+      .map((w) => `<div class="dict-item"><div style="display:flex;justify-content:space-between;align-items:center;">
+        <b>${w.emoji} ${esc(w.word)}</b>
+        <span class="mastery-chip ${getMasteryInfo(w.id).cls}">${getMasteryInfo(w.id).text}</span>
+      </div>${guide(w)}</div>`).join('');
+  }
+
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const d = b.dataset, id = b.id;
+
+    if (d.say) say(d.say, b);
+    else if (d.slow) S.speak(d.slow, { rate: 0.65, button: b, onError: toast });
+    else if (id === 'roundMic') roundMic();
+    else if (id === 'showHint') b.textContent = rounds(level)[round].hint;
+    else if (id === 'roundGo') { if (++round < 5) practiceRound(); else if (level + 1 < W.length) study(level + 1); else home(); }
+    else if (d.i) { if (unlocked(+d.i)) study(+d.i); }
+    else if (d.nav === 'home') home();
+    else if (d.nav === 'dictionary') { dictionary(); show('Dictionary'); }
+    else if (d.nav === 'settings') show('Settings');
+    else if (id === 'openRevisionBtn') openRevision();
+    else if (id === 'openMistakesBtn') { renderMistakes(); show('Mistakes'); }
+    else if (id === 'clearMistakesBtn') { st.mistakes = []; save(); renderMistakes(); toast('Mistake Notebook clear ho gaya.'); }
+    else if (id === 'openWordOrderBtn') openWordOrder();
+    else if (id === 'openConvoBtn') { convoIdx = 0; convoStep = 0; renderConvo(); show('Convo'); }
+    else if (d.convo !== undefined) {
+      convoIdx = +d.convo; convoStep = 0;
+      $$('#convoScenarioTabs button').forEach((x) => x.classList.toggle('active', x === b));
+      renderConvo();
+    }
+    else if (id === 'convoMicBtn') {
+      const turn = CONVERSATIONS[convoIdx].turns[convoStep];
+      const out = $('convoHeard'); out.textContent = 'Sun raha hoon...';
+      S.startListening({
+        onInterim: (t) => (out.textContent = t),
+        onError: (c, m) => (out.textContent = m),
+        onResult: (t, alts) => {
+          const ok = S.evaluateSpokenText(alts, turn.user, false).passed;
+          S.playSfx(ok ? 'correct' : 'wrong');
+          if (ok) {
+            st.xp += 15; save();
+            out.textContent = 'Aapne bola: "' + t + '" — Shabaash!';
+            $('convoNextWrap').innerHTML = `<button type="button" class="btn btn-primary btn-block" id="convoNextBtn">${convoStep + 1 < CONVERSATIONS[convoIdx].turns.length ? 'Agla Dialogue →' : 'Conversation Poora! Home'}</button>`;
+          } else {
+            out.textContent = 'Aapne bola: "' + t + '" — Dobara bolo: ' + turn.user;
+          }
+        }
+      });
+    }
+    else if (id === 'convoNextBtn') {
+      if (++convoStep < CONVERSATIONS[convoIdx].turns.length) renderConvo();
+      else { toast('Conversation complete! +45 XP'); home(); }
+    }
+    else if (d.woadd !== undefined) {
+      const p = woPool.find((x) => x.id === +d.woadd);
+      if (p && !p.used) { p.used = true; woPicked.push(p); updateWordOrderUI(); }
+    }
+    else if (d.worem !== undefined) {
+      const [rem] = woPicked.splice(+d.worem, 1);
+      if (rem) { const p = woPool.find((x) => x.id === rem.id); if (p) p.used = false; }
+      updateWordOrderUI();
+    }
+    else if (id === 'woClearBtn') { woPool.forEach((p) => (p.used = false)); woPicked = []; updateWordOrderUI(); }
+    else if (id === 'woCheckBtn') {
+      const userAns = woPicked.map((p) => p.txt).join(' ').trim();
+      const target = SENTENCE_ORDERS[woIdx].en;
+      const ok = userAns.toLowerCase() === target.toLowerCase();
+      S.playSfx(ok ? 'correct' : 'wrong');
+      if (ok) {
+        st.xp += 15; save();
+        toast('Shabaash! Bilkul sahi sentence banaya!');
+        if (++woIdx < SENTENCE_ORDERS.length) setTimeout(renderWordOrder, 700);
+        else { toast('Saare Sentence Order puzzles complete!'); home(); }
+      } else {
+        toast('Thoda order alag hai. Sahi: ' + target);
+      }
+    }
+    else if (d.rev !== undefined) {
+      const ok = d.rev === '1';
+      recordWordResult(d.wid, ok, 'Smart Revision', d.ans);
+      S.playSfx(ok ? 'correct' : 'wrong');
+      if (ok) { st.xp += 10; score++; toast('Shabaash! Revision sahi tha.'); }
+      else { toast('Sahi jawab: ' + d.ans); }
+      save();
+      if (++qi < revisionQueue.length) setTimeout(renderRevisionQ, 700);
+      else { toast('Smart Revision complete! Score: ' + score + '/' + revisionQueue.length); home(); }
+    }
+    else if (d.tier || d.dictTier) {
+      b.parentNode.querySelectorAll('button').forEach((x) => x.classList.toggle('active', x === b));
+      if (d.tier) { tier = d.tier; home(); } else { dTier = d.dictTier; dictionary(); }
+    }
+    else if (d.opt && !answered) {
+      const q = W[level].questions[qi];
+      const ok = +d.opt === q.answerIndex;
+      b.classList.add(ok ? 'selected-correct' : 'selected-wrong'); finishQ(ok);
+    }
+    else if (d.ch && !answered) {
+      const q = W[level].questions[qi];
+      b.disabled = true; const o = $('built'); o.textContent = o.textContent.trim() + d.ch;
+      if (o.textContent.length === q.targetWord.length) finishQ(o.textContent === q.targetWord);
+    }
+    else if (id === 'clearBtn' && !answered) question();
+    else if (id === 'micBtn') {
+      const q = W[level].questions[qi], out = $('heard'); out.textContent = 'Sun raha hoon...';
+      S.startListening({ onInterim: (t) => (out.textContent = t), onError: (c, m) => (out.textContent = m), onResult: (t, alts) => { out.textContent = 'Aapne bola: ' + t; finishQ(S.evaluateSpokenText(alts, q.targetText, !q.targetText.includes(' ')).passed); } });
+    }
+    else if (id === 'checkBtn') {
+      const q = W[level].questions[qi], v = $('typed').value;
+      if (v.trim()) finishQ(S.evaluateSpokenText(v, q.targetText, !q.targetText.includes(' ')).passed);
+    }
+    else if (id === 'continuePlayBtn') {
+      const la = st.lastActivity;
+      if (la && la.type === 'speak') { level = la.level || 0; practice(); }
+      else if (la && la.type === 'quiz') { level = la.level || 0; startQuiz(); }
+      else study(nextIndex());
+    }
+    else if (id === 'brandHomeBtn' || id === 'studyBackBtn' || id === 'quizExitBtn' || id === 'backHomeFromCompleteBtn') home();
+    else if (id === 'openMicPracticeBtn') show('Settings');
+    else if (id === 'startRoundBtn') startQuiz();
+    else if (id === 'studySkipToQuizBtn' || id === 'replayLevelBtn') startQuiz();
+    else if (id === 'nextLevelBtn') practice();
+    else if (id === 'quizHintBtn') { clearTimeout(timer); $('hintModalBody').innerHTML = guide(W[level]); $('wordHintModal').hidden = false; }
+    else if (id === 'closeHintModalBtn') $('wordHintModal').hidden = true;
+    else if (id === 'themeToggleBtn' || id === 'toggleDarkBtn') { st.dark = !st.dark; prefs(); }
+    else if (id === 'globalSpeedBtn') { st.slow = !st.slow; prefs(); }
+    else if (id === 'setSpeedSlowBtn' || id === 'setSpeedNormalBtn') { st.slow = id === 'setSpeedSlowBtn'; prefs(); }
+    else if (id === 'toggleAutoNextBtn') { st.auto = !st.auto; prefs(); }
+    else if (id === 'toggleSfxBtn') { st.sfx = !st.sfx; prefs(); }
+    else if (id === 'testSpeakNormalBtn') say('I want water', b);
+    else if (id === 'testSpeakSlowBtn') S.speak('I want water', { rate: 0.65, button: b, onError: toast });
+    else if (id === 'settingsMicTestBtn') {
+      const o = $('settingsMicResult'); o.hidden = false; o.textContent = 'Sun raha hoon...';
+      S.startListening({ onInterim: (t) => (o.textContent = t), onError: (c, m) => (o.textContent = m), onResult: (t, alts) => { o.textContent = 'Aapne bola: ' + t + (S.evaluateSpokenText(alts, 'I am confident', false).passed ? ' ✅' : ' ❌'); } });
+    }
+    /* Backup & Restore */
+    else if (id === 'exportBackupBtn') {
+      const blob = new Blob([JSON.stringify(st, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'english-seekho-backup.json';
+      a.click();
+      toast('Backup file download ho gayi! 💾');
+    }
+    else if (id === 'copyBackupBtn') {
+      const txt = JSON.stringify(st);
+      $('backupBox').value = txt;
+      navigator.clipboard?.writeText(txt).then(() => toast('Backup code copy ho gaya! 📋')).catch(() => toast('Code box mein aa gaya hai, manually copy kar lo.'));
+    }
+    else if (id === 'restoreBackupBtn') {
+      try {
+        const data = JSON.parse($('backupBox').value.trim());
+        if (!data || typeof data !== 'object') throw new Error();
+        st = Object.assign(fresh(), data);
+        prefs(); home();
+        toast('Progress successfully restore ho gaya! ✅');
+      } catch (_) { toast('Invalid backup code. Sahi JSON paste karo.'); }
+    }
+    else if (id === 'resetProgressBtn') $('confirmModal').hidden = false;
+    else if (id === 'closeConfirmBtn' || id === 'cancelResetBtn') $('confirmModal').hidden = true;
+    else if (id === 'confirmResetBtn') { st = fresh(); prefs(); $('confirmModal').hidden = true; home(); }
+  });
+
+  $('importBackupFile').addEventListener('change', (e) => {
+    const file = e.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(reader.result);
+        st = Object.assign(fresh(), data);
+        prefs(); home();
+        toast('Backup file se progress restore ho gaya! ✅');
+      } catch (_) { toast('Galat backup file select ki hai.'); }
+    };
+    reader.readAsText(file);
+  });
+
+  $('dictSearchInput').addEventListener('input', dictionary);
+  $('micEnvStatus').textContent = S.getMicEnvironmentInfo().hasRecognition ? 'Mic test karne ke liye neeche dabao.' : 'Is browser mein mic support nahi hai. Chrome use karo.';
+  prefs(); home();
+})();
+</script>
+
+  <!-- NEW: AI se Poochho Modal (Zero-Key, ₹0, Context-Aware Roman Hinglish Helper) -->
+  <div class="modal-backdrop" id="aiAskModal" hidden role="dialog" aria-modal="true" aria-label="AI se Poochho">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>🤖 AI se Poochho</h3>
+        <button class="icon-btn" id="closeAiAskBtn" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="ai-context-pill" id="aiContextPill">Word: —</div>
+        <div class="ai-quick-row">
+          <button type="button" class="ai-quick-chip" data-ai-q="meaning">Simple meaning?</button>
+          <button type="button" class="ai-quick-chip" data-ai-q="example">Naya example do</button>
+          <button type="button" class="ai-quick-chip" data-ai-q="mistake">Common mistake?</button>
+          <button type="button" class="ai-quick-chip" data-ai-q="speak">Kaise bolein?</button>
+          <button type="button" class="ai-quick-chip" data-ai-q="opposite">Opposite word?</button>
+        </div>
+        <div class="ai-chat-log" id="aiChatLog"></div>
+        <div class="ai-input-row">
+          <input type="text" id="aiQuestionInput" placeholder="Apna sawal Roman Hinglish mein likho..." autocomplete="off" />
+          <button type="button" class="btn btn-primary btn-sm" id="aiSendBtn">Poochho</button>
+        </div>
+        <div style="font-size:0.74rem;color:var(--text-muted);">
+          ₹0 Offline AI Helper • Koi API key ya billing nahi • Android Chrome ready
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+<script>
+/* === ADD-ON: Image Learning (Local SVG per Meaning) + AI se Poochho (Zero-Key Context Helper) === */
+(function () {
+  const W = window.SEEKHO_WORDS || [];
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  function makeScene(bg1, bg2, accent, iconSvg, caption) {
+    return `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(caption)}">
+      <defs>
+        <linearGradient id="g_${Math.abs(caption.split('').reduce((a,c)=>((a<<5)-a)+c.charCodeAt(0),0))}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${bg1}"/>
+          <stop offset="100%" stop-color="${bg2}"/>
+        </linearGradient>
+      </defs>
+      <rect width="320" height="200" rx="14" fill="url(#g_${Math.abs(caption.split('').reduce((a,c)=>((a<<5)-a)+c.charCodeAt(0),0))})"/>
+      <circle cx="275" cy="40" r="28" fill="${accent}" opacity="0.22"/>
+      <circle cx="42" cy="168" r="34" fill="${accent}" opacity="0.16"/>
+      ${iconSvg}
+      <rect x="14" y="158" width="292" height="30" rx="10" fill="rgba(11,18,32,0.58)"/>
+      <text x="160" y="178" text-anchor="middle" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="13" font-weight="800">${esc(caption)}</text>
+    </svg>`;
+  }
+
+  // Distinct visual meanings per word (if a word has multiple meanings, each meaning gets its own unique SVG!)
+  const VISUAL_MEANINGS = {
+    confident: [
+      {
+        badge: 'Meaning 1',
+        title: 'Khud par bharosa hona',
+        note: 'Jab aapko apne kaam ya speaking par pakka yakeen ho.',
+        en: 'I am confident about my English speaking.',
+        hi: 'Mujhe apni English speaking par poora bharosa hai.',
+        svg: makeScene('#0c4a6e', '#134e4a', '#22c55e',
+          `<circle cx="160" cy="68" r="26" fill="#fde68a"/><path d="M148 64q12-10 24 0" stroke="#0f172a" stroke-width="3" fill="none"/><path d="M148 76q12 10 24 0" stroke="#0f172a" stroke-width="3.5" fill="none" stroke-linecap="round"/><rect x="128" y="98" width="64" height="50" rx="18" fill="#38bdf8"/><path d="M192 114l26-20 8 10-26 24z" fill="#fde68a"/><text x="234" y="88" font-size="28">⭐</text>`,
+          'Confident = Pakka Bharosa')
+      },
+      {
+        badge: 'Meaning 2',
+        title: 'Interview / Stage par bold rehna',
+        note: 'Bina dare apna jawab ya opinion saaf bolna.',
+        en: 'She gave a confident answer in the interview.',
+        hi: 'Usne interview mein bade aatmavishwas se jawab diya.',
+        svg: makeScene('#1e3a8a', '#0f766e', '#fbbf24',
+          `<rect x="64" y="108" width="192" height="14" rx="5" fill="#cbd5e1"/><circle cx="115" cy="70" r="22" fill="#fed7aa"/><rect x="94" y="94" width="42" height="16" rx="6" fill="#22c55e"/><circle cx="205" cy="70" r="22" fill="#fde68a"/><rect x="184" y="94" width="42" height="16" rx="6" fill="#38bdf8"/><rect x="144" y="42" width="32" height="22" rx="6" fill="#22c55e"/><text x="160" y="58" text-anchor="middle" fill="#052e16" font-size="14" font-weight="900">✓</text>`,
+          'Interview mein confident jawab')
+      }
+    ],
+    borrow: [
+      {
+        badge: 'Meaning 1',
+        title: 'Cheez udhar lena',
+        note: 'Wapas karne ke irade se kisi se pen, book ya umbrella lena.',
+        en: 'Can I borrow your pen for a minute?',
+        hi: 'Kya main ek minute ke liye tumhara pen udhar le sakta hoon?',
+        svg: makeScene('#1e293b', '#0f4c5c', '#38bdf8',
+          `<circle cx="96" cy="76" r="22" fill="#fed7aa"/><rect x="76" y="100" width="40" height="44" rx="12" fill="#f97316"/><circle cx="224" cy="76" r="22" fill="#fde68a"/><rect x="204" y="100" width="40" height="44" rx="12" fill="#0ea5e9"/><path d="M126 106h68" stroke="#fbbf24" stroke-width="6" stroke-linecap="round"/><polygon points="196,106 182,96 182,116" fill="#fbbf24"/><text x="160" y="84" text-anchor="middle" font-size="28">🖊️</text>`,
+          'Borrow = Wapas karne ke liye lena')
+      }
+    ],
+    polite: [
+      {
+        badge: 'Meaning 1',
+        title: 'Tameez aur respect se baat karna',
+        note: 'Please, Sorry, Thank you bolna aur badon ki izzat karna.',
+        en: 'Always be polite to elders and strangers.',
+        hi: 'Badon aur anjaan logon se hamesha tameez se baat karo.',
+        svg: makeScene('#14532d', '#0f766e', '#fde68a',
+          `<circle cx="160" cy="72" r="26" fill="#fde68a"/><path d="M148 76q12 9 24 0" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="130" y="100" width="60" height="46" rx="16" fill="#14b8a6"/><text x="160" y="128" text-anchor="middle" font-size="30">🙏</text><rect x="64" y="42" width="66" height="24" rx="8" fill="#ffffff"/><text x="97" y="59" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">Please</text><rect x="192" y="42" width="76" height="24" rx="8" fill="#ffffff"/><text x="230" y="59" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">Thank you</text>`,
+          'Polite = Tameezdaar / Respectful')
+      }
+    ],
+    hurry: [
+      {
+        badge: 'Meaning 1',
+        title: 'Jaldi karna / Daudna',
+        note: 'Time kam hone par tezi se kaam karna ya nikalna.',
+        en: 'Hurry up, the bus is leaving!',
+        hi: 'Jaldi karo, bus nikal rahi hai!',
+        svg: makeScene('#7c2d12', '#1e293b', '#f59e0b',
+          `<text x="115" y="108" font-size="56">🏃</text><text x="200" y="96" font-size="44">🚌</text><path d="M62 84h28M56 100h24M68 116h20" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>`,
+          'Hurry = Jaldi karo!')
+      }
+    ],
+    promise: [
+      {
+        badge: 'Meaning 1',
+        title: 'Pakka waada karna',
+        note: 'Keep your promise = apna waada nibhao.',
+        en: 'I promise to practice English every day.',
+        hi: 'Main waada karta hoon ki roz English practice karunga.',
+        svg: makeScene('#312e81', '#0c4a6e', '#22c55e',
+          `<text x="160" y="108" text-anchor="middle" font-size="68">🤞</text><text x="228" y="64" font-size="26">✅</text>`,
+          'Promise = Pakka Waada')
+      }
+    ],
+    reliable: [
+      {
+        badge: 'Meaning 1',
+        title: 'Bharosemand insaan ya cheez',
+        note: 'Jo mushkil mein saath na chhode aur time par kaam kare.',
+        en: 'Rahul is my most reliable friend.',
+        hi: 'Rahul mera sabse bharosemand dost hai.',
+        svg: makeScene('#064e3b', '#1e3a8a', '#34d399',
+          `<text x="160" y="108" text-anchor="middle" font-size="68">🛡️</text><text x="160" y="98" text-anchor="middle" font-size="26" font-weight="900">✓</text>`,
+          'Reliable = Bharosemand')
+      }
+    ],
+    postpone: [
+      {
+        badge: 'Meaning 1',
+        title: 'Date ya meeting aage badhana',
+        note: 'Cancel nahi, sirf aaj se kal ya baad ki date par rakhna.',
+        en: 'Can we postpone the meeting to tomorrow?',
+        hi: 'Kya hum meeting kal tak aage badha sakte hain?',
+        svg: makeScene('#1e3a8a', '#334155', '#fbbf24',
+          `<rect x="64" y="46" width="76" height="74" rx="10" fill="#f8fafc"/><rect x="64" y="46" width="76" height="22" rx="10" fill="#ef4444"/><text x="102" y="100" text-anchor="middle" fill="#0f172a" font-size="24" font-weight="900">Today</text><path d="M148 84h28" stroke="#fbbf24" stroke-width="6" stroke-linecap="round"/><polygon points="182,84 168,74 168,94" fill="#fbbf24"/><rect x="188" y="46" width="76" height="74" rx="10" fill="#f8fafc"/><rect x="188" y="46" width="76" height="22" rx="10" fill="#22c55e"/><text x="226" y="100" text-anchor="middle" fill="#0f172a" font-size="20" font-weight="900">Next</text>`,
+          'Postpone = Baad ke liye taalna')
+      }
+    ],
+    embarrassed: [
+      {
+        badge: 'Meaning 1',
+        title: 'Sharminda ya awkward feel karna',
+        note: 'Sabke saamne kuch ajeeb ho jaane par chehra laal hona.',
+        en: 'Do not feel embarrassed to speak English.',
+        hi: 'English bolne mein sharminda feel mat karo.',
+        svg: makeScene('#7f1d1d', '#1e293b', '#fb7185',
+          `<text x="160" y="108" text-anchor="middle" font-size="68">😳</text>`,
+          'Embarrassed = Sharminda / Awkward')
+      }
+    ],
+    appreciate: [
+      {
+        badge: 'Meaning 1',
+        title: 'Dil se qadr aur shukriya karna',
+        note: 'Kisi ki madad ya mehnat ko respect dena.',
+        en: 'I really appreciate your help today.',
+        hi: 'Main aaj tumhari madad ki dil se qadr karta hoon.',
+        svg: makeScene('#065f46', '#0c4a6e', '#fbbf24',
+          `<text x="160" y="108" text-anchor="middle" font-size="66">🙌</text><text x="228" y="64" font-size="26">💛</text>`,
+          'Appreciate = Dil se qadr karna')
+      }
+    ],
+    convenient: [
+      {
+        badge: 'Meaning 1',
+        title: 'Aasaan aur suvidhajanak',
+        note: 'Jo aapke time aur comfort ke hisaab se bilkul sahi ho.',
+        en: 'What time is convenient for you?',
+        hi: 'Aapko kaunsa time sahi rahega?',
+        svg: makeScene('#0f766e', '#1e3a8a', '#22c55e',
+          `<text x="160" y="108" text-anchor="middle" font-size="64">🛋️</text><text x="234" y="68" font-size="28">📱</text>`,
+          'Convenient = Suvidhajanak')
+      }
+    ],
+    persistent: [
+      {
+        badge: 'Meaning 1',
+        title: 'Lagataar koshish, haar na maanna',
+        note: 'Mushkil aane par bhi roz thoda-thoda aage badhna.',
+        en: 'Persistent practice leads to success.',
+        hi: 'Lagataar practice success ki taraf le jaati hai.',
+        svg: makeScene('#7c2d12', '#0f172a', '#f97316',
+          `<text x="160" y="108" text-anchor="middle" font-size="66">🔥</text><text x="226" y="68" font-size="28">📈</text>`,
+          'Persistent = Haar na maanne wala')
+      }
+    ],
+    exaggerate: [
+      {
+        badge: 'Meaning 1',
+        title: 'Baat ko badha-chadha kar bolna',
+        note: 'Chhoti si baat ko bahut bada bana kar batana.',
+        en: 'Please stop exaggerating the story.',
+        hi: 'Please kahani ko badha-chadha kar bolna band karo.',
+        svg: makeScene('#581c87', '#1e293b', '#f472b6',
+          `<text x="112" y="106" font-size="40">🐜</text><text x="160" y="96" font-size="28">→</text><text x="214" y="114" font-size="62">🐘</text>`,
+          'Exaggerate = Badha-chadha kar bolna')
+      }
+    ],
+    reluctant: [
+      {
+        badge: 'Meaning 1',
+        title: 'Hichkichana / Mann na hona',
+        note: 'Kisi kaam ko karne mein hesitation feel hona.',
+        en: 'Do not be reluctant to ask questions.',
+        hi: 'Sawaal poochne mein bilkul mat hichkichao.',
+        svg: makeScene('#334155', '#1e293b', '#94a3b8',
+          `<text x="160" y="108" text-anchor="middle" font-size="68">😕</text><text x="226" y="66" font-size="26">❓</text>`,
+          'Reluctant = Hichkichana')
+      }
+    ],
+    compromise: [
+      {
+        badge: 'Meaning 1',
+        title: 'Samjhauta / Beech ka raasta',
+        note: 'Dono side thoda adjust karke best solution nikaalte hain.',
+        en: 'Never compromise on your health.',
+        hi: 'Apni sehat ke saath kabhi samjhauta mat karo.',
+        svg: makeScene('#1e3a8a', '#065f46', '#fbbf24',
+          `<text x="160" y="108" text-anchor="middle" font-size="68">⚖️</text>`,
+          'Compromise = Samjhauta karna')
+      }
+    ],
+    inevitable: [
+      {
+        badge: 'Meaning 1',
+        title: 'Jo pakka hona hi hai',
+        note: 'Jise koi rok na sake (unavoidable).',
+        en: 'Change is inevitable.',
+        hi: 'Badlaav pakka hona hi hai.',
+        svg: makeScene('#0f172a', '#1e3a8a', '#38bdf8',
+          `<text x="160" y="108" text-anchor="middle" font-size="66">⏳</text>`,
+          'Inevitable = Jo pakka hona hi hai')
+      }
+    ]
+  };
+
+  function getVisualCardsHTML(w) {
+    const list = VISUAL_MEANINGS[w.id] || [{
+      badge: 'Meaning 1',
+      title: w.shortMeaning,
+      note: (w.meanings && w.meanings[0] && w.meanings[0].note) || 'Roz ki English mein iska use hota hai.',
+      en: (w.examples && w.examples[0] && w.examples[0].en) || w.word,
+      hi: (w.examples && w.examples[0] && w.examples[0].hi) || w.shortMeaning,
+      svg: makeScene('#0c4a6e', '#1e293b', '#38bdf8', `<text x="160" y="108" text-anchor="middle" font-size="64">${w.emoji || '📘'}</text>`, w.word)
+    }];
+    return `<div class="meaning-visual-grid">${list.map((m) => `
+      <div class="meaning-visual-card">
+        <div class="meaning-svg-wrap">${m.svg}</div>
+        <div class="meaning-visual-body">
+          <span class="meaning-badge">${esc(m.badge)}</span>
+          <h4 class="meaning-title">${esc(m.title)}</h4>
+          <p class="meaning-note">${esc(m.note)}</p>
+          <div class="meaning-ex">
+            <b>Example:</b> ${esc(m.en)}
+            <button type="button" class="btn btn-ghost btn-sm" style="min-height:28px;padding:2px 8px;margin-left:4px;" data-say="${esc(m.en)}">🔊</button><br>
+            <span style="color:var(--text-muted);">${esc(m.hi)}</span>
+          </div>
+        </div>
+      </div>`).join('')}</div>`;
+  }
+
+  function enhanceGuideContainer(container) {
+    if (!container) return;
+    const h2 = container.querySelector('.study-word');
+    if (!h2) return;
+    const wText = h2.textContent.trim().toLowerCase();
+    const w = W.find((x) => x.word.toLowerCase() === wText);
+    if (!w) return;
+    if (container.dataset.enhanced === w.id) return;
+    container.dataset.enhanced = w.id;
+
+    // 1. Add "AI se Poochho" button right next to Normal / Slow buttons
+    const btnRow = container.querySelector('.study-hero .btn-group-inline');
+    if (btnRow && !btnRow.querySelector('.ai-ask-btn')) {
+      const ab = document.createElement('button');
+      ab.type = 'button';
+      ab.className = 'btn ai-ask-btn';
+      ab.dataset.aiWord = w.id;
+      ab.textContent = '🤖 AI se Poochho';
+      btnRow.appendChild(ab);
+    }
+
+    // 2. Inject Image Learning cards right after the hero
+    const hero = container.querySelector('.study-hero');
+    if (hero && !container.querySelector('.meaning-visual-grid')) {
+      hero.insertAdjacentHTML('afterend', getVisualCardsHTML(w));
+    }
+  }
+
+  // Observe DOM updates for Study Card, Word Guide Modal, and Word Bank
+  const obs = new MutationObserver(() => {
+    enhanceGuideContainer($('studyCardBody'));
+    enhanceGuideContainer($('hintModalBody'));
+    document.querySelectorAll('#dictList .dict-item').forEach(enhanceGuideContainer);
+  });
+  obs.observe(document.body, { childList: true, subtree: true });
+
+  /* === AI se Poochho (Zero-Key Context-Aware Roman Hinglish Engine) === */
+  const EXTRA_TIPS = {
+    confident: { opp: 'Nervous / Shy', mistake: '"I am confidence" galat hai. Sahi: "I am confident."', extraEx: 'Practice every day to become a confident speaker.' },
+    borrow: { opp: 'Lend (udhar dena)', mistake: 'Udhar lene ke liye "borrow" aur udhar dene ke liye "lend" use karo.', extraEx: 'May I borrow your charger for 10 minutes?' },
+    polite: { opp: 'Rude (badtameez)', mistake: 'Direct command ke bajay "Please" lagao — woh polite lagta hai.', extraEx: 'He was very polite to the new student.' },
+    hurry: { opp: 'Slow / Relaxed', mistake: '"I am hurry" galat hai. Sahi: "I am in a hurry."', extraEx: 'There is no hurry, we have plenty of time.' },
+    promise: { opp: 'Break a promise', mistake: '"Do a promise" nahi, "Make a promise" ya "Keep a promise" bolo.', extraEx: 'She kept her promise and arrived on time.' },
+    reliable: { opp: 'Unreliable', mistake: 'People aur devices dono ke liye "reliable" use kar sakte ho.', extraEx: 'This bus service is very reliable.' },
+    postpone: { opp: 'Prepone / Advance', mistake: 'Cancel ka matlab band hona hai; postpone ka matlab sirf aage badhana hai.', extraEx: 'The match was postponed due to rain.' },
+    embarrassed: { opp: 'Proud / Comfortable', mistake: 'Spelling mein double R aur double S yaad rakho: embaRRaSSed.', extraEx: 'He felt embarrassed when he forgot the line.' },
+    appreciate: { opp: 'Ignore / Criticize', mistake: '"I appreciate you" se zyada natural hai "I appreciate your help."', extraEx: 'I appreciate you taking the time to explain.' },
+    convenient: { opp: 'Inconvenient', mistake: 'Sirf "easy" bolne se better hai "convenient" jab time ya jagah ki baat ho.', extraEx: 'Is Sunday morning convenient for you?' },
+    persistent: { opp: 'Quitter / Lazy', mistake: 'Positive sense mein "determined" aur "persistent" dono strong words hain.', extraEx: 'Her persistent effort helped her pass.' },
+    exaggerate: { opp: 'Understate', mistake: 'Pronunciation mein "gg" ko "j" ki tarah bolo: ig-ZA-juh-rayt.', extraEx: 'Stop exaggerating, it was not that bad!' },
+    reluctant: { opp: 'Eager / Willing', mistake: '"Reluctant to + verb" pattern use karo (jaise reluctant to go).', extraEx: 'He was reluctant to share his phone.' },
+    compromise: { opp: 'Argue / Refuse', mistake: '"Compromise with" insaan ke saath, aur "compromise on" rule/health ke saath.', extraEx: 'Both friends agreed to compromise.' },
+    inevitable: { opp: 'Avoidable', mistake: 'Jo cheez 100% honi hai (jaise change), wahan "inevitable" lagao.', extraEx: 'Mistakes are inevitable when you learn.' }
+  };
+
+  let activeWord = W[0];
+
+  function addChat(text, who) {
+    const log = $('aiChatLog');
+    const div = document.createElement('div');
+    div.className = 'ai-msg ' + (who === 'user' ? 'ai-msg-user' : 'ai-msg-bot');
+    div.innerHTML = text;
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function buildAnswer(w, rawQ) {
+    const q = String(rawQ || '').toLowerCase();
+    const tip = EXTRA_TIPS[w.id] || { opp: '—', mistake: 'Practice karke use karo.', extraEx: w.examples[0].en };
+    if (q.includes('example') || q.includes('sentence') || q.includes('udaharan') || q.includes('naya')) {
+      const ex2 = w.examples[1] ? w.examples[1].en : w.examples[0].en;
+      return `<b>Naya Example (${esc(w.word)}):</b><br>• "${esc(tip.extraEx)}"<br>• "${esc(ex2)}"<br><span style="color:var(--text-muted);font-size:.82rem;">Isse bolne ki practice karo!</span>`;
+    }
+    if (q.includes('mistake') || q.includes('galat') || q.includes('galti') || q.includes('error')) {
+      return `<b>Common Mistake:</b><br>${esc(tip.mistake)}`;
+    }
+    if (q.includes('opposite') || q.includes('ulta') || q.includes('antonym')) {
+      return `<b>${esc(w.word)} ka Opposite:</b><br>${esc(tip.opp)}`;
+    }
+    if (q.includes('speak') || q.includes('pronounc') || q.includes('bol') || q.includes('kaise')) {
+      return `<b>Bolne ka tareeqa:</b><br>Isse aise bolo: <b>${esc(w.pronounce)}</b><br>Slow sunne ke liye Study card par 🐢 Slow button dabao.`;
+    }
+    return `<b>${esc(w.word)} (${esc(w.pronounce)}):</b><br>Simple Roman Hinglish mein iska matlab hai: <b>${esc(w.shortMeaning)}</b>.<br><b>Example:</b> "${esc(w.examples[0].en)}" (${esc(w.examples[0].hi)})<br><b>Tip:</b> ${esc(tip.mistake)}`;
+  }
+
+  function openAiAsk(wordId) {
+    const w = W.find((x) => x.id === wordId) || W[0];
+    activeWord = w;
+    $('aiContextPill').textContent = `Context: ${w.emoji} ${w.word} — ${w.shortMeaning}`;
+    $('aiChatLog').innerHTML = '';
+    addChat(`Namaste! Main <b>${esc(w.word)}</b> ke baare mein madad karne ke liye ready hoon. Neeche quick button dabao ya apna sawal Roman Hinglish mein likho!`, 'bot');
+    $('aiQuestionInput').value = '';
+    $('aiAskModal').hidden = false;
+  }
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    if (btn.dataset.aiWord) {
+      openAiAsk(btn.dataset.aiWord);
+    } else if (btn.id === 'closeAiAskBtn') {
+      $('aiAskModal').hidden = true;
+    } else if (btn.dataset.aiQ) {
+      const label = btn.textContent.trim();
+      addChat(esc(label), 'user');
+      addChat(buildAnswer(activeWord, btn.dataset.aiQ), 'bot');
+    } else if (btn.id === 'aiSendBtn') {
+      const txt = $('aiQuestionInput').value.trim();
+      if (!txt) return;
+      addChat(esc(txt), 'user');
+      addChat(buildAnswer(activeWord, txt), 'bot');
+      $('aiQuestionInput').value = '';
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && document.activeElement === $('aiQuestionInput')) {
+      $('aiSendBtn').click();
+    }
+  });
+})();
+</script>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const stage = $('questionStage');
+  if (stage) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn btn-secondary';
+    b.textContent = '🔊 Sawaal suno';
+    b.style.cssText = 'display:block;margin:0 0 8px auto;min-height:48px';
+    b.onclick = () => {
+      const text = Array.from(stage.querySelectorAll('h2, .q-focus-main, .option-text'))
+        .map((e) => e.textContent.trim()).filter(Boolean).join('. ').replace(/_{2,}/g, ' blank ');
+      window.SeekhoSpeech.speak(text, { button: b, rate: 0.85, onError: (m) => alert(m) });
+    };
+    const add = () => { if (stage.children.length && !stage.contains(b)) stage.prepend(b); };
+    new MutationObserver(add).observe(stage, { childList: true });
+    add();
+  }
+  const send = $('aiSendBtn');
+  if (send) {
+    const g = document.createElement('button');
+    g.type = 'button'; g.className = 'btn btn-secondary btn-block';
+    g.textContent = '✨ Gemini se poochho (copy karke)';
+    g.onclick = () => {
+      const q = $('aiQuestionInput').value.trim() || 'Is word ko naye example se samjhao.';
+      const text = $('aiContextPill').textContent + '\nMera sawaal: ' + q + '\nSimple Roman Hinglish mein jawab do.';
+      const copy = navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject();
+      copy.then(() => { g.textContent = '✅ Copy ho gaya, Gemini mein paste karo'; }, () => prompt('Yeh copy karo:', text));
+      window.open('https://gemini.google.com/app', '_blank', 'noopener');
+    };
+    $('aiAskModal').querySelector('h3').parentNode.after(g);
+  }
+})();
+</script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const input = $('aiQuestionInput'), modal = $('aiAskModal');
+  if (!input || !modal) return;
+  const K = 'seekho-gemini-key';
+  const get = () => { try { return localStorage.getItem(K) || ''; } catch (_) { return ''; } };
+  const box = document.createElement('div');
+  box.style.cssText = 'padding:12px 16px;display:flex;flex-direction:column;gap:8px';
+  box.innerHTML = '<input type="password" class="select-input" placeholder="Apni Gemini key yahan daalo" autocomplete="off">' +
+    '<button type="button" class="btn btn-ghost">Key save / hatao</button>' +
+    '<button type="button" class="btn btn-primary btn-block">🤖 Asli AI se jawab lo</button>' +
+    '<p aria-live="polite" style="white-space:pre-wrap;margin:0"></p>';
+  const [key, saveBtn, ask, out] = box.children;
+  saveBtn.onclick = () => {
+    const v = key.value.trim();
+    try { v ? localStorage.setItem(K, v) : localStorage.removeItem(K); out.textContent = v ? 'Key is phone mein save ho gayi.' : 'Key hata di.'; }
+    catch (_) { out.textContent = 'Key save nahi ho payi.'; }
+    key.value = '';
+  };
+  ask.onclick = async () => {
+    const k = get(), q = input.value.trim();
+    if (!k) { out.textContent = 'Pehle apni Gemini key save karo.'; return; }
+    if (!q) { out.textContent = 'Pehle upar apna sawaal likho.'; return; }
+    ask.disabled = true; out.textContent = 'Soch raha hoon...';
+    const text = 'Tum English teacher ho. Sirf Roman Hinglish mein, chhota aur aasaan jawab do. Hindi script mat use karo. Zarurat ho to naya example do.\n' +
+      $('aiContextPill').textContent + '\nSawaal: ' + q;
+    try {
+      let res;
+      for (const model of ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite']) {
+        res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': k },
+          body: JSON.stringify({ contents: [{ parts: [{ text }] }] })
+        });
+        if (res.status !== 429 && res.status !== 404) break;
+      }
+      if (res.status === 429) out.textContent = 'Free limit poori ho gayi. Thodi der baad ya kal try karo.';
+      else if (!res.ok) out.textContent = 'Jawab nahi mila (error ' + res.status + '). Key check karo.';
+      else {
+        const d = await res.json();
+        out.textContent = ((d.candidates || [])[0]?.content?.parts || []).map((p) => p.text || '').join('') || 'Khali jawab aaya, dobara poochho.';
+      }
+    } catch (_) { out.textContent = 'Internet check karo aur dobara try karo.'; }
+    ask.disabled = false;
+  };
+  modal.querySelector('.modal-header').after(box);
+})();
+</script>
+<style>.btn.vip,button.vip{background:linear-gradient(135deg,#ffe08a,#f5a623);color:#231500;border:0;border-radius:999px;min-height:48px;min-width:48px;padding:10px 16px;font-weight:800;box-shadow:0 4px 12px rgba(245,166,35,.35)}.vip-mic{display:block;width:100%;margin-top:10px}</style>
+<script>
+(function () {
+  const S = window.SeekhoSpeech;
+  const SPK = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style="vertical-align:middle"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>';
+  const MIC = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style="vertical-align:middle"><rect x="9" y="2" width="6" height="12" rx="3" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 11a7 7 0 0014 0M12 18v4"/></svg>';
+  function upgrade() {
+    document.querySelectorAll('button').forEach((b) => {
+      b.childNodes.forEach((n) => {
+        if (n.nodeType !== 3 || !n.textContent.includes('🔊')) return;
+        const label = n.textContent.replace('🔊', '').trim();
+        const s = document.createElement('span');
+        s.innerHTML = SPK;
+        if (label) s.append(' ' + label); else b.setAttribute('aria-label', 'Suno');
+        b.classList.add('vip');
+        n.replaceWith(s);
+      });
+    });
+    document.querySelectorAll('.dict-example').forEach((card) => {
+      const en = card.querySelector('b');
+      if (!en || card.querySelector('.vip-mic')) return;
+      const mic = document.createElement('button');
+      mic.type = 'button'; mic.className = 'btn vip vip-mic';
+      mic.innerHTML = MIC + ' Bolkar dekho';
+      const out = document.createElement('p');
+      out.setAttribute('aria-live', 'polite');
+      mic.onclick = () => {
+        S.stopSpeaking();
+        out.textContent = 'Sun raha hoon...';
+        S.startListening({
+          onInterim: (t) => (out.textContent = t),
+          onError: (c, m) => (out.textContent = m),
+          onResult: (t, alts) => {
+            const ok = S.evaluateSpokenText(alts, en.textContent, !en.textContent.trim().includes(' ')).passed;
+            out.textContent = 'Aapne bola: "' + t + '". ' + (ok ? 'Shabaash, sahi hai!' : 'Dobara try karo.');
+          }
+        });
+      };
+      card.append(mic, out);
+    });
+  }
+  new MutationObserver(upgrade).observe(document.body, { childList: true, subtree: true });
+  upgrade();
+})();
+</script>
+</body>
+</html>
