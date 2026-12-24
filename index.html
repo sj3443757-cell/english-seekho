@@ -1588,6 +1588,84 @@ html[data-theme="light"] .bottom-nav {
   gap: 8px;
 }
 
+
+
+/* VIP EDITION — refined midnight, champagne gold and glass finish */
+:root {
+  --amber:#e8bd68; --amber-dark:#b88632; --amber-soft:rgba(232,189,104,.14);
+  --sky:#72b8ff; --sky-dark:#3979bd; --sky-soft:rgba(114,184,255,.13);
+  --teal:#66d6c3; --teal-dark:#299b8b;
+  --r-sm:13px; --r-md:18px; --r-lg:24px; --r-xl:30px;
+}
+html[data-theme="dark"] {
+  --bg:#080d18; --bg-accent:#101a2b; --surface:#111b2d;
+  --surface-elevated:#18263c; --surface-hover:#20334e;
+  --border:rgba(177,195,224,.13); --border-strong:rgba(232,189,104,.34);
+  --text:#f7f4ed; --text-secondary:#c5cede; --text-muted:#8e9bb1;
+  --shadow-card:0 16px 42px rgba(0,0,0,.34);
+  --btn-secondary-bg:#17243a; --btn-secondary-border:#0d1728;
+  --hero-grad:linear-gradient(135deg,#18243a 0%,#172b3a 48%,#28223a 100%);
+  --input-bg:#0c1525;
+}
+body {
+  background-color:var(--bg);
+  background-image:radial-gradient(ellipse at 8% -8%,rgba(232,189,104,.12),transparent 34%),
+    radial-gradient(ellipse at 100% 18%,rgba(91,139,202,.13),transparent 36%),
+    linear-gradient(180deg,#080d18 0%,#0b1422 55%,#080d18 100%);
+}
+.app-shell { max-width:860px; }
+.topbar {
+  min-height:70px; height:auto; padding:9px 16px;
+  background:rgba(8,13,24,.88); border-bottom:1px solid rgba(232,189,104,.2);
+  box-shadow:0 8px 28px rgba(0,0,0,.18);
+}
+.brand-badge {
+  width:42px;height:42px;border-radius:14px;
+  background:linear-gradient(145deg,#f4d995 0%,#c18b39 55%,#8c6228 100%);
+  color:#17120a; box-shadow:0 5px 15px rgba(193,139,57,.25),inset 0 1px rgba(255,255,255,.55);
+}
+.brand-title { color:#f7e6bd; letter-spacing:.015em; }
+.pro-tag { background:linear-gradient(135deg,#f7df9e,#c18b39); color:#211707; border-radius:999px; padding:3px 8px; }
+.stat-pill { background:linear-gradient(145deg,rgba(30,43,64,.96),rgba(16,26,43,.96)); border-color:rgba(232,189,104,.19); box-shadow:inset 0 1px rgba(255,255,255,.04); }
+.main-content { padding-left:16px; padding-right:16px; }
+.hero-card {
+  position:relative; overflow:hidden; border:1px solid rgba(232,189,104,.32);
+  background:linear-gradient(132deg,rgba(27,42,63,.98),rgba(20,38,54,.97) 56%,rgba(43,35,53,.96));
+  box-shadow:0 18px 44px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.07);
+}
+.hero-card:after { content:"✦"; position:absolute; right:20px; top:10px; font-size:5rem; line-height:1; color:rgba(232,189,104,.09); pointer-events:none; }
+.hero-title { color:#f7e6bd; }
+.section-title { color:#f3dfb1; }
+.mini-stat-card,.level-card,.meaning-visual-card,.modal-sheet,.grammar-lesson-block {
+  border-color:rgba(232,189,104,.17); box-shadow:0 10px 28px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.035);
+}
+.mini-stat-card { background:linear-gradient(145deg,#17243a,#101a2b); border-radius:20px; }
+.level-card { background:linear-gradient(145deg,#17243a,#101a2b); border-radius:21px; }
+.level-card.current { border-color:#d9ad5b; box-shadow:0 5px 0 rgba(133,91,31,.38),0 0 0 1px rgba(232,189,104,.12); }
+.level-card.completed { border-color:rgba(102,214,195,.45); }
+.btn { border-radius:16px; transition:transform .16s ease,filter .16s ease,box-shadow .16s ease; }
+.btn-primary,.btn.vip,button.vip {
+  background:linear-gradient(135deg,#f5dda0 0%,#dfb45e 52%,#bd8737 100%);
+  color:#241a0a; box-shadow:0 4px 0 #8f6428,0 8px 20px rgba(189,135,55,.16);
+}
+.btn-primary:active:not(:disabled) { box-shadow:0 1px 0 #8f6428; }
+.btn-secondary { background:linear-gradient(145deg,#1d2c45,#142138); border-color:rgba(232,189,104,.2); }
+.btn-mic { background:linear-gradient(135deg,#8bc9ff,#4b9de5); color:#07182a; box-shadow:0 4px 0 #286da9; }
+.btn-ghost,.filter-pill { border-color:rgba(232,189,104,.16); }
+.filter-pill.active { background:linear-gradient(135deg,#f2d58e,#c38d3b); color:#211707; border-color:#d4a64f; }
+input,textarea,select { border-color:rgba(232,189,104,.2)!important; }
+input:focus,textarea:focus,select:focus { outline:2px solid rgba(232,189,104,.36); outline-offset:1px; }
+.progress-fill { background:linear-gradient(90deg,#c18b39,#f2d58e 52%,#72cdbb); }
+.progress-track { border-color:rgba(232,189,104,.16); }
+.bottom-nav { background:rgba(8,13,24,.94); border-top:1px solid rgba(232,189,104,.2); box-shadow:0 -10px 28px rgba(0,0,0,.2); }
+.nav-item.active { color:#f0d18c; background:rgba(232,189,104,.1); }
+.nav-item { border-radius:16px; }
+.modal-sheet { background:linear-gradient(155deg,#17243a,#0e1727); }
+.toast { border-color:rgba(232,189,104,.35); }
+button:focus-visible,a:focus-visible { outline:2px solid #e8bd68; outline-offset:3px; }
+@media(max-width:440px){ .topbar{padding-left:12px;padding-right:12px}.brand-badge{width:38px;height:38px}.main-content{padding-left:13px;padding-right:13px} }
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
@@ -1982,6 +2060,27 @@ window.SEEKHO_WORDS = [{"id": "easy-water", "level": 1, "tier": "beginner", "emo
       }, 50);
     });
   }
+  // Hindi prompt reader: used for the Hinglish question shown to the learner.
+  function speakHindi(text, opts = {}) {
+    const clean = String(text || '').trim();
+    if (!clean || !synth) { if (opts.onError) opts.onError('Is browser mein speaker support nahi hai.'); return Promise.resolve(false); }
+    stopSpeaking();
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        try {
+          const u = new SpeechSynthesisUtterance(clean);
+          const voices = synth.getVoices ? (synth.getVoices() || []) : [];
+          const v = voices.find((x) => /^hi([-_]|$)/i.test(x.lang)) || voices.find((x) => /hindi/i.test(x.name));
+          if (v) u.voice = v;
+          u.lang = v && v.lang ? v.lang : 'hi-IN';
+          u.rate = Math.max(0.5, Math.min(1.4, typeof opts.rate === 'number' ? opts.rate : defaultRate));
+          u.onend = () => resolve(true);
+          u.onerror = () => resolve(false);
+          synth.speak(u);
+        } catch (_) { resolve(false); }
+      }, 50);
+    });
+  }
   function getMicEnvironmentInfo() {
     return { isSecure: global.isSecureContext || location.protocol === 'https:' || location.hostname === 'localhost', hasRecognition: Boolean(SpeechRecognitionAPI) };
   }
@@ -2039,7 +2138,7 @@ window.SEEKHO_WORDS = [{"id": "easy-water", "level": 1, "tier": "beginner", "emo
     o.type = 'triangle'; o.frequency.value = kind === 'correct' ? 660 : kind === 'complete' ? 880 : 220;
     g.gain.value = 0.09; o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + 0.16);
   }
-  global.SeekhoSpeech = { getVoices: loadVoices, setVoiceURI: (u) => { selectedVoiceURI = u || ''; }, setDefaultRate: (r) => { defaultRate = +r || 1; }, setSfxEnabled: (v) => { sfxEnabled = !!v; }, speak, stopSpeaking, getMicEnvironmentInfo, startListening, stopListening, evaluateSpokenText: evalText, playSfx };
+  global.SeekhoSpeech = { getVoices: loadVoices, speakHindi, setVoiceURI: (u) => { selectedVoiceURI = u || ''; }, setDefaultRate: (r) => { defaultRate = +r || 1; }, setSfxEnabled: (v) => { sfxEnabled = !!v; }, speak, stopSpeaking, getMicEnvironmentInfo, startListening, stopListening, evaluateSpokenText: evalText, playSfx };
 })(window);
 </script>
   <script>
@@ -2450,7 +2549,8 @@ window.SEEKHO_WORDS = [{"id": "easy-water", "level": 1, "tier": "beginner", "emo
     const b = e.target.closest('button'); if (!b) return;
     const d = b.dataset, id = b.id;
 
-    if (d.say) say(d.say, b);
+    if (d.sayHi) S.speakHindi(d.sayHi, { button: b, onError: toast });
+    else if (d.say) say(d.say, b);
     else if (d.slow) S.speak(d.slow, { rate: 0.65, button: b, onError: toast });
     else if (id === 'roundMic') roundMic();
     else if (id === 'showHint') b.textContent = rounds(level)[round].hint;
@@ -3264,7 +3364,7 @@ window.SEEKHO_WORDS = [{"id": "easy-water", "level": 1, "tier": "beginner", "emo
         <div class="coach-q-box">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
             <span class="c-pill c-green">🟢 Q ${qIdx + 1}/10</span>
-            <button type="button" class="btn btn-secondary btn-sm" data-say="${esc(q.en)}">🔊 Suno</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-say-hi="${esc(q.hi)}">🔊 Suno (Hindi)</button>
           </div>
           <div class="coach-q-text">"${esc(q.hi)}"</div>
           <div style="font-size:0.86rem;color:var(--text-secondary);">Main word: <b>${esc(w.word)}</b> (${esc(w.shortMeaning)})</div>
