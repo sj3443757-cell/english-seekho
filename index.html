@@ -1438,6 +1438,83 @@ html[data-theme="light"] .bottom-nav {
   font-size: 0.9rem;
 }
 
+
+/* === 12-Rule Typed Hinglish -> English Coach Mode === */
+.coach-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.c-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+}
+.c-green { background: rgba(34, 197, 94, 0.16); color: #4ade80; border-color: rgba(34,197,94,0.4); }
+.c-yellow { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border-color: rgba(245,158,11,0.4); }
+.c-blue { background: rgba(14, 165, 233, 0.16); color: #38bdf8; border-color: rgba(14,165,233,0.4); }
+.c-red { background: rgba(239, 68, 68, 0.16); color: #f87171; border-color: rgba(239,68,68,0.4); }
+.c-purple { background: rgba(168, 85, 247, 0.16); color: #c084fc; border-color: rgba(168,85,247,0.4); }
+.coach-card {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.coach-info-box {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+.coach-feedback {
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 0.92rem;
+  line-height: 1.48;
+}
+.coach-feedback.ok {
+  background: rgba(34, 197, 94, 0.14);
+  border: 1px solid #22c55e;
+}
+.coach-feedback.err {
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid #ef4444;
+}
+.coach-input-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.coach-input {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--input-bg);
+  border: 2px solid var(--border-strong);
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 700;
+  outline: none;
+}
+.coach-input:focus {
+  border-color: var(--sky);
+}
+
 </style>
 </head>
 <body>
@@ -1477,6 +1554,9 @@ html[data-theme="light"] .bottom-nav {
             <div class="progress-track"><div class="progress-fill" id="overallProgressFill" style="width: 0%"></div></div>
           </div>
           <div class="hero-actions">
+            <button class="btn btn-secondary btn-lg" id="openTypedCoachBtn" type="button" style="grid-column: 1 / -1; background: linear-gradient(135deg, rgba(168,85,247,0.22), rgba(14,165,233,0.22)); border-color: rgba(168,85,247,0.5);">
+              ✍️ 12-Rule Coach Game (10-Q Typing + 5 Speak)
+            </button>
             <button class="btn btn-primary btn-lg" id="continuePlayBtn" type="button">
               <span id="continueBtnText">Continue Learning</span>
             </button>
@@ -1536,7 +1616,7 @@ html[data-theme="light"] .bottom-nav {
         <article class="study-card" id="studyCardBody"></article>
         <div class="study-footer">
           <button class="btn btn-primary btn-lg btn-block" id="startRoundBtn" type="button">
-            <span id="startRoundBtnText">Start Speaking Practice</span>
+            <span id="startRoundBtnText">Start 10 Easy Questions</span>
           </button>
         </div>
       </section>
@@ -1712,6 +1792,25 @@ html[data-theme="light"] .bottom-nav {
         </div>
       </section>
 
+
+      <!-- VIEW: 12-RULE TYPED COACH GAME -->
+      <section class="view" id="viewCoach" aria-label="12-Rule Coach Game">
+        <div class="subview-header">
+          <button class="btn btn-ghost btn-sm" id="coachExitBtn" type="button">← Levels</button>
+          <span class="badge-level" id="coachWordBadge">Word 1 • Food</span>
+          <span class="badge-count" id="coachProgressBadge">Q 1 / 10</span>
+        </div>
+        <div class="coach-badge-row">
+          <span class="c-pill c-green">🟢 Question</span>
+          <span class="c-pill c-yellow">🟡 Meaning</span>
+          <span class="c-pill c-blue">🔵 Example</span>
+          <span class="c-pill c-red">🔴 Mistake</span>
+          <span class="c-pill c-purple">🟣 Word meaning</span>
+          <span class="c-pill">🏆 Level complete</span>
+        </div>
+        <div class="coach-card" id="coachStage"></div>
+      </section>
+
     </main>
 
     <nav class="bottom-nav" id="bottomNav" aria-label="Main Navigation">
@@ -1752,7 +1851,7 @@ html[data-theme="light"] .bottom-nav {
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script>
-window.SEEKHO_WORDS = [{"id": "easy-water", "level": 1, "tier": "beginner", "emoji": "💧", "word": "Water", "pronounce": "WAW-ter", "pos": "Daily word", "shortMeaning": "Paani", "meanings": [{"title": "Paani", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "I want water.", "hi": "Mujhe paani chahiye."}, {"en": "This water is cold.", "hi": "Yeh paani thanda hai."}, {"en": "I want water.", "hi": "Mujhe paani chahiye."}], "questions": [{"type": "mcq", "label": "Matlab batao", "prompt": "\"Water\" ka matlab kya hai?", "focusText": "Water", "options": ["Paani", "Aana", "Doodh", "Ghar"], "answerIndex": 0, "explanation": "Water = Paani"}, {"type": "mcq", "label": "English word", "prompt": "\"Paani\" ko English mein kya kehte hain?", "focusText": "Paani", "options": ["Friend", "Thank you", "Help", "Water"], "answerIndex": 3, "explanation": "Paani = Water"}, {"type": "listen", "label": "Suno aur chuno", "prompt": "Suno aur sahi matlab chuno", "audioText": "Water", "options": ["Paani", "Aana", "Doodh", "Ghar"], "answerIndex": 0, "explanation": "Water = Paani"}, {"type": "speak", "label": "Bolo", "prompt": "Mic dabao aur yeh word bolo", "targetText": "Water", "audioText": "Water", "explanation": "Water = Paani"}]}, {"id": "easy-food", "level": 2, "tier": "beginner", "emoji": "🍛", "word": "Food", "pronounce": "FOOD", "pos": "Daily word", "shortMeaning": "Khana", "meanings": [{"title": "Khana", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "The food is good.", "hi": "Khana accha hai."}, {"en": "I want food.", "hi": "Mujhe khana chahiye."}, {"en": "The food is good.", "hi": "Khana accha hai."}], "questions": [{"type": "mcq", "label": "Matlab batao", "prompt": "\"Food\" ka matlab kya hai?", "focusText": "Food", "options": ["Paani", "Dost", "Paathshala", "Khana"], "answerIndex": 3, "explanation": "Food = Khana"}, {"type": "mcq", "label": "English word", "prompt": "\"Khana\" ko English mein kya kehte hain?", "focusText": "Khana", "options": ["Food", "Good", "Drink", "Friend"], "answerIndex": 0, "explanation": "Khana = Food"}, {"type": "listen", "label": "Suno aur chuno", "prompt": "Suno aur sahi matlab chuno", "audioText": "Food", "options": ["Paani", "Dost", "Paathshala", "Khana"], "answerIndex": 3, "explanation": "Food = Khana"}, {"type": "speak", "label": "Bolo", "prompt": "Mic dabao aur yeh word bolo", "targetText": "Food", "audioText": "Food", "explanation": "Food = Khana"}]}, {"id": "easy-home", "level": 3, "tier": "beginner", "emoji": "🏠", "word": "Home", "pronounce": "HOHM", "pos": "Daily word", "shortMeaning": "Ghar", "meanings": [{"title": "Ghar", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "I am at home.", "hi": "Main ghar par hoon."}, {"en": "This is my home.", "hi": "Yeh mera ghar hai."}, {"en": "I am at home.", "hi": "Main ghar par hoon."}], "questions": [{"type": "mcq", "label": "Matlab batao", "prompt": "\"Home\" ka matlab kya hai?", "focusText": "Home", "options": ["Paani", "Ghar", "Madad", "Kitaab"], "answerIndex": 1, "explanation": "Home = Ghar"}, {"type": "mcq", "label": "English word", "prompt": "\"Ghar\" ko English mein kya kehte hain?", "focusText": "Ghar", "options": ["Sleep", "School", "Eat", "Home"], "answerIndex": 3, "explanation": "Ghar = Home"}, {"type": "listen", "label": "Suno aur chuno", "prompt": "Suno aur sahi matlab chuno", "audioText": "Home", "options": ["Paani", "Ghar", "Madad", "Kitaab"], "answerIndex": 1, "explanation": "Home = Ghar"}, {"type": "speak", "label": "Bolo", "prompt": "Mic dabao aur yeh word bolo", "targetText": "Home", "audioText": "Home", "explanation": "Home = Ghar"}]}, {"id": "easy-milk", "level": 4, "tier": "beginner", "emoji": "🥛", "word": "Milk", "pronounce": "MILK", "pos": "Daily word", "shortMeaning": "Doodh", "meanings": [{"title": "Doodh", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "I drink milk.", "hi": "Main doodh peeta hoon."}, {"en": "The milk is hot.", "hi": "Doodh garam hai."}, {"en": "I drink milk.", "hi": "Main doodh peeta hoon."}], "questions": [{"type": "mcq", "label": "Matlab batao", "prompt": "\"Milk\" ka matlab kya hai?", "focusText": "Milk", "options": ["Khana khaana", "Jaana", "Dost", "Doodh"], "answerIndex": 3, "explanation": "Milk = Doodh"}, {"type": "mcq", "label": "English word", "prompt": "\"Doodh\" ko English mein kya kehte hain?", "focusText": "Doodh", "options": ["Book", "Sleep", "Milk", "Eat"], "answerIndex": 2, "explanation": "Doodh = Milk"}, {"type": "listen", "label": "Suno aur chuno", "prompt": "Suno aur sahi matlab chuno", "audioText": "Milk", "options": ["Khana khaana", "Jaana", "Dost", "Doodh"], "answerIndex": 3, "explanation": "Milk = Doodh"}, {"type": "speak", "label": "Bolo", "prompt": "Mic dabao aur yeh word bolo", "targetText": "Milk", "audioText": "Milk", "explanation": "Milk = Doodh"}]}, {"id": "easy-eat", "level": 5, "tier": "beginner", "emoji": "🍽️", "word": "Eat", "pronounce": "EET", "pos": "Daily word", "shortMeaning": "Khana khaana", "meanings": [{"title": "Khana khaana", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "I eat food.", "hi": "Main khana khaata hoon."}, {"en": "Please eat now.", "hi": "Ab khana khaiye."}, {"en": "I eat food.", "hi": "Main khana khaata hoon."}], "questions": [{"type": "mcq", "label": "Matlab batao", "prompt": "\"Eat\" ka matlab kya hai?", "focusText": "Eat", "options": ["Jaana", "Paathshala", "Khana khaana", "Paani"], "answerIndex": 2, "explanation": "Eat = Khana khaana"}, {"type": "mcq", "label": "English word", "prompt": "\"Khana khaana\" ko English mein kya kehte hain?", "focusText": "Khana khaana", "options": ["Good", "Food", "Book", "Eat"], "answerIndex": 3, "explanation": "Khana khaana = Eat"}, {"type": "listen", "label": "Suno aur chuno", "prompt": "Suno aur sahi matlab chuno", "audioText": "Eat", "options": ["Jaana", "Paathshala", "Khana khaana", "Paani"], "answerIndex": 2, "explanation": "Eat = Khana khaana"}, {"type": "speak", "label": "Bolo", "prompt": "Mic dabao aur yeh word bolo", "targetText": "Eat", "audioText": "Eat", "explanation": "Eat = Khana khaana"}]}, {"id": "easy-drink", "level": 6, "tier": "intermediate", "emoji": "🥤", "word": "Drink", "pronounce": "DRINK", "pos": "Daily word", "shortMeaning": "Peena", "meanings": [{"title": "Peena", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "I drink water.", "hi": "Main paani peeta hoon."}, {"en": "Please drink milk.", "hi": "Doodh peejiye."}, {"en": "I drink water.", "hi": "Main paani peeta hoon."}], "questions": [{"type": "mcq", "label": "Matlab batao", "prompt": "\"Drink\" ka matlab kya hai?", "focusText": "Drink", "options": ["Khana khaana", "Dhanyavaad", "Aana", "Peena"], "answerIndex": 3, "explanation": "Drink = Peena"}, {"type": "mcq", "label": "English word", "prompt": "\"Peena\" ko English mein kya kehte hain?", "focusText": "Peena", "options": ["Come", "Drink", "Friend", "Water"], "answerIndex": 1, "explanation": "Peena = Drink"}, {"type": "listen", "label": "Suno aur chuno", "prompt": "Suno aur sahi matlab chuno", "audioText": "Drink", "options": ["Khana khaana", "Dhanyavaad", "Aana", "Peena"], "answerIndex": 3, "explanation": "Drink = Peena"}, {"type": "speak", "label": "Bolo", "prompt": "Mic dabao aur yeh word bolo", "targetText": "Drink", "audioText": "Drink", "explanation": "Drink = Peena"}]}, {"id": "easy-book", "level": 7, "tier": "intermediate", "emoji": "📘", "word": "Book", "pronounce": "BUK", "pos": "Daily word", "shortMeaning": "Kitaab", "meanings": [{"title": "Kitaab", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "This is my book.", "hi": "Yeh meri kitaab hai."}, {"en": "I read a book.", "hi": "Main kitaab padhta hoon."}, {"en": "This is my book.", "hi": "Yeh meri kitaab hai."}], "questions": [{"type": "mcq", "label": "Matlab batao", "prompt": "\"Book\" ka matlab kya hai?", "focusText": "Book", "options": ["Paathshala", "Sona", "Kitaab", "Ghar"], "answerIndex": 2, "explanation": "Book = Kitaab"}, {"type": "mcq", "label": "English word", "prompt": "\"Kitaab\" ko English mein kya kehte hain?", "focusText": "Kitaab", "options": ["Sleep", "Friend", "Book", "Food"], "answerIndex": 2, "explanation": "Kitaab = Book"}, {"type": "listen", "label": "Suno aur chuno", "prompt": "Suno aur sahi matlab chuno", "audioText": "Book", "options": ["Paathshala", "Sona", "Kitaab", "Ghar"], "answerIndex": 2, "explanation": "Book = Kitaab"}, {"type": "speak", "label": "Bolo", "prompt": "Mic dabao aur yeh word bolo", "targetText": "Book", "audioText": "Book", "explanation": "Book = Kitaab"}]}, {"id": "easy-school", "level": 8, "tier": "intermediate", "emoji": "🏫", "word": "School", "pronounce": "SKOOL", "pos": "Daily word", "shortMeaning": "Paathshala", "meanings": [{"title": "Paathshala", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "I go to school.", "hi": "Main school jaata hoon."}, {"en": "My school is big.", "hi": "Mera school bada hai."}, {"en": "I go to school.", "hi": "Main school jaata hoon."}], "questions": [{"type": "mcq", "label": "Matlab batao", "prompt": "\"School\" ka matlab kya hai?", "focusText": "School", "options": ["Accha", "Paathshala", "Dost", "Peena"], "answerIndex": 1, "explanation": "School = Paathshala"}, {"type": "mcq", "label": "English word", "prompt": "\"Paathshala\" ko English mein kya kehte hain?", "focusText": "Paathshala", "options": ["Good", "Eat", "Come", "School"], "answerIndex": 3, "explanation": "Paathshala = School"}, {"type": "listen", "label": "Suno aur chuno", "prompt": "Suno aur sahi matlab chuno", "audioText": "School", "options": ["Accha", "Paathshala", "Dost", "Peena"], "answerIndex": 1, "explanation": "School = Paathshala"}, {"type": "speak", "label": "Bolo", "prompt": "Mic dabao aur yeh word bolo", "targetText": "School", "audioText": "School", "explanation": "School = Paathshala"}]}, {"id": "easy-friend", "level": 9, "tier": "intermediate", "emoji": "🤝", "word": "Friend", "pronounce": "FREND", "pos": "Daily word", "shortMeaning": "Dost", "meanings": [{"title": "Dost", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "He is my friend.", "hi": "Woh mera dost hai."}, {"en": "I call my friend.", "hi": "Main apne dost ko phone karta hoon."}, {"en": "He is my friend.", "hi": "Woh mera dost hai."}], "questions": [{"type": "mcq", "label": "Matlab batao", "prompt": "\"Friend\" ka matlab kya hai?", "focusText": "Friend", "options": ["Jaana", "Doodh", "Dost", "Ghar"], "answerIndex": 2, "explanation": "Friend = Dost"}, {"type": "mcq", "label": "English word", "prompt": "\"Dost\" ko English mein kya kehte hain?", "focusText": "Dost", "options": ["Book", "Friend", "Go", "Drink"], "answerIndex": 1, "explanation": "Dost = Friend"}, {"type": "listen", "label": "Suno aur chuno", "prompt": "Suno aur sahi matlab chuno", "audioText": "Friend", "options": ["Jaana", "Doodh", "Dost", "Ghar"], "answerIndex": 2, "explanation": "Friend = Dost"}, {"type": "speak", "label": "Bolo", "prompt": "Mic dabao aur yeh word bolo", "targetText": "Friend", "audioText": "Friend", "explanation": "Friend = Dost"}]}, {"id": "easy-go", "level": 10, "tier": "intermediate", "emoji": "🚶", "word": "Go", "pronounce": "GOH", "pos": "Daily word", "shortMeaning": "Jaana", "meanings": [{"title": "Jaana", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "I go home.", "hi": "Main ghar jaata hoon."}, {"en": "Let us go.", "hi": "Chalo chalein."}, {"en": "I go home.", "hi": "Main ghar jaata hoon."}], "questions": [{"type": "mcq", "label": "Matlab batao", "prompt": "\"Go\" ka matlab kya hai?", "focusText": "Go", "options": ["Aana", "Jaana", "Dost", "Sona"], "answerIndex": 1, "explanation": "Go = Jaana"}, {"type": "mcq", "label": "English word", "prompt": "\"Jaana\" ko English mein kya kehte hain?", "focusText": "Jaana", "options": ["Thank you", "Friend", "Go", "Help"], "answerIndex": 2, "explanation": "Jaana = Go"}, {"type": "listen", "label": "Suno aur chuno", "prompt": "Suno aur sahi matlab chuno", "audioText": "Go", "options": ["Aana", "Jaana", "Dost", "Sona"], "answerIndex": 1, "explanation": "Go = Jaana"}, {"type": "speak", "label": "Bolo", "prompt": "Mic dabao aur yeh word bolo", "targetText": "Go", "audioText": "Go", "explanation": "Go = Jaana"}]}, {"id": "easy-come", "level": 11, "tier": "advanced", "emoji": "👋", "word": "Come", "pronounce": "KUM", "pos": "Daily word", "shortMeaning": "Aana", "meanings": [{"title": "Aana", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "Please come here.", "hi": "Yahan aaiye."}, {"en": "Come to my home.", "hi": "Mere ghar aaiye."}, {"en": "Please come here.", "hi": "Yahan aaiye."}], "questions": [{"type": "mcq", "label": "Matlab batao", "prompt": "\"Come\" ka matlab kya hai?", "focusText": "Come", "options": ["Paathshala", "Aana", "Jaana", "Peena"], "answerIndex": 1, "explanation": "Come = Aana"}, {"type": "mcq", "label": "English word", "prompt": "\"Aana\" ko English mein kya kehte hain?", "focusText": "Aana", "options": ["Come", "Drink", "School", "Book"], "answerIndex": 0, "explanation": "Aana = Come"}, {"type": "listen", "label": "Suno aur chuno", "prompt": "Suno aur sahi matlab chuno", "audioText": "Come", "options": ["Paathshala", "Aana", "Jaana", "Peena"], "answerIndex": 1, "explanation": "Come = Aana"}, {"type": "speak", "label": "Bolo", "prompt": "Mic dabao aur yeh word bolo", "targetText": "Come", "audioText": "Come", "explanation": "Come = Aana"}]}, {"id": "easy-sleep", "level": 12, "tier": "advanced", "emoji": "😴", "word": "Sleep", "pronounce": "SLEEP", "pos": "Daily word", "shortMeaning": "Sona", "meanings": [{"title": "Sona", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "I sleep at night.", "hi": "Main raat ko sota hoon."}, {"en": "Go to sleep.", "hi": "So jaao."}, {"en": "I sleep at night.", "hi": "Main raat ko sota hoon."}], "questions": [{"type": "mcq", "label": "Matlab batao", "prompt": "\"Sleep\" ka matlab kya hai?", "focusText": "Sleep", "options": ["Sona", "Paathshala", "Paani", "Jaana"], "answerIndex": 0, "explanation": "Sleep = Sona"}, {"type": "mcq", "label": "English word", "prompt": "\"Sona\" ko English mein kya kehte hain?", "focusText": "Sona", "options": ["Sleep", "Go", "Home", "Friend"], "answerIndex": 0, "explanation": "Sona = Sleep"}, {"type": "listen", "label": "Suno aur chuno", "prompt": "Suno aur sahi matlab chuno", "audioText": "Sleep", "options": ["Sona", "Paathshala", "Paani", "Jaana"], "answerIndex": 0, "explanation": "Sleep = Sona"}, {"type": "speak", "label": "Bolo", "prompt": "Mic dabao aur yeh word bolo", "targetText": "Sleep", "audioText": "Sleep", "explanation": "Sleep = Sona"}]}, {"id": "easy-good", "level": 13, "tier": "advanced", "emoji": "👍", "word": "Good", "pronounce": "GUD", "pos": "Daily word", "shortMeaning": "Accha", "meanings": [{"title": "Accha", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "You are good.", "hi": "Aap acche hain."}, {"en": "The book is good.", "hi": "Kitaab acchi hai."}, {"en": "You are good.", "hi": "Aap acche hain."}], "questions": [{"type": "mcq", "label": "Matlab batao", "prompt": "\"Good\" ka matlab kya hai?", "focusText": "Good", "options": ["Khana", "Aana", "Accha", "Paani"], "answerIndex": 2, "explanation": "Good = Accha"}, {"type": "mcq", "label": "English word", "prompt": "\"Accha\" ko English mein kya kehte hain?", "focusText": "Accha", "options": ["Eat", "Water", "Good", "Help"], "answerIndex": 2, "explanation": "Accha = Good"}, {"type": "listen", "label": "Suno aur chuno", "prompt": "Suno aur sahi matlab chuno", "audioText": "Good", "options": ["Khana", "Aana", "Accha", "Paani"], "answerIndex": 2, "explanation": "Good = Accha"}, {"type": "speak", "label": "Bolo", "prompt": "Mic dabao aur yeh word bolo", "targetText": "Good", "audioText": "Good", "explanation": "Good = Accha"}]}, {"id": "easy-help", "level": 14, "tier": "advanced", "emoji": "🆘", "word": "Help", "pronounce": "HELP", "pos": "Daily word", "shortMeaning": "Madad", "meanings": [{"title": "Madad", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "Please help me.", "hi": "Meri madad kijiye."}, {"en": "I help my friend.", "hi": "Main apne dost ki madad karta hoon."}, {"en": "Please help me.", "hi": "Meri madad kijiye."}], "questions": [{"type": "mcq", "label": "Matlab batao", "prompt": "\"Help\" ka matlab kya hai?", "focusText": "Help", "options": ["Madad", "Accha", "Jaana", "Ghar"], "answerIndex": 0, "explanation": "Help = Madad"}, {"type": "mcq", "label": "English word", "prompt": "\"Madad\" ko English mein kya kehte hain?", "focusText": "Madad", "options": ["Home", "Help", "Eat", "Thank you"], "answerIndex": 1, "explanation": "Madad = Help"}, {"type": "listen", "label": "Suno aur chuno", "prompt": "Suno aur sahi matlab chuno", "audioText": "Help", "options": ["Madad", "Accha", "Jaana", "Ghar"], "answerIndex": 0, "explanation": "Help = Madad"}, {"type": "speak", "label": "Bolo", "prompt": "Mic dabao aur yeh word bolo", "targetText": "Help", "audioText": "Help", "explanation": "Help = Madad"}]}, {"id": "easy-thank-you", "level": 15, "tier": "advanced", "emoji": "🙏", "word": "Thank you", "pronounce": "THANK yoo", "pos": "Daily word", "shortMeaning": "Dhanyavaad", "meanings": [{"title": "Dhanyavaad", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "Thank you for the food.", "hi": "Khane ke liye dhanyavaad."}, {"en": "Thank you, my friend.", "hi": "Dhanyavaad, mere dost."}, {"en": "Thank you for the food.", "hi": "Khane ke liye dhanyavaad."}], "questions": [{"type": "mcq", "label": "Matlab batao", "prompt": "\"Thank you\" ka matlab kya hai?", "focusText": "Thank you", "options": ["Aana", "Sona", "Khana khaana", "Dhanyavaad"], "answerIndex": 3, "explanation": "Thank you = Dhanyavaad"}, {"type": "mcq", "label": "English word", "prompt": "\"Dhanyavaad\" ko English mein kya kehte hain?", "focusText": "Dhanyavaad", "options": ["Thank you", "Food", "Help", "School"], "answerIndex": 0, "explanation": "Dhanyavaad = Thank you"}, {"type": "listen", "label": "Suno aur chuno", "prompt": "Suno aur sahi matlab chuno", "audioText": "Thank you", "options": ["Aana", "Sona", "Khana khaana", "Dhanyavaad"], "answerIndex": 3, "explanation": "Thank you = Dhanyavaad"}, {"type": "speak", "label": "Bolo", "prompt": "Mic dabao aur yeh word bolo", "targetText": "Thank you", "audioText": "Thank you", "explanation": "Thank you = Dhanyavaad"}]}];
+window.SEEKHO_WORDS = [{"id": "easy-water", "level": 1, "tier": "beginner", "emoji": "💧", "word": "Water", "pronounce": "WAW-ter", "pos": "Daily word", "shortMeaning": "Paani", "meanings": [{"title": "Paani", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "I want water.", "hi": "Mujhe paani chahiye."}, {"en": "This water is cold.", "hi": "Yeh paani thanda hai."}, {"en": "I want water.", "hi": "Mujhe paani chahiye."}], "questions": [{"type": "mcq", "label": "Easy Q1", "prompt": "\"Paani\" ko English mein kya kehte hain?", "focusText": "Paani", "options": ["Go", "Help", "Friend", "Water"], "answerIndex": 3, "explanation": "Paani = Water"}, {"type": "mcq", "label": "Easy Q2", "prompt": "\"Mujhe paani chahiye.\" ko English mein kaise bolein?", "focusText": "Mujhe paani chahiye.", "options": ["I drink milk.", "I sleep at night.", "I want water.", "I am at home."], "answerIndex": 2, "explanation": "Mujhe paani chahiye. = I want water."}, {"type": "mcq", "label": "Easy Q3", "prompt": "Sahi English word chuno: \"Paani\" (Shuruat: W...)", "focusText": "Paani", "options": ["Home", "Sleep", "Water", "Come"], "answerIndex": 2, "explanation": "Paani ki English spelling: Water"}, {"type": "mcq", "label": "Easy Q4", "prompt": "\"Yeh paani thanda hai.\" — iska sahi English sentence kya hai?", "focusText": "Yeh paani thanda hai.", "options": ["He is my friend.", "I drink milk.", "This water is cold.", "I eat food."], "answerIndex": 2, "explanation": "Yeh paani thanda hai. = This water is cold."}, {"type": "mcq", "label": "Easy Q5", "prompt": "Khaali jagah bharo: I want _____.", "focusText": "Mujhe paani chahiye.", "options": ["Eat", "Water", "Food", "Sleep"], "answerIndex": 1, "explanation": "Sahi sentence: I want water."}, {"type": "mcq", "label": "Easy Q6", "prompt": "Agar aapko bolna ho \"Mujhe paani chahiye.\", to English mein kya kahoge?", "focusText": "Mujhe paani chahiye.", "options": ["Please come here.", "I sleep at night.", "I want water.", "Thank you for the food."], "answerIndex": 2, "explanation": "Sahi jawab: I want water."}, {"type": "listen", "label": "Easy Q7 (Suno)", "prompt": "Suno aur \"Paani\" wala sahi English word chuno", "audioText": "Water", "focusText": "Paani", "options": ["Water", "Food", "Sleep", "Help"], "answerIndex": 0, "explanation": "Paani = Water"}, {"type": "mcq", "label": "Easy Q8", "prompt": "Roz ki baat: \"Yeh paani thanda hai.\" ko English mein kaise kahenge?", "focusText": "Yeh paani thanda hai.", "options": ["You are good.", "Please help me.", "Thank you for the food.", "This water is cold."], "answerIndex": 3, "explanation": "Sahi jawab: This water is cold."}, {"type": "mcq", "label": "Easy Q9", "prompt": "\"Water\" ka matlab \"Paani\" hai. Sahi English word pehchano:", "focusText": "Paani", "options": ["Help", "Eat", "Water", "Thank you"], "answerIndex": 2, "explanation": "Paani = Water"}, {"type": "mcq", "label": "Easy Q10 (Final)", "prompt": "Last easy sawaal: \"Mujhe paani chahiye.\" ka English sentence chuno", "focusText": "Mujhe paani chahiye.", "options": ["Thank you for the food.", "I want water.", "I eat food.", "I sleep at night."], "answerIndex": 1, "explanation": "Shabaash! Mujhe paani chahiye. = I want water."}]}, {"id": "easy-food", "level": 2, "tier": "beginner", "emoji": "🍛", "word": "Food", "pronounce": "FOOD", "pos": "Daily word", "shortMeaning": "Khana", "meanings": [{"title": "Khana", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "The food is good.", "hi": "Khana accha hai."}, {"en": "I want food.", "hi": "Mujhe khana chahiye."}, {"en": "The food is good.", "hi": "Khana accha hai."}], "questions": [{"type": "mcq", "label": "Easy Q1", "prompt": "\"Khana\" ko English mein kya kehte hain?", "focusText": "Khana", "options": ["Milk", "Eat", "Good", "Food"], "answerIndex": 3, "explanation": "Khana = Food"}, {"type": "mcq", "label": "Easy Q2", "prompt": "\"Khana accha hai.\" ko English mein kaise bolein?", "focusText": "Khana accha hai.", "options": ["The food is good.", "I want water.", "I eat food.", "This is my book."], "answerIndex": 0, "explanation": "Khana accha hai. = The food is good."}, {"type": "mcq", "label": "Easy Q3", "prompt": "Sahi English word chuno: \"Khana\" (Shuruat: F...)", "focusText": "Khana", "options": ["Milk", "Friend", "Food", "Come"], "answerIndex": 2, "explanation": "Khana ki English spelling: Food"}, {"type": "mcq", "label": "Easy Q4", "prompt": "\"Mujhe khana chahiye.\" — iska sahi English sentence kya hai?", "focusText": "Mujhe khana chahiye.", "options": ["I drink milk.", "Please help me.", "I want food.", "I want water."], "answerIndex": 2, "explanation": "Mujhe khana chahiye. = I want food."}, {"type": "mcq", "label": "Easy Q5", "prompt": "Khaali jagah bharo: The _____ is good.", "focusText": "Khana accha hai.", "options": ["Milk", "Eat", "Food", "Thank you"], "answerIndex": 2, "explanation": "Sahi sentence: The food is good."}, {"type": "mcq", "label": "Easy Q6", "prompt": "Agar aapko bolna ho \"Khana accha hai.\", to English mein kya kahoge?", "focusText": "Khana accha hai.", "options": ["You are good.", "I drink water.", "This is my book.", "The food is good."], "answerIndex": 3, "explanation": "Sahi jawab: The food is good."}, {"type": "listen", "label": "Easy Q7 (Suno)", "prompt": "Suno aur \"Khana\" wala sahi English word chuno", "audioText": "Food", "focusText": "Khana", "options": ["Food", "Drink", "Sleep", "Book"], "answerIndex": 0, "explanation": "Khana = Food"}, {"type": "mcq", "label": "Easy Q8", "prompt": "Roz ki baat: \"Mujhe khana chahiye.\" ko English mein kaise kahenge?", "focusText": "Mujhe khana chahiye.", "options": ["This is my book.", "Please come here.", "Please help me.", "I want food."], "answerIndex": 3, "explanation": "Sahi jawab: I want food."}, {"type": "mcq", "label": "Easy Q9", "prompt": "\"Food\" ka matlab \"Khana\" hai. Sahi English word pehchano:", "focusText": "Khana", "options": ["Eat", "Food", "Book", "Friend"], "answerIndex": 1, "explanation": "Khana = Food"}, {"type": "mcq", "label": "Easy Q10 (Final)", "prompt": "Last easy sawaal: \"Khana accha hai.\" ka English sentence chuno", "focusText": "Khana accha hai.", "options": ["The food is good.", "I eat food.", "I drink water.", "I want water."], "answerIndex": 0, "explanation": "Shabaash! Khana accha hai. = The food is good."}]}, {"id": "easy-home", "level": 3, "tier": "beginner", "emoji": "🏠", "word": "Home", "pronounce": "HOHM", "pos": "Daily word", "shortMeaning": "Ghar", "meanings": [{"title": "Ghar", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "I am at home.", "hi": "Main ghar par hoon."}, {"en": "This is my home.", "hi": "Yeh mera ghar hai."}, {"en": "I am at home.", "hi": "Main ghar par hoon."}], "questions": [{"type": "mcq", "label": "Easy Q1", "prompt": "\"Ghar\" ko English mein kya kehte hain?", "focusText": "Ghar", "options": ["Help", "Eat", "Sleep", "Home"], "answerIndex": 3, "explanation": "Ghar = Home"}, {"type": "mcq", "label": "Easy Q2", "prompt": "\"Main ghar par hoon.\" ko English mein kaise bolein?", "focusText": "Main ghar par hoon.", "options": ["I go to school.", "The food is good.", "I eat food.", "I am at home."], "answerIndex": 3, "explanation": "Main ghar par hoon. = I am at home."}, {"type": "mcq", "label": "Easy Q3", "prompt": "Sahi English word chuno: \"Ghar\" (Shuruat: H...)", "focusText": "Ghar", "options": ["School", "Good", "Home", "Food"], "answerIndex": 2, "explanation": "Ghar ki English spelling: Home"}, {"type": "mcq", "label": "Easy Q4", "prompt": "\"Yeh mera ghar hai.\" — iska sahi English sentence kya hai?", "focusText": "Yeh mera ghar hai.", "options": ["I go to school.", "This is my home.", "I go home.", "The food is good."], "answerIndex": 1, "explanation": "Yeh mera ghar hai. = This is my home."}, {"type": "mcq", "label": "Easy Q5", "prompt": "Khaali jagah bharo: I am at _____.", "focusText": "Main ghar par hoon.", "options": ["Food", "Home", "Eat", "Drink"], "answerIndex": 1, "explanation": "Sahi sentence: I am at home."}, {"type": "mcq", "label": "Easy Q6", "prompt": "Agar aapko bolna ho \"Main ghar par hoon.\", to English mein kya kahoge?", "focusText": "Main ghar par hoon.", "options": ["I want water.", "I am at home.", "I drink water.", "You are good."], "answerIndex": 1, "explanation": "Sahi jawab: I am at home."}, {"type": "listen", "label": "Easy Q7 (Suno)", "prompt": "Suno aur \"Ghar\" wala sahi English word chuno", "audioText": "Home", "focusText": "Ghar", "options": ["Book", "Go", "Home", "Thank you"], "answerIndex": 2, "explanation": "Ghar = Home"}, {"type": "mcq", "label": "Easy Q8", "prompt": "Roz ki baat: \"Yeh mera ghar hai.\" ko English mein kaise kahenge?", "focusText": "Yeh mera ghar hai.", "options": ["This is my home.", "I eat food.", "I sleep at night.", "He is my friend."], "answerIndex": 0, "explanation": "Sahi jawab: This is my home."}, {"type": "mcq", "label": "Easy Q9", "prompt": "\"Home\" ka matlab \"Ghar\" hai. Sahi English word pehchano:", "focusText": "Ghar", "options": ["Milk", "Help", "Home", "Go"], "answerIndex": 2, "explanation": "Ghar = Home"}, {"type": "mcq", "label": "Easy Q10 (Final)", "prompt": "Last easy sawaal: \"Main ghar par hoon.\" ka English sentence chuno", "focusText": "Main ghar par hoon.", "options": ["I am at home.", "The food is good.", "Please come here.", "He is my friend."], "answerIndex": 0, "explanation": "Shabaash! Main ghar par hoon. = I am at home."}]}, {"id": "easy-milk", "level": 4, "tier": "beginner", "emoji": "🥛", "word": "Milk", "pronounce": "MILK", "pos": "Daily word", "shortMeaning": "Doodh", "meanings": [{"title": "Doodh", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "I drink milk.", "hi": "Main doodh peeta hoon."}, {"en": "The milk is hot.", "hi": "Doodh garam hai."}, {"en": "I drink milk.", "hi": "Main doodh peeta hoon."}], "questions": [{"type": "mcq", "label": "Easy Q1", "prompt": "\"Doodh\" ko English mein kya kehte hain?", "focusText": "Doodh", "options": ["Water", "Milk", "Come", "Friend"], "answerIndex": 1, "explanation": "Doodh = Milk"}, {"type": "mcq", "label": "Easy Q2", "prompt": "\"Main doodh peeta hoon.\" ko English mein kaise bolein?", "focusText": "Main doodh peeta hoon.", "options": ["I am at home.", "I want water.", "Please help me.", "I drink milk."], "answerIndex": 3, "explanation": "Main doodh peeta hoon. = I drink milk."}, {"type": "mcq", "label": "Easy Q3", "prompt": "Sahi English word chuno: \"Doodh\" (Shuruat: M...)", "focusText": "Doodh", "options": ["Come", "Milk", "Home", "Friend"], "answerIndex": 1, "explanation": "Doodh ki English spelling: Milk"}, {"type": "mcq", "label": "Easy Q4", "prompt": "\"Doodh garam hai.\" — iska sahi English sentence kya hai?", "focusText": "Doodh garam hai.", "options": ["The milk is hot.", "The food is good.", "I go home.", "I sleep at night."], "answerIndex": 0, "explanation": "Doodh garam hai. = The milk is hot."}, {"type": "mcq", "label": "Easy Q5", "prompt": "Khaali jagah bharo: I drink _____.", "focusText": "Main doodh peeta hoon.", "options": ["Good", "Thank you", "Milk", "Sleep"], "answerIndex": 2, "explanation": "Sahi sentence: I drink milk."}, {"type": "mcq", "label": "Easy Q6", "prompt": "Agar aapko bolna ho \"Main doodh peeta hoon.\", to English mein kya kahoge?", "focusText": "Main doodh peeta hoon.", "options": ["I drink milk.", "I go to school.", "I want water.", "Please come here."], "answerIndex": 0, "explanation": "Sahi jawab: I drink milk."}, {"type": "listen", "label": "Easy Q7 (Suno)", "prompt": "Suno aur \"Doodh\" wala sahi English word chuno", "audioText": "Milk", "focusText": "Doodh", "options": ["Milk", "Help", "Drink", "Come"], "answerIndex": 0, "explanation": "Doodh = Milk"}, {"type": "mcq", "label": "Easy Q8", "prompt": "Roz ki baat: \"Doodh garam hai.\" ko English mein kaise kahenge?", "focusText": "Doodh garam hai.", "options": ["He is my friend.", "The milk is hot.", "The food is good.", "This is my book."], "answerIndex": 1, "explanation": "Sahi jawab: The milk is hot."}, {"type": "mcq", "label": "Easy Q9", "prompt": "\"Milk\" ka matlab \"Doodh\" hai. Sahi English word pehchano:", "focusText": "Doodh", "options": ["Thank you", "Milk", "Sleep", "Home"], "answerIndex": 1, "explanation": "Doodh = Milk"}, {"type": "mcq", "label": "Easy Q10 (Final)", "prompt": "Last easy sawaal: \"Main doodh peeta hoon.\" ka English sentence chuno", "focusText": "Main doodh peeta hoon.", "options": ["I drink milk.", "This is my book.", "Please come here.", "I drink water."], "answerIndex": 0, "explanation": "Shabaash! Main doodh peeta hoon. = I drink milk."}]}, {"id": "easy-eat", "level": 5, "tier": "beginner", "emoji": "🍽️", "word": "Eat", "pronounce": "EET", "pos": "Daily word", "shortMeaning": "Khana khaana", "meanings": [{"title": "Khana khaana", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "I eat food.", "hi": "Main khana khaata hoon."}, {"en": "Please eat now.", "hi": "Ab khana khaiye."}, {"en": "I eat food.", "hi": "Main khana khaata hoon."}], "questions": [{"type": "mcq", "label": "Easy Q1", "prompt": "\"Khana khaana\" ko English mein kya kehte hain?", "focusText": "Khana khaana", "options": ["Milk", "Thank you", "Eat", "Book"], "answerIndex": 2, "explanation": "Khana khaana = Eat"}, {"type": "mcq", "label": "Easy Q2", "prompt": "\"Main khana khaata hoon.\" ko English mein kaise bolein?", "focusText": "Main khana khaata hoon.", "options": ["I want water.", "I eat food.", "I drink water.", "I go home."], "answerIndex": 1, "explanation": "Main khana khaata hoon. = I eat food."}, {"type": "mcq", "label": "Easy Q3", "prompt": "Sahi English word chuno: \"Khana khaana\" (Shuruat: E...)", "focusText": "Khana khaana", "options": ["Friend", "Home", "Book", "Eat"], "answerIndex": 3, "explanation": "Khana khaana ki English spelling: Eat"}, {"type": "mcq", "label": "Easy Q4", "prompt": "\"Ab khana khaiye.\" — iska sahi English sentence kya hai?", "focusText": "Ab khana khaiye.", "options": ["I drink water.", "Please eat now.", "I am at home.", "Please help me."], "answerIndex": 1, "explanation": "Ab khana khaiye. = Please eat now."}, {"type": "mcq", "label": "Easy Q5", "prompt": "Khaali jagah bharo: I _____ food.", "focusText": "Main khana khaata hoon.", "options": ["Food", "Water", "Book", "Eat"], "answerIndex": 3, "explanation": "Sahi sentence: I eat food."}, {"type": "mcq", "label": "Easy Q6", "prompt": "Agar aapko bolna ho \"Main khana khaata hoon.\", to English mein kya kahoge?", "focusText": "Main khana khaata hoon.", "options": ["I eat food.", "You are good.", "I drink water.", "I go home."], "answerIndex": 0, "explanation": "Sahi jawab: I eat food."}, {"type": "listen", "label": "Easy Q7 (Suno)", "prompt": "Suno aur \"Khana khaana\" wala sahi English word chuno", "audioText": "Eat", "focusText": "Khana khaana", "options": ["Eat", "Book", "School", "Home"], "answerIndex": 0, "explanation": "Khana khaana = Eat"}, {"type": "mcq", "label": "Easy Q8", "prompt": "Roz ki baat: \"Ab khana khaiye.\" ko English mein kaise kahenge?", "focusText": "Ab khana khaiye.", "options": ["Please eat now.", "You are good.", "I go home.", "Thank you for the food."], "answerIndex": 0, "explanation": "Sahi jawab: Please eat now."}, {"type": "mcq", "label": "Easy Q9", "prompt": "\"Eat\" ka matlab \"Khana khaana\" hai. Sahi English word pehchano:", "focusText": "Khana khaana", "options": ["Help", "School", "Eat", "Go"], "answerIndex": 2, "explanation": "Khana khaana = Eat"}, {"type": "mcq", "label": "Easy Q10 (Final)", "prompt": "Last easy sawaal: \"Main khana khaata hoon.\" ka English sentence chuno", "focusText": "Main khana khaata hoon.", "options": ["I sleep at night.", "I drink milk.", "I eat food.", "I want water."], "answerIndex": 2, "explanation": "Shabaash! Main khana khaata hoon. = I eat food."}]}, {"id": "easy-drink", "level": 6, "tier": "intermediate", "emoji": "🥤", "word": "Drink", "pronounce": "DRINK", "pos": "Daily word", "shortMeaning": "Peena", "meanings": [{"title": "Peena", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "I drink water.", "hi": "Main paani peeta hoon."}, {"en": "Please drink milk.", "hi": "Doodh peejiye."}, {"en": "I drink water.", "hi": "Main paani peeta hoon."}], "questions": [{"type": "mcq", "label": "Easy Q1", "prompt": "\"Peena\" ko English mein kya kehte hain?", "focusText": "Peena", "options": ["Milk", "Drink", "Book", "Food"], "answerIndex": 1, "explanation": "Peena = Drink"}, {"type": "mcq", "label": "Easy Q2", "prompt": "\"Main paani peeta hoon.\" ko English mein kaise bolein?", "focusText": "Main paani peeta hoon.", "options": ["I am at home.", "I drink milk.", "This is my book.", "I drink water."], "answerIndex": 3, "explanation": "Main paani peeta hoon. = I drink water."}, {"type": "mcq", "label": "Easy Q3", "prompt": "Sahi English word chuno: \"Peena\" (Shuruat: D...)", "focusText": "Peena", "options": ["Eat", "Water", "Food", "Drink"], "answerIndex": 3, "explanation": "Peena ki English spelling: Drink"}, {"type": "mcq", "label": "Easy Q4", "prompt": "\"Doodh peejiye.\" — iska sahi English sentence kya hai?", "focusText": "Doodh peejiye.", "options": ["This is my book.", "I go home.", "Please drink milk.", "I go to school."], "answerIndex": 2, "explanation": "Doodh peejiye. = Please drink milk."}, {"type": "mcq", "label": "Easy Q5", "prompt": "Khaali jagah bharo: I _____ water.", "focusText": "Main paani peeta hoon.", "options": ["Go", "Drink", "Water", "Home"], "answerIndex": 1, "explanation": "Sahi sentence: I drink water."}, {"type": "mcq", "label": "Easy Q6", "prompt": "Agar aapko bolna ho \"Main paani peeta hoon.\", to English mein kya kahoge?", "focusText": "Main paani peeta hoon.", "options": ["I drink water.", "This is my book.", "He is my friend.", "You are good."], "answerIndex": 0, "explanation": "Sahi jawab: I drink water."}, {"type": "listen", "label": "Easy Q7 (Suno)", "prompt": "Suno aur \"Peena\" wala sahi English word chuno", "audioText": "Drink", "focusText": "Peena", "options": ["Thank you", "Milk", "Home", "Drink"], "answerIndex": 3, "explanation": "Peena = Drink"}, {"type": "mcq", "label": "Easy Q8", "prompt": "Roz ki baat: \"Doodh peejiye.\" ko English mein kaise kahenge?", "focusText": "Doodh peejiye.", "options": ["Please help me.", "Thank you for the food.", "The food is good.", "Please drink milk."], "answerIndex": 3, "explanation": "Sahi jawab: Please drink milk."}, {"type": "mcq", "label": "Easy Q9", "prompt": "\"Drink\" ka matlab \"Peena\" hai. Sahi English word pehchano:", "focusText": "Peena", "options": ["Come", "Drink", "Book", "Food"], "answerIndex": 1, "explanation": "Peena = Drink"}, {"type": "mcq", "label": "Easy Q10 (Final)", "prompt": "Last easy sawaal: \"Main paani peeta hoon.\" ka English sentence chuno", "focusText": "Main paani peeta hoon.", "options": ["I drink water.", "The food is good.", "Thank you for the food.", "I am at home."], "answerIndex": 0, "explanation": "Shabaash! Main paani peeta hoon. = I drink water."}]}, {"id": "easy-book", "level": 7, "tier": "intermediate", "emoji": "📘", "word": "Book", "pronounce": "BUK", "pos": "Daily word", "shortMeaning": "Kitaab", "meanings": [{"title": "Kitaab", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "This is my book.", "hi": "Yeh meri kitaab hai."}, {"en": "I read a book.", "hi": "Main kitaab padhta hoon."}, {"en": "This is my book.", "hi": "Yeh meri kitaab hai."}], "questions": [{"type": "mcq", "label": "Easy Q1", "prompt": "\"Kitaab\" ko English mein kya kehte hain?", "focusText": "Kitaab", "options": ["School", "Drink", "Thank you", "Book"], "answerIndex": 3, "explanation": "Kitaab = Book"}, {"type": "mcq", "label": "Easy Q2", "prompt": "\"Yeh meri kitaab hai.\" ko English mein kaise bolein?", "focusText": "Yeh meri kitaab hai.", "options": ["Please help me.", "I want water.", "This is my book.", "Please come here."], "answerIndex": 2, "explanation": "Yeh meri kitaab hai. = This is my book."}, {"type": "mcq", "label": "Easy Q3", "prompt": "Sahi English word chuno: \"Kitaab\" (Shuruat: B...)", "focusText": "Kitaab", "options": ["Book", "Help", "Milk", "Come"], "answerIndex": 0, "explanation": "Kitaab ki English spelling: Book"}, {"type": "mcq", "label": "Easy Q4", "prompt": "\"Main kitaab padhta hoon.\" — iska sahi English sentence kya hai?", "focusText": "Main kitaab padhta hoon.", "options": ["I want water.", "I eat food.", "I am at home.", "I read a book."], "answerIndex": 3, "explanation": "Main kitaab padhta hoon. = I read a book."}, {"type": "mcq", "label": "Easy Q5", "prompt": "Khaali jagah bharo: This is my _____.", "focusText": "Yeh meri kitaab hai.", "options": ["Go", "Milk", "Sleep", "Book"], "answerIndex": 3, "explanation": "Sahi sentence: This is my book."}, {"type": "mcq", "label": "Easy Q6", "prompt": "Agar aapko bolna ho \"Yeh meri kitaab hai.\", to English mein kya kahoge?", "focusText": "Yeh meri kitaab hai.", "options": ["This is my book.", "I go home.", "I eat food.", "Thank you for the food."], "answerIndex": 0, "explanation": "Sahi jawab: This is my book."}, {"type": "listen", "label": "Easy Q7 (Suno)", "prompt": "Suno aur \"Kitaab\" wala sahi English word chuno", "audioText": "Book", "focusText": "Kitaab", "options": ["Milk", "Come", "Book", "Eat"], "answerIndex": 2, "explanation": "Kitaab = Book"}, {"type": "mcq", "label": "Easy Q8", "prompt": "Roz ki baat: \"Main kitaab padhta hoon.\" ko English mein kaise kahenge?", "focusText": "Main kitaab padhta hoon.", "options": ["I drink milk.", "The food is good.", "I read a book.", "Thank you for the food."], "answerIndex": 2, "explanation": "Sahi jawab: I read a book."}, {"type": "mcq", "label": "Easy Q9", "prompt": "\"Book\" ka matlab \"Kitaab\" hai. Sahi English word pehchano:", "focusText": "Kitaab", "options": ["Book", "Water", "Thank you", "Friend"], "answerIndex": 0, "explanation": "Kitaab = Book"}, {"type": "mcq", "label": "Easy Q10 (Final)", "prompt": "Last easy sawaal: \"Yeh meri kitaab hai.\" ka English sentence chuno", "focusText": "Yeh meri kitaab hai.", "options": ["This is my book.", "I drink water.", "I go to school.", "The food is good."], "answerIndex": 0, "explanation": "Shabaash! Yeh meri kitaab hai. = This is my book."}]}, {"id": "easy-school", "level": 8, "tier": "intermediate", "emoji": "🏫", "word": "School", "pronounce": "SKOOL", "pos": "Daily word", "shortMeaning": "Paathshala", "meanings": [{"title": "Paathshala", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "I go to school.", "hi": "Main school jaata hoon."}, {"en": "My school is big.", "hi": "Mera school bada hai."}, {"en": "I go to school.", "hi": "Main school jaata hoon."}], "questions": [{"type": "mcq", "label": "Easy Q1", "prompt": "\"Paathshala\" ko English mein kya kehte hain?", "focusText": "Paathshala", "options": ["Come", "Go", "School", "Sleep"], "answerIndex": 2, "explanation": "Paathshala = School"}, {"type": "mcq", "label": "Easy Q2", "prompt": "\"Main school jaata hoon.\" ko English mein kaise bolein?", "focusText": "Main school jaata hoon.", "options": ["This is my book.", "Please help me.", "I want water.", "I go to school."], "answerIndex": 3, "explanation": "Main school jaata hoon. = I go to school."}, {"type": "mcq", "label": "Easy Q3", "prompt": "Sahi English word chuno: \"Paathshala\" (Shuruat: S...)", "focusText": "Paathshala", "options": ["School", "Book", "Thank you", "Food"], "answerIndex": 0, "explanation": "Paathshala ki English spelling: School"}, {"type": "mcq", "label": "Easy Q4", "prompt": "\"Mera school bada hai.\" — iska sahi English sentence kya hai?", "focusText": "Mera school bada hai.", "options": ["My school is big.", "Please help me.", "This is my book.", "The food is good."], "answerIndex": 0, "explanation": "Mera school bada hai. = My school is big."}, {"type": "mcq", "label": "Easy Q5", "prompt": "Khaali jagah bharo: I go to _____.", "focusText": "Main school jaata hoon.", "options": ["School", "Sleep", "Good", "Come"], "answerIndex": 0, "explanation": "Sahi sentence: I go to school."}, {"type": "mcq", "label": "Easy Q6", "prompt": "Agar aapko bolna ho \"Main school jaata hoon.\", to English mein kya kahoge?", "focusText": "Main school jaata hoon.", "options": ["This is my book.", "Please help me.", "I go to school.", "I am at home."], "answerIndex": 2, "explanation": "Sahi jawab: I go to school."}, {"type": "listen", "label": "Easy Q7 (Suno)", "prompt": "Suno aur \"Paathshala\" wala sahi English word chuno", "audioText": "School", "focusText": "Paathshala", "options": ["Home", "School", "Drink", "Help"], "answerIndex": 1, "explanation": "Paathshala = School"}, {"type": "mcq", "label": "Easy Q8", "prompt": "Roz ki baat: \"Mera school bada hai.\" ko English mein kaise kahenge?", "focusText": "Mera school bada hai.", "options": ["My school is big.", "I am at home.", "You are good.", "I go home."], "answerIndex": 0, "explanation": "Sahi jawab: My school is big."}, {"type": "mcq", "label": "Easy Q9", "prompt": "\"School\" ka matlab \"Paathshala\" hai. Sahi English word pehchano:", "focusText": "Paathshala", "options": ["Sleep", "Help", "School", "Home"], "answerIndex": 2, "explanation": "Paathshala = School"}, {"type": "mcq", "label": "Easy Q10 (Final)", "prompt": "Last easy sawaal: \"Main school jaata hoon.\" ka English sentence chuno", "focusText": "Main school jaata hoon.", "options": ["I go to school.", "I drink water.", "He is my friend.", "This is my book."], "answerIndex": 0, "explanation": "Shabaash! Main school jaata hoon. = I go to school."}]}, {"id": "easy-friend", "level": 9, "tier": "intermediate", "emoji": "🤝", "word": "Friend", "pronounce": "FREND", "pos": "Daily word", "shortMeaning": "Dost", "meanings": [{"title": "Dost", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "He is my friend.", "hi": "Woh mera dost hai."}, {"en": "I call my friend.", "hi": "Main apne dost ko phone karta hoon."}, {"en": "He is my friend.", "hi": "Woh mera dost hai."}], "questions": [{"type": "mcq", "label": "Easy Q1", "prompt": "\"Dost\" ko English mein kya kehte hain?", "focusText": "Dost", "options": ["Drink", "School", "Friend", "Milk"], "answerIndex": 2, "explanation": "Dost = Friend"}, {"type": "mcq", "label": "Easy Q2", "prompt": "\"Woh mera dost hai.\" ko English mein kaise bolein?", "focusText": "Woh mera dost hai.", "options": ["Please come here.", "I drink water.", "I drink milk.", "He is my friend."], "answerIndex": 3, "explanation": "Woh mera dost hai. = He is my friend."}, {"type": "mcq", "label": "Easy Q3", "prompt": "Sahi English word chuno: \"Dost\" (Shuruat: F...)", "focusText": "Dost", "options": ["Food", "Friend", "Come", "Home"], "answerIndex": 1, "explanation": "Dost ki English spelling: Friend"}, {"type": "mcq", "label": "Easy Q4", "prompt": "\"Main apne dost ko phone karta hoon.\" — iska sahi English sentence kya hai?", "focusText": "Main apne dost ko phone karta hoon.", "options": ["I want water.", "Thank you for the food.", "This is my book.", "I call my friend."], "answerIndex": 3, "explanation": "Main apne dost ko phone karta hoon. = I call my friend."}, {"type": "mcq", "label": "Easy Q5", "prompt": "Khaali jagah bharo: He is my _____.", "focusText": "Woh mera dost hai.", "options": ["Good", "Eat", "Water", "Friend"], "answerIndex": 3, "explanation": "Sahi sentence: He is my friend."}, {"type": "mcq", "label": "Easy Q6", "prompt": "Agar aapko bolna ho \"Woh mera dost hai.\", to English mein kya kahoge?", "focusText": "Woh mera dost hai.", "options": ["You are good.", "He is my friend.", "I go home.", "Please come here."], "answerIndex": 1, "explanation": "Sahi jawab: He is my friend."}, {"type": "listen", "label": "Easy Q7 (Suno)", "prompt": "Suno aur \"Dost\" wala sahi English word chuno", "audioText": "Friend", "focusText": "Dost", "options": ["Eat", "Thank you", "Friend", "Home"], "answerIndex": 2, "explanation": "Dost = Friend"}, {"type": "mcq", "label": "Easy Q8", "prompt": "Roz ki baat: \"Main apne dost ko phone karta hoon.\" ko English mein kaise kahenge?", "focusText": "Main apne dost ko phone karta hoon.", "options": ["You are good.", "Please help me.", "I call my friend.", "This is my book."], "answerIndex": 2, "explanation": "Sahi jawab: I call my friend."}, {"type": "mcq", "label": "Easy Q9", "prompt": "\"Friend\" ka matlab \"Dost\" hai. Sahi English word pehchano:", "focusText": "Dost", "options": ["Come", "School", "Go", "Friend"], "answerIndex": 3, "explanation": "Dost = Friend"}, {"type": "mcq", "label": "Easy Q10 (Final)", "prompt": "Last easy sawaal: \"Woh mera dost hai.\" ka English sentence chuno", "focusText": "Woh mera dost hai.", "options": ["I drink milk.", "He is my friend.", "Please help me.", "The food is good."], "answerIndex": 1, "explanation": "Shabaash! Woh mera dost hai. = He is my friend."}]}, {"id": "easy-go", "level": 10, "tier": "intermediate", "emoji": "🚶", "word": "Go", "pronounce": "GOH", "pos": "Daily word", "shortMeaning": "Jaana", "meanings": [{"title": "Jaana", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "I go home.", "hi": "Main ghar jaata hoon."}, {"en": "Let us go.", "hi": "Chalo chalein."}, {"en": "I go home.", "hi": "Main ghar jaata hoon."}], "questions": [{"type": "mcq", "label": "Easy Q1", "prompt": "\"Jaana\" ko English mein kya kehte hain?", "focusText": "Jaana", "options": ["Good", "Drink", "Come", "Go"], "answerIndex": 3, "explanation": "Jaana = Go"}, {"type": "mcq", "label": "Easy Q2", "prompt": "\"Main ghar jaata hoon.\" ko English mein kaise bolein?", "focusText": "Main ghar jaata hoon.", "options": ["Thank you for the food.", "I go home.", "You are good.", "Please come here."], "answerIndex": 1, "explanation": "Main ghar jaata hoon. = I go home."}, {"type": "mcq", "label": "Easy Q3", "prompt": "Sahi English word chuno: \"Jaana\" (Shuruat: G...)", "focusText": "Jaana", "options": ["Help", "Thank you", "Milk", "Go"], "answerIndex": 3, "explanation": "Jaana ki English spelling: Go"}, {"type": "mcq", "label": "Easy Q4", "prompt": "\"Chalo chalein.\" — iska sahi English sentence kya hai?", "focusText": "Chalo chalein.", "options": ["Let us go.", "Thank you for the food.", "I eat food.", "Please help me."], "answerIndex": 0, "explanation": "Chalo chalein. = Let us go."}, {"type": "mcq", "label": "Easy Q5", "prompt": "Khaali jagah bharo: I _____ home.", "focusText": "Main ghar jaata hoon.", "options": ["Eat", "Friend", "Water", "Go"], "answerIndex": 3, "explanation": "Sahi sentence: I go home."}, {"type": "mcq", "label": "Easy Q6", "prompt": "Agar aapko bolna ho \"Main ghar jaata hoon.\", to English mein kya kahoge?", "focusText": "Main ghar jaata hoon.", "options": ["I eat food.", "I go to school.", "This is my book.", "I go home."], "answerIndex": 3, "explanation": "Sahi jawab: I go home."}, {"type": "listen", "label": "Easy Q7 (Suno)", "prompt": "Suno aur \"Jaana\" wala sahi English word chuno", "audioText": "Go", "focusText": "Jaana", "options": ["Eat", "Go", "Book", "Home"], "answerIndex": 1, "explanation": "Jaana = Go"}, {"type": "mcq", "label": "Easy Q8", "prompt": "Roz ki baat: \"Chalo chalein.\" ko English mein kaise kahenge?", "focusText": "Chalo chalein.", "options": ["I drink milk.", "Let us go.", "You are good.", "I sleep at night."], "answerIndex": 1, "explanation": "Sahi jawab: Let us go."}, {"type": "mcq", "label": "Easy Q9", "prompt": "\"Go\" ka matlab \"Jaana\" hai. Sahi English word pehchano:", "focusText": "Jaana", "options": ["Home", "Book", "Friend", "Go"], "answerIndex": 3, "explanation": "Jaana = Go"}, {"type": "mcq", "label": "Easy Q10 (Final)", "prompt": "Last easy sawaal: \"Main ghar jaata hoon.\" ka English sentence chuno", "focusText": "Main ghar jaata hoon.", "options": ["The food is good.", "Thank you for the food.", "I eat food.", "I go home."], "answerIndex": 3, "explanation": "Shabaash! Main ghar jaata hoon. = I go home."}]}, {"id": "easy-come", "level": 11, "tier": "advanced", "emoji": "👋", "word": "Come", "pronounce": "KUM", "pos": "Daily word", "shortMeaning": "Aana", "meanings": [{"title": "Aana", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "Please come here.", "hi": "Yahan aaiye."}, {"en": "Come to my home.", "hi": "Mere ghar aaiye."}, {"en": "Please come here.", "hi": "Yahan aaiye."}], "questions": [{"type": "mcq", "label": "Easy Q1", "prompt": "\"Aana\" ko English mein kya kehte hain?", "focusText": "Aana", "options": ["Come", "Water", "Milk", "Home"], "answerIndex": 0, "explanation": "Aana = Come"}, {"type": "mcq", "label": "Easy Q2", "prompt": "\"Yahan aaiye.\" ko English mein kaise bolein?", "focusText": "Yahan aaiye.", "options": ["Please come here.", "I drink water.", "I want water.", "Please help me."], "answerIndex": 0, "explanation": "Yahan aaiye. = Please come here."}, {"type": "mcq", "label": "Easy Q3", "prompt": "Sahi English word chuno: \"Aana\" (Shuruat: C...)", "focusText": "Aana", "options": ["Sleep", "Thank you", "Go", "Come"], "answerIndex": 3, "explanation": "Aana ki English spelling: Come"}, {"type": "mcq", "label": "Easy Q4", "prompt": "\"Mere ghar aaiye.\" — iska sahi English sentence kya hai?", "focusText": "Mere ghar aaiye.", "options": ["I go to school.", "I drink milk.", "I want water.", "Come to my home."], "answerIndex": 3, "explanation": "Mere ghar aaiye. = Come to my home."}, {"type": "mcq", "label": "Easy Q5", "prompt": "Khaali jagah bharo: Please _____ here.", "focusText": "Yahan aaiye.", "options": ["Come", "Help", "Drink", "Water"], "answerIndex": 0, "explanation": "Sahi sentence: Please come here."}, {"type": "mcq", "label": "Easy Q6", "prompt": "Agar aapko bolna ho \"Yahan aaiye.\", to English mein kya kahoge?", "focusText": "Yahan aaiye.", "options": ["I want water.", "Please come here.", "I am at home.", "I drink milk."], "answerIndex": 1, "explanation": "Sahi jawab: Please come here."}, {"type": "listen", "label": "Easy Q7 (Suno)", "prompt": "Suno aur \"Aana\" wala sahi English word chuno", "audioText": "Come", "focusText": "Aana", "options": ["Help", "Come", "Drink", "Water"], "answerIndex": 1, "explanation": "Aana = Come"}, {"type": "mcq", "label": "Easy Q8", "prompt": "Roz ki baat: \"Mere ghar aaiye.\" ko English mein kaise kahenge?", "focusText": "Mere ghar aaiye.", "options": ["I go home.", "I eat food.", "Come to my home.", "I sleep at night."], "answerIndex": 2, "explanation": "Sahi jawab: Come to my home."}, {"type": "mcq", "label": "Easy Q9", "prompt": "\"Come\" ka matlab \"Aana\" hai. Sahi English word pehchano:", "focusText": "Aana", "options": ["Milk", "Drink", "Help", "Come"], "answerIndex": 3, "explanation": "Aana = Come"}, {"type": "mcq", "label": "Easy Q10 (Final)", "prompt": "Last easy sawaal: \"Yahan aaiye.\" ka English sentence chuno", "focusText": "Yahan aaiye.", "options": ["Please come here.", "I drink water.", "I am at home.", "He is my friend."], "answerIndex": 0, "explanation": "Shabaash! Yahan aaiye. = Please come here."}]}, {"id": "easy-sleep", "level": 12, "tier": "advanced", "emoji": "😴", "word": "Sleep", "pronounce": "SLEEP", "pos": "Daily word", "shortMeaning": "Sona", "meanings": [{"title": "Sona", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "I sleep at night.", "hi": "Main raat ko sota hoon."}, {"en": "Go to sleep.", "hi": "So jaao."}, {"en": "I sleep at night.", "hi": "Main raat ko sota hoon."}], "questions": [{"type": "mcq", "label": "Easy Q1", "prompt": "\"Sona\" ko English mein kya kehte hain?", "focusText": "Sona", "options": ["Come", "Sleep", "Food", "Eat"], "answerIndex": 1, "explanation": "Sona = Sleep"}, {"type": "mcq", "label": "Easy Q2", "prompt": "\"Main raat ko sota hoon.\" ko English mein kaise bolein?", "focusText": "Main raat ko sota hoon.", "options": ["I sleep at night.", "He is my friend.", "Thank you for the food.", "I drink milk."], "answerIndex": 0, "explanation": "Main raat ko sota hoon. = I sleep at night."}, {"type": "mcq", "label": "Easy Q3", "prompt": "Sahi English word chuno: \"Sona\" (Shuruat: S...)", "focusText": "Sona", "options": ["Eat", "Drink", "Sleep", "Friend"], "answerIndex": 2, "explanation": "Sona ki English spelling: Sleep"}, {"type": "mcq", "label": "Easy Q4", "prompt": "\"So jaao.\" — iska sahi English sentence kya hai?", "focusText": "So jaao.", "options": ["You are good.", "Go to sleep.", "I drink milk.", "Please help me."], "answerIndex": 1, "explanation": "So jaao. = Go to sleep."}, {"type": "mcq", "label": "Easy Q5", "prompt": "Khaali jagah bharo: I _____ at night.", "focusText": "Main raat ko sota hoon.", "options": ["Eat", "Water", "Friend", "Sleep"], "answerIndex": 3, "explanation": "Sahi sentence: I sleep at night."}, {"type": "mcq", "label": "Easy Q6", "prompt": "Agar aapko bolna ho \"Main raat ko sota hoon.\", to English mein kya kahoge?", "focusText": "Main raat ko sota hoon.", "options": ["I drink milk.", "I go to school.", "I sleep at night.", "Thank you for the food."], "answerIndex": 2, "explanation": "Sahi jawab: I sleep at night."}, {"type": "listen", "label": "Easy Q7 (Suno)", "prompt": "Suno aur \"Sona\" wala sahi English word chuno", "audioText": "Sleep", "focusText": "Sona", "options": ["Help", "Home", "Food", "Sleep"], "answerIndex": 3, "explanation": "Sona = Sleep"}, {"type": "mcq", "label": "Easy Q8", "prompt": "Roz ki baat: \"So jaao.\" ko English mein kaise kahenge?", "focusText": "So jaao.", "options": ["Go to sleep.", "Please help me.", "He is my friend.", "Please come here."], "answerIndex": 0, "explanation": "Sahi jawab: Go to sleep."}, {"type": "mcq", "label": "Easy Q9", "prompt": "\"Sleep\" ka matlab \"Sona\" hai. Sahi English word pehchano:", "focusText": "Sona", "options": ["Sleep", "Eat", "Water", "Milk"], "answerIndex": 0, "explanation": "Sona = Sleep"}, {"type": "mcq", "label": "Easy Q10 (Final)", "prompt": "Last easy sawaal: \"Main raat ko sota hoon.\" ka English sentence chuno", "focusText": "Main raat ko sota hoon.", "options": ["I am at home.", "I go home.", "I sleep at night.", "This is my book."], "answerIndex": 2, "explanation": "Shabaash! Main raat ko sota hoon. = I sleep at night."}]}, {"id": "easy-good", "level": 13, "tier": "advanced", "emoji": "👍", "word": "Good", "pronounce": "GUD", "pos": "Daily word", "shortMeaning": "Accha", "meanings": [{"title": "Accha", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "You are good.", "hi": "Aap acche hain."}, {"en": "The book is good.", "hi": "Kitaab acchi hai."}, {"en": "You are good.", "hi": "Aap acche hain."}], "questions": [{"type": "mcq", "label": "Easy Q1", "prompt": "\"Accha\" ko English mein kya kehte hain?", "focusText": "Accha", "options": ["School", "Water", "Milk", "Good"], "answerIndex": 3, "explanation": "Accha = Good"}, {"type": "mcq", "label": "Easy Q2", "prompt": "\"Aap acche hain.\" ko English mein kaise bolein?", "focusText": "Aap acche hain.", "options": ["You are good.", "I am at home.", "I sleep at night.", "This is my book."], "answerIndex": 0, "explanation": "Aap acche hain. = You are good."}, {"type": "mcq", "label": "Easy Q3", "prompt": "Sahi English word chuno: \"Accha\" (Shuruat: G...)", "focusText": "Accha", "options": ["Thank you", "Good", "Come", "Sleep"], "answerIndex": 1, "explanation": "Accha ki English spelling: Good"}, {"type": "mcq", "label": "Easy Q4", "prompt": "\"Kitaab acchi hai.\" — iska sahi English sentence kya hai?", "focusText": "Kitaab acchi hai.", "options": ["The book is good.", "I eat food.", "I drink milk.", "I go home."], "answerIndex": 0, "explanation": "Kitaab acchi hai. = The book is good."}, {"type": "mcq", "label": "Easy Q5", "prompt": "Khaali jagah bharo: You are _____.", "focusText": "Aap acche hain.", "options": ["Come", "Book", "Good", "Help"], "answerIndex": 2, "explanation": "Sahi sentence: You are good."}, {"type": "mcq", "label": "Easy Q6", "prompt": "Agar aapko bolna ho \"Aap acche hain.\", to English mein kya kahoge?", "focusText": "Aap acche hain.", "options": ["You are good.", "This is my book.", "He is my friend.", "I am at home."], "answerIndex": 0, "explanation": "Sahi jawab: You are good."}, {"type": "listen", "label": "Easy Q7 (Suno)", "prompt": "Suno aur \"Accha\" wala sahi English word chuno", "audioText": "Good", "focusText": "Accha", "options": ["Home", "Good", "Friend", "Thank you"], "answerIndex": 1, "explanation": "Accha = Good"}, {"type": "mcq", "label": "Easy Q8", "prompt": "Roz ki baat: \"Kitaab acchi hai.\" ko English mein kaise kahenge?", "focusText": "Kitaab acchi hai.", "options": ["I drink milk.", "He is my friend.", "The book is good.", "I go to school."], "answerIndex": 2, "explanation": "Sahi jawab: The book is good."}, {"type": "mcq", "label": "Easy Q9", "prompt": "\"Good\" ka matlab \"Accha\" hai. Sahi English word pehchano:", "focusText": "Accha", "options": ["Sleep", "Go", "Good", "Drink"], "answerIndex": 2, "explanation": "Accha = Good"}, {"type": "mcq", "label": "Easy Q10 (Final)", "prompt": "Last easy sawaal: \"Aap acche hain.\" ka English sentence chuno", "focusText": "Aap acche hain.", "options": ["The food is good.", "This is my book.", "You are good.", "I am at home."], "answerIndex": 2, "explanation": "Shabaash! Aap acche hain. = You are good."}]}, {"id": "easy-help", "level": 14, "tier": "advanced", "emoji": "🆘", "word": "Help", "pronounce": "HELP", "pos": "Daily word", "shortMeaning": "Madad", "meanings": [{"title": "Madad", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "Please help me.", "hi": "Meri madad kijiye."}, {"en": "I help my friend.", "hi": "Main apne dost ki madad karta hoon."}, {"en": "Please help me.", "hi": "Meri madad kijiye."}], "questions": [{"type": "mcq", "label": "Easy Q1", "prompt": "\"Madad\" ko English mein kya kehte hain?", "focusText": "Madad", "options": ["Home", "Help", "Drink", "Friend"], "answerIndex": 1, "explanation": "Madad = Help"}, {"type": "mcq", "label": "Easy Q2", "prompt": "\"Meri madad kijiye.\" ko English mein kaise bolein?", "focusText": "Meri madad kijiye.", "options": ["Thank you for the food.", "The food is good.", "I am at home.", "Please help me."], "answerIndex": 3, "explanation": "Meri madad kijiye. = Please help me."}, {"type": "mcq", "label": "Easy Q3", "prompt": "Sahi English word chuno: \"Madad\" (Shuruat: H...)", "focusText": "Madad", "options": ["Help", "Go", "Come", "Food"], "answerIndex": 0, "explanation": "Madad ki English spelling: Help"}, {"type": "mcq", "label": "Easy Q4", "prompt": "\"Main apne dost ki madad karta hoon.\" — iska sahi English sentence kya hai?", "focusText": "Main apne dost ki madad karta hoon.", "options": ["I help my friend.", "I want water.", "I drink milk.", "I drink water."], "answerIndex": 0, "explanation": "Main apne dost ki madad karta hoon. = I help my friend."}, {"type": "mcq", "label": "Easy Q5", "prompt": "Khaali jagah bharo: Please _____ me.", "focusText": "Meri madad kijiye.", "options": ["Book", "Help", "Food", "Thank you"], "answerIndex": 1, "explanation": "Sahi sentence: Please help me."}, {"type": "mcq", "label": "Easy Q6", "prompt": "Agar aapko bolna ho \"Meri madad kijiye.\", to English mein kya kahoge?", "focusText": "Meri madad kijiye.", "options": ["I drink milk.", "Thank you for the food.", "Please help me.", "I eat food."], "answerIndex": 2, "explanation": "Sahi jawab: Please help me."}, {"type": "listen", "label": "Easy Q7 (Suno)", "prompt": "Suno aur \"Madad\" wala sahi English word chuno", "audioText": "Help", "focusText": "Madad", "options": ["Help", "Go", "Sleep", "Eat"], "answerIndex": 0, "explanation": "Madad = Help"}, {"type": "mcq", "label": "Easy Q8", "prompt": "Roz ki baat: \"Main apne dost ki madad karta hoon.\" ko English mein kaise kahenge?", "focusText": "Main apne dost ki madad karta hoon.", "options": ["I help my friend.", "The food is good.", "I want water.", "You are good."], "answerIndex": 0, "explanation": "Sahi jawab: I help my friend."}, {"type": "mcq", "label": "Easy Q9", "prompt": "\"Help\" ka matlab \"Madad\" hai. Sahi English word pehchano:", "focusText": "Madad", "options": ["Food", "Help", "Come", "Water"], "answerIndex": 1, "explanation": "Madad = Help"}, {"type": "mcq", "label": "Easy Q10 (Final)", "prompt": "Last easy sawaal: \"Meri madad kijiye.\" ka English sentence chuno", "focusText": "Meri madad kijiye.", "options": ["You are good.", "I am at home.", "Please help me.", "This is my book."], "answerIndex": 2, "explanation": "Shabaash! Meri madad kijiye. = Please help me."}]}, {"id": "easy-thank-you", "level": 15, "tier": "advanced", "emoji": "🙏", "word": "Thank you", "pronounce": "THANK yoo", "pos": "Daily word", "shortMeaning": "Dhanyavaad", "meanings": [{"title": "Dhanyavaad", "note": "Roz bolne wala aasaan word."}], "examples": [{"en": "Thank you for the food.", "hi": "Khane ke liye dhanyavaad."}, {"en": "Thank you, my friend.", "hi": "Dhanyavaad, mere dost."}, {"en": "Thank you for the food.", "hi": "Khane ke liye dhanyavaad."}], "questions": [{"type": "mcq", "label": "Easy Q1", "prompt": "\"Dhanyavaad\" ko English mein kya kehte hain?", "focusText": "Dhanyavaad", "options": ["School", "Home", "Thank you", "Book"], "answerIndex": 2, "explanation": "Dhanyavaad = Thank you"}, {"type": "mcq", "label": "Easy Q2", "prompt": "\"Khane ke liye dhanyavaad.\" ko English mein kaise bolein?", "focusText": "Khane ke liye dhanyavaad.", "options": ["The food is good.", "You are good.", "Please help me.", "Thank you for the food."], "answerIndex": 3, "explanation": "Khane ke liye dhanyavaad. = Thank you for the food."}, {"type": "mcq", "label": "Easy Q3", "prompt": "Sahi English word chuno: \"Dhanyavaad\" (Shuruat: T...)", "focusText": "Dhanyavaad", "options": ["Eat", "Help", "School", "Thank you"], "answerIndex": 3, "explanation": "Dhanyavaad ki English spelling: Thank you"}, {"type": "mcq", "label": "Easy Q4", "prompt": "\"Dhanyavaad, mere dost.\" — iska sahi English sentence kya hai?", "focusText": "Dhanyavaad, mere dost.", "options": ["I want water.", "This is my book.", "Thank you, my friend.", "Please come here."], "answerIndex": 2, "explanation": "Dhanyavaad, mere dost. = Thank you, my friend."}, {"type": "mcq", "label": "Easy Q5", "prompt": "Khaali jagah bharo: _____ for the food.", "focusText": "Khane ke liye dhanyavaad.", "options": ["Thank you", "Go", "Milk", "Help"], "answerIndex": 0, "explanation": "Sahi sentence: Thank you for the food."}, {"type": "mcq", "label": "Easy Q6", "prompt": "Agar aapko bolna ho \"Khane ke liye dhanyavaad.\", to English mein kya kahoge?", "focusText": "Khane ke liye dhanyavaad.", "options": ["Thank you for the food.", "I eat food.", "I drink milk.", "I drink water."], "answerIndex": 0, "explanation": "Sahi jawab: Thank you for the food."}, {"type": "listen", "label": "Easy Q7 (Suno)", "prompt": "Suno aur \"Dhanyavaad\" wala sahi English word chuno", "audioText": "Thank you", "focusText": "Dhanyavaad", "options": ["Thank you", "Home", "Book", "Milk"], "answerIndex": 0, "explanation": "Dhanyavaad = Thank you"}, {"type": "mcq", "label": "Easy Q8", "prompt": "Roz ki baat: \"Dhanyavaad, mere dost.\" ko English mein kaise kahenge?", "focusText": "Dhanyavaad, mere dost.", "options": ["Thank you, my friend.", "I want water.", "Please help me.", "I am at home."], "answerIndex": 0, "explanation": "Sahi jawab: Thank you, my friend."}, {"type": "mcq", "label": "Easy Q9", "prompt": "\"Thank you\" ka matlab \"Dhanyavaad\" hai. Sahi English word pehchano:", "focusText": "Dhanyavaad", "options": ["Help", "Book", "Go", "Thank you"], "answerIndex": 3, "explanation": "Dhanyavaad = Thank you"}, {"type": "mcq", "label": "Easy Q10 (Final)", "prompt": "Last easy sawaal: \"Khane ke liye dhanyavaad.\" ka English sentence chuno", "focusText": "Khane ke liye dhanyavaad.", "options": ["I eat food.", "This is my book.", "Please come here.", "Thank you for the food."], "answerIndex": 3, "explanation": "Shabaash! Khane ke liye dhanyavaad. = Thank you for the food."}]}];
 </script>
   <script>
 /* Speech (TTS + STT), Matcher & SFX Engine */
@@ -2135,12 +2234,13 @@ window.SEEKHO_WORDS = [{"id": "easy-water", "level": 1, "tier": "beginner", "emo
     const today = new Date().toDateString(), y = new Date(Date.now() - 864e5).toDateString();
     if (st.day !== today) { st.streak = st.day === y ? st.streak + 1 : 1; st.day = today; }
     save(); S.playSfx('complete');
-    $('completeTitle').textContent = stars ? 'Level ' + w.level + ' Clear!' : 'Ek baar aur try karo';
-    $('completeSub').textContent = w.word + ' ka round poora hua.';
+    $('completeTitle').textContent = '10 Easy Questions Poore!';
+    $('completeSub').textContent = 'Ab ' + w.word + ' ki bolne ki practice (5 Rounds) shuru karo!';
     $('completeStars').textContent = '⭐'.repeat(stars);
     $('completeScore').textContent = score + '/' + n;
     $('completeXP').textContent = '+' + score * 10;
     $('completeAccuracy').textContent = pct + '%';
+    $('nextLevelBtn').textContent = '🎤 5 Rounds Bolne ki Practice Shuru Karo →';
     show('Complete');
   }
 
@@ -2366,9 +2466,9 @@ window.SEEKHO_WORDS = [{"id": "easy-water", "level": 1, "tier": "beginner", "emo
     }
     else if (id === 'brandHomeBtn' || id === 'studyBackBtn' || id === 'quizExitBtn' || id === 'backHomeFromCompleteBtn') home();
     else if (id === 'openMicPracticeBtn') show('Settings');
-    else if (id === 'startRoundBtn') practice();
+    else if (id === 'startRoundBtn') startQuiz();
     else if (id === 'studySkipToQuizBtn' || id === 'replayLevelBtn') startQuiz();
-    else if (id === 'nextLevelBtn') study(unlocked((level + 1) % W.length) ? (level + 1) % W.length : level);
+    else if (id === 'nextLevelBtn') practice();
     else if (id === 'quizHintBtn') { clearTimeout(timer); $('hintModalBody').innerHTML = guide(W[level]); $('wordHintModal').hidden = false; }
     else if (id === 'closeHintModalBtn') $('wordHintModal').hidden = true;
     else if (id === 'themeToggleBtn' || id === 'toggleDarkBtn') { st.dark = !st.dark; prefs(); }
@@ -2952,5 +3052,277 @@ window.SEEKHO_WORDS = [{"id": "easy-water", "level": 1, "tier": "beginner", "emo
   upgrade();
 })();
 </script>
+
+<script>
+/* === 12-Rule Typed Hinglish -> English Coach Game === */
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  // Start with Food first as requested by user, then other daily-use words
+  const COACH_DATA = [
+    {
+      id: 'easy-food',
+      word: 'Food',
+      emoji: '🍛',
+      meaning: 'Khana / Bhojan',
+      uses: [
+        'Khana khaane ke liye (eat food / ate food)',
+        'Khane ki taarif ya complaint karne ke liye (The food is good / cold)',
+        'Khana maangne ya banane ke liye (I want food / cook food)'
+      ],
+      examples: [
+        { en: 'I eat food.', hi: 'Main khana khaata hoon.' },
+        { en: 'I ate food.', hi: 'Main khana khaaya / Maine khana khaaya.' },
+        { en: 'The food is good.', hi: 'Khana accha hai.' }
+      ],
+      questions: [
+        { hi: 'Main khana khaaya.', en: 'I ate food.', hint: 'Past tense: eat ka past "ate" hota hai.' },
+        { hi: 'Main khana khaata hoon.', en: 'I eat food.', hint: 'Roz ki aadat ke liye "eat" lagao.' },
+        { hi: 'Mujhe khana chahiye.', en: 'I want food.', hint: 'Chahiye = want.' },
+        { hi: 'Khana accha hai.', en: 'The food is good.', hint: 'Shuruat "The food is..." se karo.' },
+        { hi: 'Khana garam hai.', en: 'The food is hot.', hint: 'Garam = hot.' },
+        { hi: 'Khana thanda hai.', en: 'The food is cold.', hint: 'Thanda = cold.' },
+        { hi: 'Main khana bana raha hoon.', en: 'I am cooking food.', hint: 'Bana raha hoon = am cooking.' },
+        { hi: 'Kya tumne khana khaaya?', en: 'Did you eat food?', hint: 'Past sawaal "Did you..." se shuru karo.' },
+        { hi: 'Yeh mera khana hai.', en: 'This is my food.', hint: 'Yeh = This, mera = my.' },
+        { hi: 'Khana swadisht hai.', en: 'The food is delicious.', hint: 'Swadisht = delicious (ya tasty).' }
+      ]
+    },
+    {
+      id: 'easy-water',
+      word: 'Water',
+      emoji: '💧',
+      meaning: 'Paani',
+      uses: [
+        'Paani maangne ke liye (I want water)',
+        'Paani peene ke liye (I drink water)',
+        'Paani kaisa hai batane ke liye (cold / hot / clean water)'
+      ],
+      examples: [
+        { en: 'I want water.', hi: 'Mujhe paani chahiye.' },
+        { en: 'I drink water.', hi: 'Main paani peeta hoon.' },
+        { en: 'This water is cold.', hi: 'Yeh paani thanda hai.' }
+      ],
+      questions: [
+        { hi: 'Mujhe paani chahiye.', en: 'I want water.', hint: 'Chahiye = want.' },
+        { hi: 'Main paani peeta hoon.', en: 'I drink water.', hint: 'Peena = drink.' },
+        { hi: 'Yeh paani thanda hai.', en: 'This water is cold.', hint: 'Thanda = cold.' },
+        { hi: 'Paani garam hai.', en: 'The water is hot.', hint: 'Garam = hot.' },
+        { hi: 'Paani saaf hai.', en: 'The water is clean.', hint: 'Saaf = clean.' },
+        { hi: 'Mujhe thanda paani chahiye.', en: 'I want cold water.', hint: 'cold water saath mein likho.' },
+        { hi: 'Mainne paani piya.', en: 'I drank water.', hint: 'drink ka past "drank" hota hai.' },
+        { hi: 'Kya paani hai?', en: 'Is there water?', hint: 'Sawaal "Is there..." se banao.' },
+        { hi: 'Paani do.', en: 'Give me water.', hint: 'Dena = give.' },
+        { hi: 'Main paani pee raha hoon.', en: 'I am drinking water.', hint: 'Pee raha hoon = am drinking.' }
+      ]
+    }
+  ];
+
+  let cIdx = 0; // current word index in COACH_DATA
+  let qIdx = 0; // current question index (0..9)
+  let autoTimer = null;
+  let lastFeedbackHtml = '';
+
+  const clean = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+
+  function levenshtein(a, b) {
+    const dp = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0));
+    for (let i = 0; i <= a.length; i++) dp[i][0] = i;
+    for (let j = 0; j <= b.length; j++) dp[0][j] = j;
+    for (let i = 1; i <= a.length; i++) {
+      for (let j = 1; j <= b.length; j++) {
+        dp[i][j] = a[i - 1] === b[j - 1]
+          ? dp[i - 1][j - 1]
+          : 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
+      }
+    }
+    return dp[a.length][b.length];
+  }
+
+  function analyzeMistake(userRaw, targetRaw, hint) {
+    const uWords = clean(userRaw).split(' ').filter(Boolean);
+    const tWords = clean(targetRaw).split(' ').filter(Boolean);
+    const reasons = [];
+
+    if (!uWords.length) {
+      return 'Aapne koi English jawab type nahi kiya.';
+    }
+
+    // Word-by-word comparison
+    const maxLen = Math.max(uWords.length, tWords.length);
+    for (let i = 0; i < maxLen; i++) {
+      const uw = uWords[i], tw = tWords[i];
+      if (!uw && tw) {
+        reasons.push(`Word missing hai: <b>"${esc(tw)}"</b> likhna zaroori tha.`);
+      } else if (uw && !tw) {
+        reasons.push(`Extra word aa gaya: <b>"${esc(uw)}"</b> ki zaroorat nahi thi.`);
+      } else if (uw !== tw) {
+        const dist = levenshtein(uw, tw);
+        if (dist <= 2) {
+          reasons.push(`Spelling galti: aapne <b>"${esc(uw)}"</b> likha, sahi spelling <b>"${esc(tw)}"</b> hai.`);
+        } else {
+          reasons.push(`Grammar/word galti: <b>"${esc(uw)}"</b> ki jagah <b>"${esc(tw)}"</b> hona chahiye.`);
+        }
+      }
+    }
+
+    if (hint) reasons.push(`Tip: ${esc(hint)}`);
+    return reasons.join('<br>');
+  }
+
+  function showCoachView() {
+    clearTimeout(autoTimer);
+    document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === 'viewCoach'));
+    const nav = $('bottomNav');
+    if (nav) nav.hidden = true;
+    const fb = $('feedbackPanel');
+    if (fb) fb.hidden = true;
+    window.scrollTo(0, 0);
+    renderCoach();
+  }
+
+  function renderCoach() {
+    const w = COACH_DATA[cIdx];
+    const q = w.questions[qIdx];
+    $('coachWordBadge').textContent = `${w.emoji} Word ${cIdx + 1}: ${w.word}`;
+    $('coachProgressBadge').textContent = `Q ${qIdx + 1} / ${w.questions.length}`;
+
+    const usesHtml = w.uses.map((u) => `<li>${esc(u)}</li>`).join('');
+    const exHtml = w.examples.map((e) =>
+      `<div><button type="button" class="btn btn-ghost btn-sm" style="min-height:28px;padding:2px 8px;" data-say="${esc(e.en)}">🔊</button> <b>${esc(e.en)}</b> — ${esc(e.hi)}</div>`
+    ).join('');
+
+    $('coachStage').innerHTML = `
+      <div class="coach-info-box">
+        <div><b>🟣 Word meaning:</b> ${esc(w.word)} = <b>${esc(w.meaning)}</b></div>
+        <div style="margin-top:6px;"><b>🟡 Meaning &amp; Uses:</b><ul style="margin:4px 0 0;padding-left:18px;">${usesHtml}</ul></div>
+        <div style="margin-top:8px;"><b>🔵 Example:</b>${exHtml}</div>
+      </div>
+
+      <div class="coach-info-box" style="border-color:rgba(34,197,94,0.5);">
+        <div style="font-weight:900;color:#4ade80;margin-bottom:4px;">🟢 Question ${qIdx + 1} / 10 (Hinglish → English type karo)</div>
+        <div style="font-size:1.12rem;font-weight:800;">Main word <u>${esc(w.word)}</u> hai — "${esc(q.hi)}"</div>
+      </div>
+
+      ${lastFeedbackHtml}
+
+      <div class="coach-input-wrap">
+        <input type="text" id="coachInput" class="coach-input" placeholder="English mein apna jawab type karo..." autocomplete="off" />
+        <button type="button" class="btn btn-primary btn-lg btn-block" id="coachCheckBtn">✅ Answer Check Karo</button>
+      </div>
+    `;
+
+    const inp = $('coachInput');
+    if (inp) {
+      inp.focus();
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') checkCoachAnswer();
+      });
+    }
+    const chk = $('coachCheckBtn');
+    if (chk) chk.onclick = checkCoachAnswer;
+  }
+
+  function checkCoachAnswer() {
+    const inp = $('coachInput');
+    if (!inp) return;
+    const raw = inp.value.trim();
+    const w = COACH_DATA[cIdx];
+    const q = w.questions[qIdx];
+
+    const isOk = clean(raw) === clean(q.en);
+
+    if (isOk) {
+      if (window.SeekhoSpeech) window.SeekhoSpeech.playSfx('correct');
+      lastFeedbackHtml = `
+        <div class="coach-feedback ok">
+          <b>✅ Shabaash! Bilkul sahi jawab!</b><br>
+          Correct sentence: <b>${esc(q.en)}</b><br>
+          Hinglish meaning: ${esc(q.hi)}<br>
+          <span style="font-size:0.84rem;color:var(--text-secondary);">Agla question apne aap aa raha hai...</span>
+        </div>`;
+      renderCoach();
+      clearTimeout(autoTimer);
+      autoTimer = setTimeout(() => {
+        lastFeedbackHtml = '';
+        if (qIdx + 1 < w.questions.length) {
+          qIdx++;
+          renderCoach();
+        } else {
+          // Rule 11: 10 questions complete -> 5 speaking practice rounds!
+          renderCoachComplete(w);
+        }
+      }, 1700);
+    } else {
+      if (window.SeekhoSpeech) window.SeekhoSpeech.playSfx('wrong');
+      const reason = analyzeMistake(raw, q.en, q.hint);
+      lastFeedbackHtml = `
+        <div class="coach-feedback err">
+          <b>🔴 Mistake! (Wahi sawaal dobara try karo)</b><br>
+          ${reason}<br>
+          <div style="margin-top:6px;">
+            <b>Correct sentence:</b> ${esc(q.en)}<br>
+            <b>Hinglish meaning:</b> ${esc(q.hi)}
+          </div>
+        </div>`;
+      renderCoach();
+    }
+  }
+
+  function renderCoachComplete(w) {
+    if (window.SeekhoSpeech) window.SeekhoSpeech.playSfx('complete');
+    $('coachStage').innerHTML = `
+      <div style="text-align:center;padding:10px 4px;display:flex;flex-direction:column;gap:12px;">
+        <div style="font-size:3rem;">🏆</div>
+        <h2 style="margin:0;">10 Questions Complete (${esc(w.word)})!</h2>
+        <p style="margin:0;color:var(--text-secondary);">Ab rule ke hisaab se <b>5 Speaking Practice Rounds</b> (bolne ki practice) shuru karo. Uske baad hi next word aayega!</p>
+        <button type="button" class="btn btn-mic btn-lg btn-block" id="coachStartSpeakBtn">🎤 5 Rounds Speaking Practice Shuru Karo</button>
+        <button type="button" class="btn btn-secondary btn-block" id="coachNextWordBtn">⏭️ Next Word par jao</button>
+      </div>`;
+
+    $('coachStartSpeakBtn').onclick = () => {
+      // Find matching word in SEEKHO_WORDS and trigger the app's 5-round speaking practice
+      const W = window.SEEKHO_WORDS || [];
+      const foundIdx = W.findIndex((x) => x.id === w.id || x.word.toLowerCase() === w.word.toLowerCase());
+      const lvlIdx = foundIdx >= 0 ? foundIdx : 0;
+      const cards = document.querySelectorAll('.level-card');
+      if (cards[lvlIdx]) {
+        cards[lvlIdx].click();
+        setTimeout(() => {
+          const skip = $('studySkipToQuizBtn');
+          // Trigger practice() via openRevision or direct speaking round button
+          const startBtn = $('startRoundBtn');
+          if (startBtn) {
+            // If user wants speaking directly, click quiz or fallback to study card
+            if (window.SeekhoSpeech) window.SeekhoSpeech.speak(w.word);
+          }
+        }, 120);
+      }
+    };
+
+    $('coachNextWordBtn').onclick = () => {
+      cIdx = (cIdx + 1) % COACH_DATA.length;
+      qIdx = 0;
+      lastFeedbackHtml = '';
+      renderCoach();
+    };
+  }
+
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.id === 'openTypedCoachBtn') {
+      cIdx = 0; qIdx = 0; lastFeedbackHtml = '';
+      showCoachView();
+    } else if (b.id === 'coachExitBtn') {
+      clearTimeout(autoTimer);
+      const hb = $('brandHomeBtn');
+      if (hb) hb.click();
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
